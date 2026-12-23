@@ -9,9 +9,9 @@
 プランで ChatGPT に相談します。API キーもサーバーも要りません。代わりに、自分で動かす AI サーバーも使えます。端末内のモデルは
 実験的な機能です。
 
-[![電卓を表示したまま、Contralto がバックグラウンドで Google マップを操作している画面](docs/media/contralto-demo.jpg)](docs/media/contralto-demo.mp4)
+[![電卓を表示したまま、Contralto がバックグラウンドで Google マップを操作している画面](docs/media/contralto-demo.gif)](https://github.com/RYOITABASHI/contralto/releases/download/v0.1.0/contralto-demo.mp4)
 
-[デモ動画（66 秒）](docs/media/contralto-demo.mp4)：ストップウォッチを始め、目の前の画面で計算し、バックグラウンドで Google マップを
+デモ（66 秒。[音声つきの動画をダウンロード](https://github.com/RYOITABASHI/contralto/releases/download/v0.1.0/contralto-demo.mp4)、4 MB）：ストップウォッチを始め、目の前の画面で計算し、バックグラウンドで Google マップを
 検索して、その結果を画面に出します。マップの検索には Shizuku と ChatGPT を使っています。待ち時間は、表示のある所だけ早送りです。
 
 > **開発の初期段階です（バージョン 0.1.0）。** 開発と計測は 1 台（Galaxy Z Fold6、Android 17）だけで行いました。頼って使う前に

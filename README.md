@@ -9,9 +9,9 @@ scrolls and types. Many commands are handled by rules, without an AI model. For 
 ChatGPT and Contralto asks it on your own ChatGPT plan: no API key and no server. You can run your own AI server instead.
 A model on the phone itself is experimental.
 
-[![Contralto works in Google Maps in the background while Calculator stays on the screen](docs/media/contralto-demo.jpg)](docs/media/contralto-demo.mp4)
+[![Contralto works in Google Maps in the background while Calculator stays on the screen](docs/media/contralto-demo.gif)](https://github.com/RYOITABASHI/contralto/releases/download/v0.1.0/contralto-demo.mp4)
 
-[Watch the demo (66 s)](docs/media/contralto-demo.mp4): it starts a stopwatch, calculates on the screen, searches Google Maps
+The demo (66 s; [download it with sound](https://github.com/RYOITABASHI/contralto/releases/download/v0.1.0/contralto-demo.mp4), 4 MB): it starts a stopwatch, calculates on the screen, searches Google Maps
 in the background and then shows the result. The Maps search uses Shizuku and ChatGPT. Waits are sped up where marked.
 
 > **Status: early development (version 0.1.0).** Everything was developed and measured on one phone, a Galaxy Z Fold6
