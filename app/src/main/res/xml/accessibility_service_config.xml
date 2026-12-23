@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Minimal event types (window state / content changed) keep per-event overhead low;
+     they are only used to track the foreground activity and to detect when the UI settles.
+     No flagRequestAccessibilityButton: with it Android puts its own button back after every update, next to
+     Contralto's floating button, and ties the service's on / off state to that button. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds|flagRetrieveInteractiveWindows|flagIncludeNotImportantViews"
+    android:canRetrieveWindowContent="true"
+    android:canPerformGestures="true"
+    android:canTakeScreenshot="true"
+    android:notificationTimeout="0"
+    android:description="@string/a11y_description" />

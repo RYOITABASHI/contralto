@@ -1,0 +1,28 @@
+# One line ending in the repository: LF. Mixed CRLF / LF files caused whole-file merge conflicts between branches.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binaries: never converted or diffed as text.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.ico binary
+*.gguf binary
+*.onnx binary
+*.tflite binary
+*.bin binary
+*.jar binary
+*.apk binary
+*.aab binary
+*.keystore binary
+*.jks binary
+*.wav binary
+*.mp3 binary
+*.mp4 binary
+*.zip binary

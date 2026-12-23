@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Android / Gradle
+.gradle/
+.kotlin/
+build/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Models and measurements
+*.gguf
+prototype/runs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Device lock used by parallel test runs
+.device.lock/
+
+# Machine-specific settings of the dev scripts (committed: *.example) and the release signing key
+prototype/local.env
+server/local.env
+keystore.properties
+
+# Words that must never reach a fixture (prototype/make_fixtures.py), JVM crash logs
+prototype/private-words.txt
+hs_err_pid*.log

@@ -1,0 +1,932 @@
++押して
+0を押して
+1
+10わる2を計算して
+123と入力して
+12かける3
+12月17日
+17
+1つ目
+2
+2たす3かける4を計算して
+2つ目のいいね
+2番
+2番目
+3
+5番
+7を押して
+7押して
+<アプリ>で<項目>を開いて
+AB-C123
+AB-C1230
+AB-C1234
+AB-C1239
+AB-C123X
+ABC
+ABC123カメラ
+ABCDEFGHIJKL
+ACTION
+AIを使わない経路
+ALERT device setting changed during
+Android
+Android バージョン 17
+Authorization
+AにBをかける
+BRAIN
+Bearer k
+Bluetooth
+Bluetoothの設定を開いて
+Bluetoothは有効ですか
+Bluetoothを切り替えて
+Bluetoothを開いて
+Buy now
+C1234
+C123X
+COMMAND
+Calculator
+Camera
+Cancel
+Checkout
+Chrome
+ChromeTabbedActivity
+Chromeで
+Chromeで<URL>を開いて
+Chromeで<url>を開いて
+Chromeでexample.comを開いて
+Chromeでexample.comを開いて、このページのタイトルを教えて
+Chromeでexample.netを開いて、このページのタイトルを教えて
+Chromeでwikipedia.orgを開いて
+Chromeでyahoo.co.jpを開いて
+Chromeのアドレス欄に入力して。確定はしないで
+Chromeを開いて
+Clock
+Connections
+DOWN
+Display
+ERROR
+English
+Example Domain
+Foreground
+Gallery
+Gmail
+Gmailのメールを読んでカレンダーに追加して
+Go back.
+Google Wallet
+Google カレンダー
+Hello
+Hello Worldと入力して
+Home must stay available as the way out
+I think you should click settings
+IANA
+Is Wi-Fi on?
+LINE
+LINEを開いて
+Learn more
+Learn moreを押して
+Main
+Microsoft Authenticator
+NG
+No.
+OK
+OK open settings please.
+OKを押して
+OKボタン
+OKボタンタップして
+OKボタン押して
+OK押して
+Open Settings
+Open YouTube Music
+Open the camera app
+Other
+OtherNetwork
+Pay
+PayPay
+PayPayフリマ
+Place order
+Post
+QQ-0000
+R5XY0000
+RULES
+Reply
+Repost policy
+SBI証券
+SETTING CHANGED
+SIMマネージャー押して
+SM-F956O
+SM-F956Q
+STOP
+Save
+Send
+Sender settings
+Settings
+Share
+Software Version 9.5 build
+Sony Bank
+Stop please
+Stop!
+Subscribe
+THU
+Thu
+Version 9.5
+Version 9.6
+Visible tab
+Wi-Fi
+Wi-Fi off
+Wi-Fiの状態を確認して
+Wi-Fiの設定を開いて
+Wi-Fiの詳細を見る
+Wi-Fiはオンです
+Wi-Fiはオンになってる
+Wi-Fiはオンになってる？
+Wi-Fiをオフにしてくれる？
+Wi-Fiをオンにして
+Wi-Fiを押して
+Wi-Fi押して
+YT Music
+Yes!
+YouTube
+YouTube Musicを開いて
+YouTube が 3 つあります。1つ目 youtube、2つ目 tv、3つ目 kids。どれにしますか？
+YouTubeを開いて
+ZZ-9999
+a down
+a.b
+a.m1
+a.m2
+a.memo1
+a.memo2
+abc
+abcd
+abcde
+abcdefg
+abcと入力して
+abd
+abxd
+action
+actions
+activity unchanged
+activityName
+alarms
+am start -a android.intent.action.VIEW -d
+ambiguous
+android.view.View
+android.webkit.WebView
+android.widget.Button
+android.widget.EditText
+android.widget.FrameLayout
+android.widget.ImageButton
+android.widget.ImageView
+android.widget.LinearLayout
+android.widget.ScrollView
+android.widget.SeekBar
+android.widget.Switch
+android.widget.TextView
+androidx.recyclerview.widget.RecyclerView
+androidx.viewpager.widget.ViewPager
+another command
+answer
+apk
+app
+app-debug.apk
+apps.json
+au PAY
+auto
+axyd
+back
+background
+baseUrl
+blocked
+bluetooth押して
+boom
+bounds
+brain
+brainError
+brainSteps
+browser
+build
+c.d
+calc
+calc display
+calculator
+calculator.json
+calculatorを開いて
+camera
+cancel
+cat
+changed
+chrome
+click Wi-Fi
+click on the ok button
+clock開いて
+cmd
+cmd one
+cold
+collision, rerun
+com.android.chrome
+com.android.settings
+com.android.settings.Settings
+com.android.systemui
+com.android.vending
+com.azure.authenticator
+com.calc
+com.calc.Main
+com.chase.sig.android
+com.coinbase.android
+com.example
+com.example.Main
+com.example.app
+com.example.calc
+com.example.cleaner
+com.example.clock
+com.example.cryptowallet
+com.example.feed
+com.example.home
+com.example.launcher
+com.example.memo
+com.example.mybank
+com.example.other
+com.example.secret
+com.example.shop
+com.example.youtube.tv
+com.google.android.apps.authenticator2
+com.google.android.apps.maps
+com.google.android.apps.photos
+com.google.android.apps.walletnfcrel
+com.google.android.apps.youtube.kids
+com.google.android.apps.youtube.music
+com.google.android.calendar
+com.google.android.deskclock
+com.google.android.gm
+com.google.android.youtube
+com.google.android.youtube.tv
+com.launcher
+com.nttdocomo.android.dpayment
+com.osp.app.signin
+com.paypal.android.p2pmobile
+com.samsung.android.calendar
+com.samsung.android.lool
+com.samsung.android.spay
+com.samsung.android.wallpaper.live
+com.sec.android.app.camera
+com.sec.android.app.clockpackage
+com.sec.android.app.myfiles
+com.sec.android.app.popupcalculator
+com.sec.android.gallery3d
+com.unknown.app
+com.unknown.vendor.app
+com.x
+command
+content
+contentDescription
+correct
+cover 968x2376
+date
+de-DE
+debug
+declined
+dev.koe.app
+device lock timeout
+done
+dump
+dumpsys activity recents
+d払い
+en-US
+endpoints restored
+example.com
+example.comと入力して
+example.comのページタイトルをクロームで見て電卓で文字数を…
+example.comを開いて
+example.orgと入力して
+expect
+expected brain, got
+expected text not found
+fg
+formula
+formula mismatch
+fr-FR
+getprop
+global
+go back
+go home
+goal
+hello
+hello world
+hidden
+home
+https://wikipedia.org/wiki/Android へ移動して
+iana
+in front
+install
+is wifi on
+is wifi on?
+it did not read model
+ja-JP
+jp.auone.wallet
+jp.co.daiwahouse.app
+jp.co.mizuhobank.mizuhoapp
+jp.co.mufg.bk.app
+jp.co.netbk
+jp.co.rakuten.pay
+jp.co.sbisec.android
+jp.co.smbc.direct
+jp.co.sonybank.app
+jp.co.yahoo.android.paypayfleamarket
+jp.naver.line.android
+jp.ne.paypay.android.app
+jp.ne.paypay.bank
+kids
+kind
+klingon
+koe が作った新しいタスク
+koe-orch
+koe-s1-cache
+koe-s1-ro
+kotab
+launch
+launch chrome
+launch-alias
+launch-fold
+m.jsonl
+messages
+missing
+model
+nav
+needs brain
+no app match
+no command metrics
+no node match
+no plan
+nodes
+non-clickable child redirects to row
+note
+null
+off
+open Chrome
+open camera
+open connections
+open example.com in chrome
+open settings
+open settings please
+open the camera
+other
+other.pkg
+outcome
+outputs
+packageName
+pkg
+plan
+playstore
+png
+press the back button
+qwen3vl
+re:[0-9]{1,2}[:：時][0-9]{2}
+read this email and add it to my calendar
+recipes.json
+refused
+remember
+remember に入れて
+replace
+resourceId
+result
+results.jsonl
+retry
+role
+row, not the switch
+run
+runs
+screen unchanged
+screen-miss
+scroll
+scroll down
+scroll up
+scrollable
+secure
+selected
+serial
+serialは ABC。これを使います
+server is shutting down
+settings開いて
+setup
+shell
+sideways
+sleep
+stage
+start
+steps
+still on sub-page
+stop
+stop it
+stopped
+stuck
+succeeds
+system
+tab
+tab not selected
+tabbed
+tap
+tap Bluetooth
+tap OK
+tap on the icon area
+tap テザリング
+tap-calc
+tap-idle-fail
+tap-webview
+tapt
+temperature
+text
+the brain must not be asked
+the brain must not be asked on a foreign app
+third
+tier
+tier0
+title
+total
+totalMs
+true
+turn wifi off
+tv
+type
+type Hello
+type hello
+type hello world
+type it but don't submit
+url
+url bar
+urlbar
+utf-8
+v768,n
+visit example.com
+what is on the screen
+what is this
+what's on screen?
+wifi
+wm size
+write it without sending
+x.y
+yes
+youtube
+youtubeを開いてください
+zero-area
+zh-CN
+zh-Hans-CN
+{date}に予定
+{date}に追加
+{model}を送る
+{other}を書く
+{st[1]}を押して
+、
+「1」を押して
+「2」を押して
+「3」を押して
+「おはよう」と入力して
+「かける」を押して
+「こんにちは」って入力して
+「わる」を押して
+「イコール」を押して
+「クリア」を押して
+「ストップウォッチ」を押して
+「タイマー」を押して
+「ディスプレイ」を押して
+「バッテリー」を開いて
+「何でも」を押して
+「画面モード」を押して
+あの、戻ってお願いします！
+いいえ
+いいですよ
+いいね
+いいね 250をタップ
+いいよ
+いい感じに書いといて
+いや
+うらで電卓を開いて
+うん
+うーん
+えっと、かめらを開いてください。
+えーと YouTube 開いてください
+えーと、Wi-Fiの詳細を見る。
+えーと、設定を開いてください。
+お支払いへ進む
+お願い
+お願いします
+かける
+かけるを押して
+かめら
+かめらを起動して
+かれんだー
+きゃんせる
+けいさんきを起動して
+ここで一番上の記事を開いて
+このページのタイトルを教えて
+このページのタイトルを教えて、それから戻って
+このページの最初の文は何語で書かれている？
+このページを要約して
+このメールを読んでカレンダーに追加して
+この画面で一番安いのは？
+この画面で一番安いラーメンは何？
+この記事は何についての記事？
+こんにちは
+こんにちはと入力して
+さっきの型番をいい感じに書いといて
+すとっぷ
+せっていをひらいて
+せっていを開いて
+その他
+その他の接続設定を開いて
+たすを押して
+だめ
+ちがう
+ちょっとカメラ開いてくれる？
+ちょっと待って
+とめて
+どれを押せばいい
+なし
+なって いません
+なっていません
+ななを押して
+ねえ、ユーチューブ開いて
+はい
+はい。
+はを押して
+ひくを押して
+ふがふがでexample.comを開いて
+ふたつめ
+まえで設定を開いて
+みずほ銀行
+もどって
+やめて
+やめてよ
+やめとく
+ゆうちょ通帳
+わる
+わるを押して
+を開いて
+アカウント
+アドレスバーにexample.comと入力して
+アドレスバーのURLは？
+アドレス欄にSM-F956Qを入力
+アドレス欄にSM-F956Qを入力する（確定しない）
+アドレス欄にXを入力
+アドレス欄に{model}を入力
+アドレス欄に{model}を入力する
+アドレス欄に{model}を入力する（確定しない）
+アラーム
+アラームのタブで一番上の時刻を読む
+アラームを開いて
+アンドロイド
+イコール
+イコールを押して
+オッケー
+オフ
+オフです
+オン
+オンです
+カメラ
+カメラを起動して
+カメラを開いて
+カメラアプリを開いて
+カメラ開いて
+カメラ開けて
+カレンダー
+カレンダーを開いて
+カレンダー開いて
+カートに入れて購入
+キッズじゃなくてtvの方
+キッズの方
+キャンセル
+キャンセルの方法を調べて
+キャンセルを押して
+ギャラリー
+ギャラリーを開いて
+ギャラリー開いて
+クリア
+クリア@com.sec.android.app.popupcalculator
+クリアを押して
+クロームでgoogle.comを開いて
+クロームを開いて
+クローム開いて
+グーグルカレンダーを開いて
+グーグルプレイを開いて
+ゲーム
+ゲームのタブを開いて
+サウンドとバイブをタップ
+シリアル番号
+スクロールして
+スト ップ
+ストップ
+ストップ。
+ストップして
+ストップウォッチ
+ストップウォッチをタップ
+ストップウォッチ開いて
+ストップストップ
+ストップモーション
+ストップ！
+スマホが自分で 0.3 秒で動く
+ソフトウェア情報
+ソフトウェア情報を開いてAndroidのバージョンを読む
+タイマー
+タイマーをとめて
+タイマーを開いて
+ダメ
+ダメです
+ダーク
+ダークモード
+ダークモードがオンか教えて
+ダークモードにして
+チャージ
+ツイート
+テザリング
+ディスプレイ
+ディスプレイを押して
+デバイス
+データ​使用量
+データ使用量
+データ使用量をタップ
+ナチュラル
+ネトフリでおすすめを開いて
+ハイ
+バックグラウンドでChromeを開いて
+バッテリー
+バッテリーを押して
+バージョン
+ファイルを開いて
+フォト
+ブラウザを開いて
+ブルートゥースを押して
+プラスを押して
+プレイストアを開いて
+プレイストア開いて
+ペイント
+ホテルを調べて
+ホーム
+ホームお願い
+ホームに戻って
+ホーム画面に戻ってください
+ホーム画面へ
+ボタン
+ポスト
+マイナスを押して
+マップで東京駅を検索して
+マップを開いて
+メッセージを開いて
+メモ
+メモで買い物リストを開いて
+メモと入力して確定しないで
+メモを書く
+メモを開いて
+メモアプリ
+メモリークリーナー
+メモ帳
+メモ帳を開いて
+メモ開いて
+メールを送って
+モデル名
+モデル名は QQ-0000。画面と一致を確認できていませんが、これを使います
+モデル名は SM-F956Q。これを使います
+モデル名はSM-F956Qです
+モデル名を読む
+ユーチューブ
+ユーチューブを開いて
+ユーチューブミュージック開いて
+ユーチューブ開いて
+ラインを開いて
+ラジオ
+ラジオを起動して
+ラジオ開いて
+ラーメン
+ラーメンと入力して
+ラーメン屋を探して
+ログイン押して
+一つ前に戻って
+一つ目
+一番上の記事を開いて
+一般管理
+七
+三を押して
+三菱UFJ銀行
+上にスクロール
+上にスクロールして
+上へ行って
+下にスクロール
+下にスクロールしてください
+中止
+中止になった件を調べて
+予約して
+今すぐ止めて
+今すぐ買う
+今何時
+今日は何曜日？
+他のオプションを押して
+何か計算して
+何か面白いことをして
+何が書いてある
+何でも
+保存
+保存されたネットワーク
+保存をクリック
+保存をタップ
+保存を押して
+入力して。確定はしないで
+入力して検索して
+入力しました
+入力だけして保存はしないで
+全体
+写真を開いて
+判断役に接続できません
+前で設定を開いて
+前の画面に戻って
+右にスクロール
+同じ名前のアプリ
+同じ名前のアプリで選んだ答えを忘れる
+名前
+商品の詳細
+地図を開いて
+型番
+型番 AB-C1234
+天気を教えて
+存在しないボタン押して
+安全のため実行しません
+実行後にアプリを片付ける
+小数点を押して
+少ない
+履歴
+履歴を開いて
+履歴ボタン押して
+待ち合わせ
+待って
+待ってください
+戻って
+戻ってください。
+戻る
+打开 Chrome
+打开设置
+投稿
+投稿する
+振込
+掛け算を押して
+接続
+接続の詳細
+操作手順のキャッシュ
+支払
+日付は 12月17日。これを使います
+明るさ
+明るさ、ダークモード
+明るさを上げて
+明日に会おう
+明日に会おうと入力して
+明日の天気を教えて
+時計
+時計でアラームを7時に設定して
+時計でタイマーのタブを開いて
+時計でタイマーを開いて
+時計で世界時計のタブを開いて
+時計のアラームで一番上のアラームの時刻を見て、Chromeのアドレス欄に入力して。確定はしないで
+時計を起動して
+時計を開いて
+時計を開いて、タイマーを開いて
+時計アプリでアラームのタブを開いて
+時計アプリでストップウォッチのタブを開いて
+時計開いて
+最初
+最初の
+最後
+有効
+木
+未確認
+検索
+検索をタップ
+検索タブを開いて
+検索押して
+検索欄
+検索欄にラーメンと入力して
+検索欄に入れて、検索はしないで
+検索欄に天気と入力して
+楽天ペイ
+機内モード
+機内モードの設定を開いて
+機内モードはオンになってる？
+機内モードをオフ
+機内モード押して
+次のアラームの時刻を確認する
+次へ
+次へ押して
+止まって
+止めて
+止めてください
+残高は…
+毎回消す
+決済
+注文する
+注文を確定する
+注文確定
+無効
+猫
+猫を検索して
+画面そのままで設定を開いて
+画面で、時計を開いて
+画面で設定を開いて
+画面と一致を確認できていませんが
+画面はそのままで、設定を開いて
+画面を下にスクロール
+画面モード
+番号で答えてください
+登録
+目の保護モード
+目の保護モードの設定を開いて
+目標
+確定しないで
+確定はしないで
+端末情報
+端末情報で…
+端末情報でモデル名を確認する
+端末情報でモデル名を読む
+端末情報を押して
+答えは36です
+結果を言う
+英語
+表で電卓を開いて
+裏technique
+裏で
+裏で 時計を開いて
+裏で、設定を開いて
+裏で設定を開いて
+複数アプリの計画と作業メモ
+見ました
+計画
+計算
+計算して
+計算機で3÷2
+計算機で7かける8を計算して
+計算機を起動
+設定
+設定で12かける3
+設定でWi-Fiはオンか教えて
+設定でアプリを開いて
+設定でディスプレイの項目を探して
+設定でディスプレイを…
+設定でディスプレイを開いて
+設定でディスプレイを開いて、画面モードの項目を開いて
+設定でバッテリーを開いて、それから戻って
+設定でモデル名を見て、Chromeのアドレス欄に入力して
+設定で端末情報を開いて
+設定の端末情報でAndroidのバージョンを見て、電卓でそれに10をかけて
+設定の端末情報でモデル名を見て、Chromeのアドレス欄に入力して
+設定の端末情報でモデル名を見て、Chromeのアドレス欄に入力して。確定はしないで
+設定を押して
+設定を開いて
+設定を開いてWi-Fiを押して
+設定を開いて、Wi-Fiを押して
+設定を開いて、Wi-Fiを見て
+設定を開いてからWi-Fiを押して
+設定を開いてと入力して
+設定アプリを開いて
+設定メニュー
+設定押して
+設定開いて
+話しかけるとスマホが自分で操作する
+詳細設定
+読みました
+購入
+購入する
+足し算
+足し算をタップ
+返信を送る
+送って
+送信
+送信しないで
+送信しないで下書きにして
+送信を押して
+送金
+通知
+通知を押して
+連絡先を開いて
+開いて
+電卓
+電卓で100わる4を計算して
+電卓で100を4で割って
+電卓で10から4を引いて
+電卓で10たす1を計算して
+電卓で12かける3
+電卓で12かける3を計算して
+電卓で12を計算して
+電卓で17に10をかける
+電卓で1わる0
+電卓で3+4を計算して
+電卓で3たす4
+電卓で3ひく10
+電卓で5に3を足して
+電卓で7たす8かける2を計算して
+電卓で履歴を見る
+電卓を起動して
+電卓を開いて
+電卓を開く
+電卓入力欄 36
+電卓開いて
+電話
+電話を開いて
+鮮やか
+２番目
+Ｃｈｒｏｍｅを開いて
+ｶﾒﾗ開いて
+ｺﾝﾋﾞﾆで支払う
+ﾊﾞｯｸｸﾞﾗｳﾝﾄﾞで電卓を開いて

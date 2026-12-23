@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icon_bg_night">#FF17131C</color>
+    <color name="icon_bg_brass">#FFD2AE6A</color>
+    <color name="icon_bg_ivory">#FFEFE8DD</color>
+    <color name="icon_bg_glass">#FF2E2736</color>
+</resources>

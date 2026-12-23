@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug builds only (merged into the main manifest for the debug variant). A release APK has neither this receiver
+  nor its class (app/src/debug/java), so adb cannot send commands, operations or setting changes to a release Contralto.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!--
+          Debug entry for adb. Protected by DUMP: only the adb shell (which holds DUMP) and
+          the system can send to it; ordinary apps cannot.
+            adb shell am broadcast -a dev.contralto.app.COMMAND -n dev.contralto.app/.DebugCommandReceiver \-\-es text "設定を開いて"
+            (add \-\-es mode background|foreground to force the execution surface)
+            adb shell am broadcast -a dev.contralto.app.STOP -n dev.contralto.app/.DebugCommandReceiver
+            adb shell am broadcast -a dev.contralto.app.ACTION -n dev.contralto.app/.DebugCommandReceiver \-\-es op back
+        -->
+        <receiver
+            android:name=".DebugCommandReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="dev.contralto.app.COMMAND" />
+                <action android:name="dev.contralto.app.STOP" />
+                <action android:name="dev.contralto.app.ACTION" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

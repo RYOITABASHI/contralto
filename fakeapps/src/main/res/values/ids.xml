@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- View names as in the public layouts of Thunderbird for Android (mail) and Etar (calendar). -->
+<resources>
+    <item type="id" name="message_list" />
+    <item type="id" name="subject" />
+    <item type="id" name="preview" />
+    <item type="id" name="date" />
+    <item type="id" name="star" />
+    <item type="id" name="from" />
+    <item type="id" name="recipients" />
+    <item type="id" name="message_scrollview" />
+    <item type="id" name="menu_primary_action" />
+    <item type="id" name="menu_overflow" />
+    <item type="id" name="search" />
+    <item type="id" name="search_src_text" />
+    <item type="id" name="compose" />
+    <item type="id" name="download_remainder" />
+    <item type="id" name="agenda_events_list" />
+    <item type="id" name="day" />
+    <item type="id" name="title" />
+    <item type="id" name="when" />
+    <item type="id" name="where" />
+</resources>

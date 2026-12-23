@@ -1,0 +1,69 @@
+# contralto-vlm.service — Contralto's vision brain (Qwen3-VL-8B + mmproj) on the AI server, port 8091.
+#
+# (Formerly koe-vlm.service with /etc/koe/koe-vlm.env and KOE_VLM_* names: an installed old unit keeps working as it
+# is; to move to this one, rename the file and its keys to CONTRALTO_VLM_*.)
+#
+# Machine-specific values are NOT in this file. They come from /etc/contralto/contralto-vlm.env (required; the unit refuses
+# to start without it), for example:
+#     CONTRALTO_VLM_BIND=192.168.1.10                       # LAN or tailnet address to bind (never 0.0.0.0)
+#     CONTRALTO_VLM_PORT=8091
+#     CONTRALTO_VLM_LLAMA=/home/contralto/src/llama.cpp/build/bin/llama-server
+#     CONTRALTO_VLM_MODELS=/home/contralto/models
+#     CONTRALTO_VLM_EXTRA=--api-key-file /etc/contralto/contralto-vlm-keys   # optional; then set the same key in the Contralto app
+#
+# Review points
+#   User      : set User= / Group= below to the account that owns the models (no root at runtime).
+#   Bind      : CONTRALTO_VLM_BIND:CONTRALTO_VLM_PORT only. Start waits until that address exists on the host.
+#   GPU       : about 6.5 GB VRAM (-ngl 999, KV q8_0, -c 12288 = 6144/slot, -np 2, -ub 1024).
+#               To free the GPU for something else, stop this unit and start it again afterwards:
+#                 was_active=$(systemctl is-active contralto-vlm); systemctl stop contralto-vlm
+#                 ...
+#                 [ "$was_active" = active ] && systemctl start contralto-vlm
+#               `systemctl start` returns only after /health answers (or fails after ~2 min).
+#   Restart   : on-failure only, so a deliberate `systemctl stop` stays stopped.
+#
+# Install (as root):
+#   mkdir -p /etc/contralto && editor /etc/contralto/contralto-vlm.env
+#   cp contralto-vlm.service /etc/systemd/system/   # after setting User= / Group=
+#   systemctl daemon-reload && systemctl enable --now contralto-vlm
+
+[Unit]
+Description=Contralto vision brain (llama-server, Qwen3-VL-8B)
+Wants=network-online.target
+After=network-online.target tailscaled.service
+
+[Service]
+Type=exec
+User=contralto
+Group=contralto
+# Host-RAM prompt cache cap in MiB (llama.cpp default 8192): keeps a 16 GB machine out of OOM. The env file can override it.
+Environment=LLAMA_ARG_CACHE_RAM=1024
+EnvironmentFile=/etc/contralto/contralto-vlm.env
+ExecStartPre=/bin/sh -c 'for i in $(seq 60); do ip -o addr show | grep -qF " ${CONTRALTO_VLM_BIND}/" && exit 0; sleep 2; done; echo "address ${CONTRALTO_VLM_BIND} not present" >&2; exit 1'
+ExecStart=/bin/sh -c 'exec "${CONTRALTO_VLM_LLAMA}" \
+    -m "${CONTRALTO_VLM_MODELS}/Qwen3VL-8B-Instruct-Q4_K_M.gguf" \
+    --mmproj "${CONTRALTO_VLM_MODELS}/mmproj-Qwen3VL-8B-Instruct-F16.gguf" \
+    -ngl 999 -fa on -ctk q8_0 -ctv q8_0 -c 12288 -np 2 -ub 1024 --jinja \
+    --host "${CONTRALTO_VLM_BIND}" --port "${CONTRALTO_VLM_PORT:-8091}" \
+    ${CONTRALTO_VLM_EXTRA}'
+ExecStartPost=/bin/sh -c 'for i in $(seq 60); do curl -sf -m 2 "http://${CONTRALTO_VLM_BIND}:${CONTRALTO_VLM_PORT:-8091}/health" >/dev/null && exit 0; sleep 2; done; echo "contralto-vlm did not become healthy" >&2; exit 1'
+TimeoutStartSec=240
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=10
+
+# Hardening (GPU access via /dev/dri is kept: no PrivateDevices)
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=read-only
+# Mesa/Vulkan shader cache of the service user
+ReadWritePaths=%h/.cache
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

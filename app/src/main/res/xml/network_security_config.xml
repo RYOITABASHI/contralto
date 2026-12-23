@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Network policy for Contralto.
+
+  Contralto talks to the brain endpoint(s) the owner configures in the app (none by default) and, only after the owner signed
+  in to ChatGPT in the settings, to auth.openai.com and api.openai.com. Screen content leaves the phone to nobody else. The two
+  OpenAI hosts are HTTPS only, here and in code (OpenAiGuard, its own client).
+
+  The allowed hosts are address RANGES: loopback / localhost (an on-device llama-server), RFC1918 private addresses
+  (the home LAN), CGNAT 100.64.0.0/10 and *.ts.net (Tailscale), IPv6 loopback / fc00::/7. Android's network security
+  config can only list fixed host names, not ranges, so cleartext HTTP is permitted here in general and the ranges are
+  ENFORCED in code by EndpointGuard (app/src/main/java/dev/contralto/app/BrainSettings.kt):
+    - a configured endpoint outside the ranges is refused when saved and when the brain is built;
+    - the brain's HTTP client resolves names only to addresses in the ranges, follows no redirects, and checks every
+      request URL again.
+  HTTP inside a tailnet is encrypted by WireGuard; on a LAN it is not. Use HTTPS where that matters.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">openai.com</domain>
+        <domain includeSubdomains="true">chatgpt.com</domain>
+    </domain-config>
+</network-security-config>

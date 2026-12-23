@@ -1,0 +1,1316 @@
+0.1足す0.2は | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=0.3です | settings=null
+100割る7は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=約14.29です | settings=null
+10÷4 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=2.5です | settings=null
+10割る3は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=約3.33です | settings=null
+12 分 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+12×3は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=36です | settings=null
+12かける3 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=36です | settings=null
+12かける3は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=36です | settings=null
+12時に起こして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+1つ目 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+1足す1は | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=2です | settings=null
+20引く30は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=マイナス10です | settings=null
+2かける3足す4かける5は | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=26です | settings=null
+2たす3かける4は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=14です | settings=null
+2画面にして、3つ目をポップアップで開きますか？ | null | null | POPUP | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+2画面にしました | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+2画面をやめて | null | Exit(keep=null) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+2画面をやめて／全画面にして | null | Exit(keep=null) | FULLSCREEN | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+2番 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+3.5足す1.2はいくつ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=4.7です | settings=null
+300m先、国道1号 方面 右折 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+3は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+3引く5は | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=マイナス2です | settings=null
+3画面で | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+3画面で… | null | Unknown(name=…) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+3画面でマップ、Spotify、YouTubeを開いて | null | Split(apps=[com.google.android.apps.maps, com.spotify.music, com.google.android.youtube], arrangement=ANY) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+3画面でマップ、YouTube、Chrome | null | Split(apps=[com.google.android.apps.maps, com.google.android.youtube, com.android.chrome], arrangement=ANY) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+3画面で設定、時計、電卓を開いて | null | Unknown(name=電卓) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+3画面は自動では作れません | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+5.3 km · 13:45 到着 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+5割る0は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=0では割れません | settings=null
+5足す | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+7時に起こして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+<アプリ>で<項目>を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+AIを使わない経路 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+AとBを上下で | null | Unknown(name=A) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Bluetoothの接続先は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BLUETOOTH | arith=null | settings=null
+Bluetoothの状態は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BLUETOOTH | arith=null | settings=null
+Bluetoothの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=BLUETOOTH/Bluetoothの設定を開きました
+Bluetoothはオン？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BLUETOOTH | arith=null | settings=null
+Bluetoothをオフにして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Bluetoothを切って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Bluetoothオンかな | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BLUETOOTH | arith=null | settings=null
+Bluetooth切って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Bluetooth設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=BLUETOOTH/Bluetoothの設定を開きました
+Chromeで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Chromeで<URL>を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+Chromeでexample.comを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Chromeでexample.comを開いて、このページのタイトルを教えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+Chromeでexample.netを開いて、このページのタイトルを教えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+Chromeでwikipedia.orgを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Chromeは今の画面に見えていないので、裏で開きます。画面はこのままです | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Chromeを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Claude の画面はそのまま | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Claude の画面はそのままにする | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Claude アプリでない方のペイン | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+GPSはついてる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=LOCATION | arith=null | settings=null
+Wi-Fi | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fiって接続されてる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiつながってる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiの状態は | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiの状態は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiの状態を教えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=WIFI/Wi-Fiの設定を開きました
+Wi-Fiはオン | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiはオンで、接続されています | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiはオンですか | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiはオンになってる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiはオン？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiをオン | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fiをオンにして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fiオフ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fiオン | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fiオンなの | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fi設定を表示して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=WIFI/Wi-Fiの設定を開きました
+WiFiつながってる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+WiFiはつながってる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+YouTube が 3 つあります。1つ目 youtube、2つ目 tv、3つ目 kids。どれにしますか？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+YouTubeを小窓で | null | Popup(app=com.google.android.youtube) | POPUP | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+YouTubeを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+calcをポップアップで開きました | null | null | POPUP | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+calcを全画面にしました | null | Unknown(name=calc) | FULLSCREEN | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+koe が作った新しいタスク | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+re:[0-9]{1,2}[:：時][0-9]{2} | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+remember に入れて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+{st[1]}を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+〇〇をポップアップで開いて | null | Unknown(name=〇〇) | POPUP | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+〜しますか？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+あと12分、13:45に到着予定です | null | null | NONE | Eta | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+あと何キロ？ | null | null | NONE | Distance | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+あと何分で着く？ | null | null | NONE | Eta | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+あと何分？ | null | null | NONE | Eta | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+いいえ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+いま何時 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=TIME | arith=null | settings=null
+うらで電卓を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+おやすみモードになってる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=DND | arith=null | settings=null
+おやすみモードの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=DND/おやすみモードの設定を開きました
+おやすみモードは？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=DND | arith=null | settings=null
+このアプリは2画面に対応していません。全画面かポップアップで開きますか？ | null | null | POPUP | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+このサイトを下にスクロール | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+このページのタイトルを教えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+このメールを読んでカレンダーに追加して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+この画面の向きでは上下に分けられないので、左右にしました | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+この組み合わせを保存して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+すべてのアプリでマルチウィンドウ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+そのままにしました | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+どちら側に出すか／ポップアップで開くかはまだ選べない | null | null | POPUP | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+どのルート？ | null | null | NONE | Route | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+はい | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ほげとSpotifyを2画面で | null | Unknown(name=ほげ) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+まえで設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+やめて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+やめておく | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+やめました | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アプリを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アプリ一覧を表示して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アラームを確認して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+アラーム／タイマー | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+インターネットは使える？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=INTERNET | arith=null | settings=null
+インターネットは？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=INTERNET | arith=null | settings=null
+オンラインかな | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=INTERNET | arith=null | settings=null
+カメラ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カレンダー | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カレンダー の選択を忘れてください。 | カレンダー | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カレンダーの選択を忘れて | カレンダー | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カレンダーはどっちか聞き直して | カレンダー | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カレンダーはどのアプリか、また聞いて | カレンダー | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カレンダーを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ガソリンスタンド | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ガソリンスタンドを経由地に追加して | null | null | NONE | AddStop(place=ガソリンスタンド) | ガソリンスタンドを経由地に追加しますか？ | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+キッズの方 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+キーボードを使い終わったら続けます | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+コンビニ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+サイレントモードは | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=RINGER | arith=null | settings=null
+サウンドの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=SOUND/サウンドの設定を開きました
+ストップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ストレージの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=STORAGE/ストレージの設定を開きました
+ストレージ設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=STORAGE/ストレージの設定を開きました
+スポティファイ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+スマホが自分で 0.3 秒で動く | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+タイマーを止めて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+データ通信つながってる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=MOBILE_DATA | arith=null | settings=null
+ナビの到着時刻は？ | null | null | NONE | Eta | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+ナビの画面から読み取れませんでした | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+ナビを終了して | null | null | NONE | StopNavigation | ナビを終了しますか？ | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+ナビを終了しますか？ | null | null | NONE | StopNavigation | ナビを終了しますか？ | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+ナビを開始して | null | null | NONE | StartNavigation | ナビを開始しますか？ | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+ナビ／経路 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+ネットつながってる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=INTERNET | arith=null | settings=null
+ネットつながってる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=INTERNET | arith=null | settings=null
+ネットの状態なの | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=INTERNET | arith=null | settings=null
+バックグラウンドでChromeを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+バッテリーの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=BATTERY/バッテリーの設定を開きました
+バッテリーは？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BATTERY | arith=null | settings=null
+バッテリー残量は | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BATTERY | arith=null | settings=null
+フェリーを避けて | null | null | NONE | AvoidTolls | 有料道路を避けるルートにしますか？ | null | f:フェリーを避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+フライトモードになってる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=AIRPLANE | arith=null | settings=null
+ブルーツースの状態どう | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BLUETOOTH | arith=null | settings=null
+ブルートゥースはつながってる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=BLUETOOTH | arith=null | settings=null
+ペインのホーム | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ページ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+ページを要約して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+ページ／サイト／URL／タブ／検索結果 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+ホテルを調べて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ホームに戻って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=true | status=null | arith=null | settings=null
+ホームへ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=true | status=null | arith=null | settings=null
+ホーム画面へ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=true | status=null | arith=null | settings=null
+ボリュームどれくらい | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=VOLUME | arith=null | settings=null
+ポップアップで | null | null | POPUP | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ポップアップで開きました | null | null | POPUP | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マイナス3足す5は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=2です | settings=null
+マップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マップ、YouTube、Chromeを3画面で | null | Split(apps=[com.google.android.apps.maps, com.google.android.youtube, com.android.chrome], arrangement=ANY) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マップとSpotifyを2画面で開いて | null | Split(apps=[com.google.android.apps.maps, com.spotify.music], arrangement=ANY) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マップとSpotifyを上下で開いて | null | Split(apps=[com.google.android.apps.maps, com.spotify.music], arrangement=STACKED) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マップとYouTubeを上下で | null | Split(apps=[com.google.android.apps.maps, com.google.android.youtube], arrangement=STACKED) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マップとYouTubeを左右に | null | Split(apps=[com.google.android.apps.maps, com.google.android.youtube], arrangement=SIDE_BY_SIDE) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マップをポップアップで開いて | null | Popup(app=com.google.android.apps.maps) | POPUP | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マップを全画面にして | null | Exit(keep=com.google.android.apps.maps) | FULLSCREEN | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マップを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マナーモードにして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マナーモードになってる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=RINGER | arith=null | settings=null
+マナーモードになってる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=RINGER | arith=null | settings=null
+モデル名は SM-F956Q。これを使います | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+モバイルデータの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=MOBILE_DATA/モバイルネットワークの設定を開きました
+モバイルデータはオン？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=MOBILE_DATA | arith=null | settings=null
+モバイルネットワークの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=MOBILE_DATA/モバイルネットワークの設定を開きました
+ユーザー補助の設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=ACCESSIBILITY/ユーザー補助の設定を開きました
+ユーチューブ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ルートを教えて | null | null | NONE | Route | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+レイアウトを変えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ワイファイはオンですか | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+上にYouTube、下にマップ | null | Split(apps=[com.google.android.youtube, com.google.android.apps.maps], arrangement=STACKED) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+上にマップ下にYouTube | null | Split(apps=[com.google.android.apps.maps, com.google.android.youtube], arrangement=STACKED) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+上下にして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+上下に分けられない | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+下にスクロール | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+予定を忘れないように | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+予約して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+今のWi-Fiの状態 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+今は2画面ではありません | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+今何時かな | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=TIME | arith=null | settings=null
+今何時？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=TIME | arith=null | settings=null
+今日は何日？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=DATE | arith=null | settings=null
+今日は何曜日？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=DATE | arith=null | settings=null
+今日は雨？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+今日何日？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=DATE | arith=null | settings=null
+今日何曜日 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=DATE | arith=null | settings=null
+位置情報の設定を見せて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=LOCATION/位置情報の設定を開きました
+位置情報の設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=LOCATION/位置情報の設定を開きました
+位置情報はオンですか | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=LOCATION | arith=null | settings=null
+位置情報はオンになってる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=LOCATION | arith=null | settings=null
+何時ごろ到着する？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+何時ごろ着く | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+何時に出発する？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+何時に到着する？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+何時に帰れる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+何時に着きそう？ | null | null | NONE | Eta | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+何時に着く | null | null | NONE | Eta | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+何時に着く？ | null | null | NONE | Eta | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+何時？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=TIME | arith=null | settings=null
+何曜日？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=DATE | arith=null | settings=null
+保存 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+充電してる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BATTERY | arith=null | settings=null
+充電してる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BATTERY | arith=null | settings=null
+充電どう？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BATTERY | arith=null | settings=null
+充電の状態は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BATTERY | arith=null | settings=null
+全画面で | null | null | FULLSCREEN | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+全画面でいいよ | null | null | FULLSCREEN | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+全画面で開きました | null | null | FULLSCREEN | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+全画面にして | null | Exit(keep=null) | FULLSCREEN | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+全画面に戻しました | null | Exit(keep=null) | FULLSCREEN | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+分割 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+分割を解除して | null | Exit(keep=null) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+分割時は片側で操作 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+分割表示が終わったので止めました | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+判断役に接続できません | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+到着は何時？ | null | null | NONE | Eta | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+到着時刻は？ | null | null | NONE | Eta | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+到着時刻を教えて | null | null | NONE | Eta | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+前で設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+前の分割画面が残っています。解除して新しく作りますか？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+前の分割画面はそのままにしました | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+前の画面に戻って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+右にユーチューブ、左にマップを開いて | null | Split(apps=[com.google.android.apps.maps, com.google.android.youtube], arrangement=SIDE_BY_SIDE) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+同じ名前のアプリ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+同じ名前のアプリで選んだ答えを忘れる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+国道1号 方面 右折 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+実行後にアプリを片付ける | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+少ない | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+左にマップ、右にYouTube | null | Split(apps=[com.google.android.apps.maps, com.google.android.youtube], arrangement=SIDE_BY_SIDE) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+左に時計、右に設定 | null | Split(apps=[com.sec.android.app.clockpackage, com.android.settings], arrangement=SIDE_BY_SIDE) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+戻って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+戻る | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+投稿 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+持ち主のアプリが前にある間は待つ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+操作手順のキャッシュ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+支払 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+新宿駅 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+新宿駅に行きたい | null | null | NONE | SetDestination(place=新宿駅) | 目的地を新宿駅に変更しますか？ | 新宿駅へのナビを開始しますか？/目的地を新宿駅に変更しますか？ | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+新宿駅へのナビを開始しますか？ | null | null | NONE | StartNavigation | ナビを開始しますか？ | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+新宿駅までナビして | null | null | NONE | SetDestination(place=新宿駅) | 目的地を新宿駅に変更しますか？ | 新宿駅へのナビを開始しますか？/目的地を新宿駅に変更しますか？ | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+新宿駅まで案内して | null | null | NONE | SetDestination(place=新宿駅) | 目的地を新宿駅に変更しますか？ | 新宿駅へのナビを開始しますか？/目的地を新宿駅に変更しますか？ | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+日付と時刻の設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=DATE/日付と時刻の設定を開きました
+日付は | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=DATE | arith=null | settings=null
+明るさの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=DISPLAY/ディスプレイの設定を開きました
+明日の天気は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+時刻は | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=TIME | arith=null | settings=null
+時計でストップウォッチのタブを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.android.deskclock, com.brave.browser, com.google.android.deskclock, com.microsoft.emmx, com.opera.browser, com.sec.android.app.clockpackage, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+時計でタイマーのタブを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.android.deskclock, com.brave.browser, com.google.android.deskclock, com.microsoft.emmx, com.opera.browser, com.sec.android.app.clockpackage, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+時計で世界時計のタブを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.android.deskclock, com.brave.browser, com.google.android.deskclock, com.microsoft.emmx, com.opera.browser, com.sec.android.app.clockpackage, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+時計のアラームで一番上のアラームの時刻を見て、Chromeのアドレス欄に入力して。確定はしないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+時計を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+時計アプリでストップウォッチのタブを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.android.deskclock, com.brave.browser, com.google.android.deskclock, com.microsoft.emmx, com.opera.browser, com.sec.android.app.clockpackage, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+最初 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+最後 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+最近使ったアプリ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+有料道路を避けて | null | null | NONE | AvoidTolls | 有料道路を避けるルートにしますか？ | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+未確認 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+東京タワーを経由地に追加して | null | null | NONE | AddStop(place=東京タワー) | 東京タワーを経由地に追加しますか？ | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+東京駅 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+検索 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+機内モードってオフ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=AIRPLANE | arith=null | settings=null
+機内モードの設定を出して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=AIRPLANE/機内モードの設定を開きました
+機内モードの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=AIRPLANE/機内モードの設定を開きました
+機内モードはオフ？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=AIRPLANE | arith=null | settings=null
+機内モードはオン？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=AIRPLANE | arith=null | settings=null
+機内モードをオフ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+機内モードをオフにして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+機内モードオフ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+次はどこで曲がる？ | null | null | NONE | NextTurn | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+残りは5.3kmです | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+残量は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BATTERY | arith=null | settings=null
+毎回消す | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+決済 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+注文確定 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+無線LANの状態は | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+片側にはホーム画面を出せない、分割をやめるなら仕切りを端まで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面そのままで設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面で、時計を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面で設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面と一致を確認できていませんが | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面はそのままで、設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面を下にスクロール | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面を見せて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+番号で答えてください | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+登録 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+目標 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+目的地を〇〇に変更して | null | null | NONE | SetDestination(place=〇〇) | 目的地を〇〇に変更しますか？ | 〇〇へのナビを開始しますか？/目的地を〇〇に変更しますか？ | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+目的地を東京駅に変えて | null | null | NONE | SetDestination(place=東京駅) | 目的地を東京駅に変更しますか？ | 東京駅へのナビを開始しますか？/目的地を東京駅に変更しますか？ | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+目的地を東京駅に変更 | null | null | NONE | SetDestination(place=東京駅) | 目的地を東京駅に変更しますか？ | 東京駅へのナビを開始しますか？/目的地を東京駅に変更しますか？ | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+目的地を東京駅に変更して | null | null | NONE | SetDestination(place=東京駅) | 目的地を東京駅に変更しますか？ | 東京駅へのナビを開始しますか？/目的地を東京駅に変更しますか？ | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+目的地を東京駅に変更しますか？ | null | null | NONE | SetDestination(place=東京駅) | 目的地を東京駅に変更しますか？ | 東京駅へのナビを開始しますか？/目的地を東京駅に変更しますか？ | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+着信音の設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=SOUND/サウンドの設定を開きました
+確定しないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+確実に自分のもの | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+端末情報で… | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+終わった | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+終了 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+自分の範囲 − 上に重なる全ウィンドウ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+表で見せて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+表で電卓を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+裏technique | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+裏で | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+裏で 時計を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+裏で、設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+裏で設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+複数アプリの計画と作業メモ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+言語の設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=LANGUAGE/言語の設定を開きました
+計画 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定でWi-Fiをオンにして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定でWi-Fiを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=WIFI/Wi-Fiの設定を開きました
+設定で〇〇を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定でアプリを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=APPS/アプリの設定を開きました
+設定でディスプレイを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=DISPLAY/ディスプレイの設定を開きました
+設定でディスプレイを開いて、画面モードの項目を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定でモデル名を見て、Chromeのアドレス欄に入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定で位置情報を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=LOCATION/位置情報の設定を開きました
+設定で明るさを上げて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定で画面を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定で端末情報を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定と時計を上下で開いて | null | Split(apps=[com.android.settings, com.sec.android.app.clockpackage], arrangement=STACKED) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定と電卓を2画面で開いて | null | Unknown(name=電卓) | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定の端末情報でAndroidのバージョンを見て、電卓でそれに10をかけて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定の端末情報でモデル名を見て、Chromeのアドレス欄に入力して。確定はしないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定アプリで通知を開いてください | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=NOTIFICATIONS/通知の設定を開きました
+話しかけるとスマホが自分で操作する | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+購入 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+足し算 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+足す5 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+送信 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+送信しないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+送金 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+途中でコンビニに寄って | null | null | NONE | AddStop(place=コンビニ) | コンビニを経由地に追加しますか？ | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+通知の設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=NOTIFICATIONS/通知の設定を開きました
+通知を見せて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+閉じる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で100わる4を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で12かける3を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で17に10をかける | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で5足す5 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で7たす8かける2を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で7たす8を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓をポップアップで開いて | null | Unknown(name=電卓) | POPUP | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電池あとどれくらい？ | null | null | NONE | Distance | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BATTERY | arith=null | settings=null
+電池どれくらい | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BATTERY | arith=null | settings=null
+電池はあと何パーセント | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BATTERY | arith=null | settings=null
+電池残量どれくらい | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BATTERY | arith=null | settings=null
+音の設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=SOUND/サウンドの設定を開きました
+音量いくつ？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=VOLUME | arith=null | settings=null
+音量はいくつ？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=VOLUME | arith=null | settings=null
+音量は？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=VOLUME | arith=null | settings=null
+音量を上げて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+音量上げ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+音量下げる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+高速を使わないで | null | null | NONE | AvoidTolls | 有料道路を避けるルートにしますか？ | null | h:高速道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+高速道路を避けるルートにしますか？ | null | null | NONE | AvoidTolls | 有料道路を避けるルートにしますか？ | null | h:高速道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+１２×３は何？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=36です | settings=null
+ﾊﾞｯｸｸﾞﾗｳﾝﾄﾞで電卓を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
++押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+0を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+1 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+10わる2を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=5です | settings=null
+123と入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+12かける3 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=36です | settings=null
+12月17日 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+17 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+1つ目 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+2 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+2たす3かける4を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=14です | settings=null
+2つ目のいいね | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+2番 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+2番目 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+3 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+5番 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+7を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+7押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+<アプリ>で<項目>を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+AB-C123 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+AB-C1230 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+AB-C1234 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+AB-C1239 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+AB-C123X | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ABC | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ABC123カメラ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ABCDEFGHIJKL | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ACTION | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+AIを使わない経路 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+ALERT device setting changed during | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Android | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Android バージョン 17 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Authorization | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+AにBをかける | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+BRAIN | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Bearer k | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Bluetooth | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Bluetoothの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=BLUETOOTH/Bluetoothの設定を開きました
+Bluetoothは有効ですか | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=BLUETOOTH | arith=null | settings=null
+Bluetoothを切り替えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Bluetoothを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=BLUETOOTH/Bluetoothの設定を開きました
+Buy now | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+C1234 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+C123X | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+COMMAND | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Calculator | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Camera | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Cancel | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Checkout | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Chrome | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ChromeTabbedActivity | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Chromeで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Chromeで<URL>を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+Chromeで<url>を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+Chromeでexample.comを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Chromeでexample.comを開いて、このページのタイトルを教えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+Chromeでexample.netを開いて、このページのタイトルを教えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+Chromeでwikipedia.orgを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Chromeでyahoo.co.jpを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Chromeのアドレス欄に入力して。確定はしないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Chromeを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Clock | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Connections | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+DOWN | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Display | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ERROR | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+English | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Example Domain | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Foreground | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Gallery | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Gmail | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Gmailのメールを読んでカレンダーに追加して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Go back. | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Google Wallet | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Google カレンダー | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Hello | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Hello Worldと入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Home must stay available as the way out | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+I think you should click settings | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+IANA | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Is Wi-Fi on? | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+LINE | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+LINEを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Learn more | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Learn moreを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Main | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Microsoft Authenticator | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+NG | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+No. | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+OK | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+OK open settings please. | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+OKを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+OKボタン | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+OKボタンタップして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+OKボタン押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+OK押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Open Settings | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Open YouTube Music | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Open the camera app | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Other | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+OtherNetwork | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Pay | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+PayPay | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+PayPayフリマ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Place order | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Post | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+QQ-0000 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+R5XY0000 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+RULES | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Reply | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Repost policy | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+SBI証券 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+SETTING CHANGED | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+SIMマネージャー押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+SM-F956O | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+SM-F956Q | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+STOP | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Save | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Send | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Sender settings | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Settings | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Share | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Software Version 9.5 build | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Sony Bank | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Stop please | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Stop! | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Subscribe | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+THU | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Thu | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Version 9.5 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Version 9.6 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Visible tab | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fi | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fi off | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fiの状態を確認して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=WIFI/Wi-Fiの設定を開きました
+Wi-Fiの詳細を見る | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fiはオンです | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiはオンになってる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiはオンになってる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+Wi-Fiをオフにしてくれる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fiをオンにして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fiを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Wi-Fi押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+YT Music | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Yes! | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+YouTube | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+YouTube Musicを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+YouTube が 3 つあります。1つ目 youtube、2つ目 tv、3つ目 kids。どれにしますか？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+YouTubeを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ZZ-9999 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+a down | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+a.b | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+a.m1 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+a.m2 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+a.memo1 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+a.memo2 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+abc | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+abcd | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+abcde | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+abcdefg | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+abcと入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+abd | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+abxd | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+action | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+actions | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+activity unchanged | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+activityName | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+alarms | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+am start -a android.intent.action.VIEW -d | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ambiguous | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.view.View | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.webkit.WebView | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.widget.Button | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.widget.EditText | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.widget.FrameLayout | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.widget.ImageButton | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.widget.ImageView | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.widget.LinearLayout | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.widget.ScrollView | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.widget.SeekBar | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.widget.Switch | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+android.widget.TextView | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+androidx.recyclerview.widget.RecyclerView | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+androidx.viewpager.widget.ViewPager | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+another command | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+answer | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+apk | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+app | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+app-debug.apk | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+apps.json | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+au PAY | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+auto | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+axyd | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+back | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+background | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+baseUrl | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+blocked | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+bluetooth押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+boom | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+bounds | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+brain | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+brainError | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+brainSteps | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+browser | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+build | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+c.d | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+calc | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+calc display | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+calculator | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+calculator.json | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+calculatorを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+camera | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+cancel | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+cat | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+changed | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+chrome | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+click Wi-Fi | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+click on the ok button | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+clock開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+cmd | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+cmd one | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+cold | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+collision, rerun | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.android.chrome | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.android.settings | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.android.settings.Settings | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.android.systemui | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.android.vending | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.azure.authenticator | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.calc | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.calc.Main | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.chase.sig.android | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.coinbase.android | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.Main | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.app | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.calc | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.cleaner | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.clock | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.cryptowallet | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.feed | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.home | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.launcher | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.memo | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.mybank | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.other | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.secret | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.shop | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.example.youtube.tv | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.google.android.apps.authenticator2 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.google.android.apps.maps | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.google.android.apps.photos | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.google.android.apps.walletnfcrel | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.google.android.apps.youtube.kids | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.google.android.apps.youtube.music | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.google.android.calendar | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.google.android.deskclock | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.google.android.gm | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.google.android.youtube | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.google.android.youtube.tv | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.launcher | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.nttdocomo.android.dpayment | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.osp.app.signin | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.paypal.android.p2pmobile | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.samsung.android.calendar | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.samsung.android.lool | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.samsung.android.spay | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.samsung.android.wallpaper.live | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.sec.android.app.camera | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.sec.android.app.clockpackage | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.sec.android.app.myfiles | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.sec.android.app.popupcalculator | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.sec.android.gallery3d | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.unknown.app | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.unknown.vendor.app | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+com.x | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+command | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+content | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+contentDescription | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+correct | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+cover 968x2376 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+date | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+de-DE | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+debug | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+declined | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+dev.koe.app | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+device lock timeout | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+done | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+dump | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+dumpsys activity recents | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+d払い | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+en-US | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+endpoints restored | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+example.com | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+example.comと入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+example.comのページタイトルをクロームで見て電卓で文字数を… | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+example.comを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+example.orgと入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+expect | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+expected brain, got | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+expected text not found | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+fg | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+formula | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+formula mismatch | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+fr-FR | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+getprop | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+global | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+go back | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+go home | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=true | status=null | arith=null | settings=null
+goal | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+hello | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+hello world | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+hidden | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+home | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=true | status=null | arith=null | settings=null
+https://wikipedia.org/wiki/Android へ移動して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+iana | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+in front | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+install | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+is wifi on | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+is wifi on? | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=WIFI | arith=null | settings=null
+it did not read model | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ja-JP | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.auone.wallet | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.co.daiwahouse.app | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.co.mizuhobank.mizuhoapp | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.co.mufg.bk.app | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.co.netbk | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.co.rakuten.pay | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.co.sbisec.android | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.co.smbc.direct | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.co.sonybank.app | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.co.yahoo.android.paypayfleamarket | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.naver.line.android | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.ne.paypay.android.app | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+jp.ne.paypay.bank | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+kids | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+kind | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+klingon | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+koe が作った新しいタスク | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+koe-orch | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+koe-s1-cache | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+koe-s1-ro | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+kotab | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+launch | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+launch chrome | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+launch-alias | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+launch-fold | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+m.jsonl | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+messages | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+missing | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+model | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+nav | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+needs brain | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+no app match | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+no command metrics | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+no node match | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+no plan | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+nodes | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+non-clickable child redirects to row | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+note | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+null | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+off | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+open Chrome | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+open camera | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+open connections | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+open example.com in chrome | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+open settings | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+open settings please | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+open the camera | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+other | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+other.pkg | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+outcome | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+outputs | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+packageName | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+pkg | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+plan | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+playstore | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+png | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+press the back button | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+qwen3vl | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+re:[0-9]{1,2}[:：時][0-9]{2} | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+read this email and add it to my calendar | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+recipes.json | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+refused | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+remember | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+remember に入れて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+replace | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+resourceId | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+result | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+results.jsonl | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+retry | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+role | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+row, not the switch | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+run | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+runs | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+screen unchanged | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+screen-miss | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+scroll | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+scroll down | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+scroll up | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+scrollable | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+secure | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+selected | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+serial | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+serialは ABC。これを使います | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+server is shutting down | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+settings開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+setup | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+shell | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+sideways | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+sleep | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+stage | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+start | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+steps | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+still on sub-page | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+stop | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+stop it | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+stopped | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+stuck | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+succeeds | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+system | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tab | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tab not selected | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tabbed | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tap | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tap Bluetooth | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tap OK | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tap on the icon area | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tap テザリング | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tap-calc | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tap-idle-fail | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tap-webview | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tapt | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+temperature | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+text | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+the brain must not be asked | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+the brain must not be asked on a foreign app | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+third | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tier | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tier0 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+title | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+total | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+totalMs | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+true | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+turn wifi off | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+tv | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+type | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+type Hello | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+type hello | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+type hello world | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+type it but don't submit | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+url | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+url bar | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+urlbar | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+utf-8 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+v768,n | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+visit example.com | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+what is on the screen | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+what is this | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+what's on screen? | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+wifi | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+wm size | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+write it without sending | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+x.y | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+yes | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+youtube | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+youtubeを開いてください | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+zero-area | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+zh-CN | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+zh-Hans-CN | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+{date}に予定 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+{date}に追加 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+{model}を送る | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+{other}を書く | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+{st[1]}を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+、 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「1」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「2」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「3」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「おはよう」と入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「かける」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「こんにちは」って入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「わる」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「イコール」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「クリア」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「ストップウォッチ」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+「タイマー」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+「ディスプレイ」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「バッテリー」を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「何でも」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+「画面モード」を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+あの、戻ってお願いします！ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+いいえ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+いいですよ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+いいね | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+いいね 250をタップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+いいよ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+いい感じに書いといて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+いや | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+うらで電卓を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+うん | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+うーん | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+えっと、かめらを開いてください。 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+えーと YouTube 開いてください | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+えーと、Wi-Fiの詳細を見る。 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+えーと、設定を開いてください。 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+お支払いへ進む | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+お願い | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+お願いします | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+かける | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+かけるを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+かめら | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+かめらを起動して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+かれんだー | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+きゃんせる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+けいさんきを起動して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ここで一番上の記事を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+このページのタイトルを教えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+このページのタイトルを教えて、それから戻って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+このページの最初の文は何語で書かれている？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+このページを要約して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+このメールを読んでカレンダーに追加して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+この画面で一番安いのは？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+この画面で一番安いラーメンは何？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+この記事は何についての記事？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+こんにちは | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+こんにちはと入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+さっきの型番をいい感じに書いといて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+すとっぷ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+せっていをひらいて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+せっていを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+その他 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+その他の接続設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+たすを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+だめ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ちがう | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ちょっとカメラ開いてくれる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ちょっと待って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+とめて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+どれを押せばいい | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+なし | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+なって いません | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+なっていません | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ななを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ねえ、ユーチューブ開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+はい | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+はい。 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+はを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ひくを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ふがふがでexample.comを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ふたつめ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+まえで設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+みずほ銀行 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+もどって | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+やめて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+やめてよ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+やめとく | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ゆうちょ通帳 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+わる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+わるを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アカウント | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アドレスバーにexample.comと入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アドレスバーのURLは？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+アドレス欄にSM-F956Qを入力 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アドレス欄にSM-F956Qを入力する（確定しない） | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アドレス欄にXを入力 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アドレス欄に{model}を入力 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アドレス欄に{model}を入力する | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アドレス欄に{model}を入力する（確定しない） | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+アラーム | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+アラームのタブで一番上の時刻を読む | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.android.deskclock, com.brave.browser, com.google.android.deskclock, com.microsoft.emmx, com.opera.browser, com.sec.android.app.clockpackage, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+アラームを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+アンドロイド | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+イコール | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+イコールを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+オッケー | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+オフ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+オフです | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+オン | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+オンです | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カメラ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カメラを起動して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カメラを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カメラアプリを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カメラ開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カメラ開けて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カレンダー | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カレンダーを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カレンダー開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+カートに入れて購入 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+キッズじゃなくてtvの方 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+キッズの方 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+キャンセル | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+キャンセルの方法を調べて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+キャンセルを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ギャラリー | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ギャラリーを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ギャラリー開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+クリア | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+クリア@com.sec.android.app.popupcalculator | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+クリアを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+クロームでgoogle.comを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+クロームを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+クローム開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+グーグルカレンダーを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+グーグルプレイを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ゲーム | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ゲームのタブを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+サウンドとバイブをタップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+シリアル番号 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+スクロールして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+スト ップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ストップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ストップ。 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ストップして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ストップウォッチ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+ストップウォッチをタップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+ストップウォッチ開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+ストップストップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ストップモーション | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ストップ！ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+スマホが自分で 0.3 秒で動く | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ソフトウェア情報 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ソフトウェア情報を開いてAndroidのバージョンを読む | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+タイマー | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+タイマーをとめて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+タイマーを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+ダメ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ダメです | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ダーク | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ダークモード | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ダークモードがオンか教えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ダークモードにして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+チャージ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ツイート | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+テザリング | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ディスプレイ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ディスプレイを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+デバイス | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+データ​使用量 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+データ使用量 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+データ使用量をタップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ナチュラル | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ネトフリでおすすめを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ハイ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+バックグラウンドでChromeを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+バッテリー | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+バッテリーを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+バージョン | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ファイルを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+フォト | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ブラウザを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ブルートゥースを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.google.android.apps.maps] | home=false | status=null | arith=null | settings=null
+プラスを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+プレイストアを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+プレイストア開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ペイント | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ホテルを調べて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ホーム | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=true | status=null | arith=null | settings=null
+ホームお願い | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=true | status=null | arith=null | settings=null
+ホームに戻って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=true | status=null | arith=null | settings=null
+ホーム画面に戻ってください | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=true | status=null | arith=null | settings=null
+ホーム画面へ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=true | status=null | arith=null | settings=null
+ボタン | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ポスト | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マイナスを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マップで東京駅を検索して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+マップを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メッセージを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メモ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メモで買い物リストを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メモと入力して確定しないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メモを書く | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メモを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メモアプリ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メモリークリーナー | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メモ帳 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メモ帳を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メモ開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+メールを送って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+モデル名 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+モデル名は QQ-0000。画面と一致を確認できていませんが、これを使います | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+モデル名は SM-F956Q。これを使います | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+モデル名はSM-F956Qです | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+モデル名を読む | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ユーチューブ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ユーチューブを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ユーチューブミュージック開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ユーチューブ開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ラインを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ラジオ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ラジオを起動して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ラジオ開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ラーメン | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ラーメンと入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ラーメン屋を探して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ログイン押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+一つ前に戻って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+一つ目 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+一番上の記事を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+一般管理 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+七 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+三を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+三菱UFJ銀行 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+上にスクロール | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+上にスクロールして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+上へ行って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+下にスクロール | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+下にスクロールしてください | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+中止 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+中止になった件を調べて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+予約して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+今すぐ止めて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+今すぐ買う | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+今何時 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=TIME | arith=null | settings=null
+今日は何曜日？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=DATE | arith=null | settings=null
+他のオプションを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+何か計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+何か面白いことをして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+何が書いてある | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+何でも | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+保存 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+保存されたネットワーク | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+保存をクリック | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+保存をタップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+保存を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+入力して。確定はしないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+入力して検索して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+入力しました | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+入力だけして保存はしないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+全体 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+写真を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+判断役に接続できません | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+前で設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+前の画面に戻って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+右にスクロール | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+同じ名前のアプリ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+同じ名前のアプリで選んだ答えを忘れる | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+名前 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+商品の詳細 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+地図を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+型番 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+型番 AB-C1234 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+天気を教えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+存在しないボタン押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+安全のため実行しません | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+実行後にアプリを片付ける | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+小数点を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+少ない | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+履歴 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+履歴を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+履歴ボタン押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+待ち合わせ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+待って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+待ってください | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+戻って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+戻ってください。 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+戻る | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+打开 Chrome | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+打开设置 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+投稿 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+投稿する | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+振込 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+掛け算を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+接続 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+接続の詳細 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+操作手順のキャッシュ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+支払 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+日付は 12月17日。これを使います | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+明るさ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+明るさ、ダークモード | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+明るさを上げて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+明日に会おう | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+明日に会おうと入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+明日の天気を教えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+時計 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+時計でアラームを7時に設定して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+時計でタイマーのタブを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.android.deskclock, com.brave.browser, com.google.android.deskclock, com.microsoft.emmx, com.opera.browser, com.sec.android.app.clockpackage, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+時計でタイマーを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+時計で世界時計のタブを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.android.deskclock, com.brave.browser, com.google.android.deskclock, com.microsoft.emmx, com.opera.browser, com.sec.android.app.clockpackage, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+時計のアラームで一番上のアラームの時刻を見て、Chromeのアドレス欄に入力して。確定はしないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+時計を起動して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+時計を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+時計を開いて、タイマーを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+時計アプリでアラームのタブを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.android.deskclock, com.brave.browser, com.google.android.deskclock, com.microsoft.emmx, com.opera.browser, com.sec.android.app.clockpackage, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+時計アプリでストップウォッチのタブを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.android.deskclock, com.brave.browser, com.google.android.deskclock, com.microsoft.emmx, com.opera.browser, com.sec.android.app.clockpackage, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+時計開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+最初 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+最初の | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+最後 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+有効 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+木 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+未確認 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+検索 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+検索をタップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+検索タブを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.chrome, com.brave.browser, com.microsoft.emmx, com.opera.browser, com.sec.android.app.sbrowser, org.mozilla.firefox] | home=false | status=null | arith=null | settings=null
+検索押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+検索欄 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+検索欄にラーメンと入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+検索欄に入れて、検索はしないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+検索欄に天気と入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+楽天ペイ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+機内モード | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+機内モードの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=AIRPLANE/機内モードの設定を開きました
+機内モードはオンになってる？ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=AIRPLANE | arith=null | settings=null
+機内モードをオフ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+機内モード押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+次のアラームの時刻を確認する | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [com.android.deskclock, com.google.android.deskclock, com.sec.android.app.clockpackage] | home=false | status=null | arith=null | settings=null
+次へ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+次へ押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+止まって | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+止めて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+止めてください | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+残高は… | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+毎回消す | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+決済 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+注文する | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+注文を確定する | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+注文確定 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+無効 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+猫 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+猫を検索して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面そのままで設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面で、時計を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面で設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面と一致を確認できていませんが | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面はそのままで、設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面を下にスクロール | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+画面モード | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+番号で答えてください | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+登録 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+目の保護モード | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+目の保護モードの設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+目標 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+確定しないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+確定はしないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+端末情報 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+端末情報で… | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+端末情報でモデル名を確認する | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+端末情報でモデル名を読む | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+端末情報を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+答えは36です | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+結果を言う | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+英語 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+表で電卓を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+裏technique | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+裏で | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+裏で 時計を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+裏で、設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+裏で設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+複数アプリの計画と作業メモ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+見ました | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+計画 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+計算 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+計算機で3÷2 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+計算機で7かける8を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+計算機を起動 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定で12かける3 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定でWi-Fiはオンか教えて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定でアプリを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=APPS/アプリの設定を開きました
+設定でディスプレイの項目を探して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定でディスプレイを… | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定でディスプレイを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=DISPLAY/ディスプレイの設定を開きました
+設定でディスプレイを開いて、画面モードの項目を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定でバッテリーを開いて、それから戻って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定でモデル名を見て、Chromeのアドレス欄に入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定で端末情報を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定の端末情報でAndroidのバージョンを見て、電卓でそれに10をかけて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定の端末情報でモデル名を見て、Chromeのアドレス欄に入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定の端末情報でモデル名を見て、Chromeのアドレス欄に入力して。確定はしないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定を開いてWi-Fiを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定を開いて、Wi-Fiを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定を開いて、Wi-Fiを見て | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定を開いてからWi-Fiを押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定を開いてと入力して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定アプリを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定メニュー | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+設定開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+話しかけるとスマホが自分で操作する | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+詳細設定 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+読みました | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+購入 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+購入する | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+足し算 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+足し算をタップ | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+返信を送る | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+送って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+送信 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+送信しないで | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+送信しないで下書きにして | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+送信を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+送金 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+通知 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+通知を押して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+連絡先を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で100わる4を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で100を4で割って | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で10から4を引いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で10たす1を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で12かける3 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で12かける3を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で12を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で17に10をかける | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で1わる0 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で3+4を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で3たす4 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で3ひく10 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で5に3を足して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で7たす8かける2を計算して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓で履歴を見る | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓を起動して | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓を開く | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓入力欄 36 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電卓開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電話 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+電話を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+鮮やか | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+２番目 | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+Ｃｈｒｏｍｅを開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ｶﾒﾗ開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ｺﾝﾋﾞﾆで支払う | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null
+ﾊﾞｯｸｸﾞﾗｳﾝﾄﾞで電卓を開いて | null | null | NONE | null | null | null | t:有料道路を避けるルートにしますか？ | [] | home=false | status=null | arith=null | settings=null

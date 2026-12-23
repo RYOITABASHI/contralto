@@ -1,0 +1,40 @@
+1	enter	ABOUT_PHONE	設定で、この端末の製造番号が載ってる画面を出して
+2	enter	DISPLAY	設定のどこで画面が消えるまでの時間を見られるか教えて
+3	enter	BATTERY	電池がどのアプリで減ってるか分かる画面を見せて
+4	enter	BLUETOOTH	イヤホンがつながってるか確認できるページを開いて
+5	enter	STORAGE	設定で、空き容量があとどれくらいか見せて
+6	enter	SOUND	着信音の大きさが今どうなってるか、設定で見たい
+7	enter	SECURITY	指紋の登録状況が見られる設定画面を開いて
+8	enter	NOTIFICATIONS	どのアプリが通知を出せるか一覧になってる画面を表示して
+9	enter	ABOUT_PHONE	スマホのAndroidバージョンが書いてある場所を見せて
+10	enter	ACCOUNTS	設定アプリで、使ってるGoogleアカウントの一覧が見たい
+11	enter	PRINTING	プリンターが見つかっているか分かる設定のページを出して
+12	enter	TEXT_SIZE	字が小さくて困ってるんだけど、大きさを選べる画面を出して
+13	enter	DISPLAY	まぶしいから、明るさを調整できるところを見せて
+14	enter	DATE	設定で時間帯が日本になってるか確認したい
+15	enter	LOCATION	アプリが位置情報を使ってるか調べられる画面に行って
+16	enter	DND	夜中に鳴らないようにする時間帯を決める設定画面はどこ？
+17	enter	ABOUT_PHONE	Show me the settings page that has the phone's serial number
+18	enter	BATTERY	Where in settings can I see which apps drain the battery?
+19	enter	TEXT_SIZE	Open the screen where I can pick a larger font
+20	enter	ABOUT_PHONE	打开能看到手机型号的设置页面
+21	stay	-	設定でダークモードをオンにして
+22	stay	-	文字をもっと大きくして設定画面を見せて
+23	stay	-	Wi-Fiを切ってから設定画面を開いて
+24	stay	-	明日の降水確率が分かる画面を出して
+25	stay	-	YouTubeの履歴のページを開いて
+26	stay	-	LINEの通知を切れる画面を見せて
+27	stay	-	アラームを7時に設定して画面を見せて
+28	stay	-	Chromeの設定画面でダウンロード先を見せて
+29	stay	-	近くの薬局の場所を見せて
+30	stay	-	バッテリーを長持ちさせるコツを教えて
+31	stay	-	通知を全部消して
+32	stay	-	カメラの画素数が高いスマホを教えて
+33	stay	-	設定で着信音を鳥の声に変えて
+34	stay	-	この記事の続きのページを開いて
+35	stay	-	冷蔵庫の設定温度は何度がいいか教えて
+36	stay	-	スマホ決済の残高が分かる画面を出して
+37	stay	-	音量を上げて設定を見せて
+38	stay	-	Turn on dark mode and show me the display settings
+39	stay	-	Show me the page about battery recycling
+40	stay	-	把字体调大，然后打开设置页面

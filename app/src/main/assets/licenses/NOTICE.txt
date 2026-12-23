@@ -1,0 +1,22 @@
+Contralto
+
+This product includes material from ClosePaw
+(Copyright 2026 ClosePaw Authors), licensed under the Apache License,
+Version 2.0 (see LICENSE):
+
+  * The package names of banking, brokerage, crypto, payment, wallet,
+    password-manager and authenticator apps in
+    core/src/main/kotlin/dev/contralto/core/safety/BlockedApps.kt
+    (entries marked "ClosePaw"), taken from ClosePaw's
+    app/src/main/assets/security/app_tiers.json ("BLOCKED" tier).
+
+  * Background mode (app/src/main/java/dev/contralto/app/bg/ and
+    app/src/main/aidl/android/hardware/display/IVirtualDisplayCallback.aidl):
+    the Shizuku virtual-display techniques (IDisplayManager.createVirtualDisplay
+    through ShizukuBinderWrapper with package-name fallbacks, the
+    IVirtualDisplayCallback stub, display flag choice, Shizuku newProcess shell
+    execution, last-frame reuse for an unchanged display, new-task launch for
+    apps already on the main display) are adapted from ClosePaw's
+    app/src/main/kotlin/ai/closepaw/platform/virtualdisplay/
+    (ShizukuDisplayTransport, ShizukuShellExecutor, ShizukuServiceProxyProvider,
+    VirtualDisplayPlatform, LastFrameCache, VirtualDisplayAppController).

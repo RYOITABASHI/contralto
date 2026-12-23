@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- releaseTest only: main's values-zh/a11y_label would otherwise win over releaseTest's values/ on a Chinese device. -->
+<resources>
+    <string name="a11y_label">Contralto rtest（发布测试版）</string>
+</resources>

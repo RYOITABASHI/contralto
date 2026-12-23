@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- releaseTest only: a distinct name so the side-by-side test install is not mistaken for the owner's Contralto. -->
+<resources>
+    <string name="app_name" translatable="false">Contralto rtest</string>
+    <string name="a11y_label">Contralto rtest (release test build)</string>
+</resources>

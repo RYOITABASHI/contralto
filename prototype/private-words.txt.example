@@ -1,0 +1,4 @@
+# Copy to private-words.txt (git-ignored). One regular expression per line, case-insensitive.
+# Everything that must never reach a fixture: names, handles, employers, shops, home network, own tools.
+Jane Example
+example-handle

@@ -1,0 +1,165 @@
+[
+ {
+  "label": "Chrome",
+  "packageName": "com.android.chrome",
+  "aliases": [
+   "くろーむ",
+   "ぐーぐるくろーむ",
+   "ぶらうざ"
+  ]
+ },
+ {
+  "label": "設定",
+  "packageName": "com.android.settings",
+  "aliases": [
+   "せってい",
+   "設定"
+  ]
+ },
+ {
+  "label": "Google Play Store",
+  "packageName": "com.android.vending",
+  "aliases": [
+   "ぷれいすとあ",
+   "ぐーぐるぷれい",
+   "ぷれいすとあ",
+   "ぷれいすとあ"
+  ]
+ },
+ {
+  "label": "ドライブ",
+  "packageName": "com.google.android.apps.docs",
+  "aliases": []
+ },
+ {
+  "label": "Maps",
+  "packageName": "com.google.android.apps.maps",
+  "aliases": [
+   "ちず",
+   "地図",
+   "まっぷ",
+   "ぐーぐるまっぷ",
+   "maps"
+  ]
+ },
+ {
+  "label": "メッセージ",
+  "packageName": "com.google.android.apps.messaging",
+  "aliases": [
+   "さんぶんえすえむえす",
+   "えすえむえす"
+  ]
+ },
+ {
+  "label": "フォト",
+  "packageName": "com.google.android.apps.photos",
+  "aliases": [
+   "ぐーぐるふぉと"
+  ]
+ },
+ {
+  "label": "Meet",
+  "packageName": "com.google.android.apps.tachyon",
+  "aliases": []
+ },
+ {
+  "label": "カレンダー",
+  "packageName": "com.google.android.calendar",
+  "aliases": []
+ },
+ {
+  "label": "Gmail",
+  "packageName": "com.google.android.gm",
+  "aliases": []
+ },
+ {
+  "label": "YouTube",
+  "packageName": "com.google.android.youtube",
+  "aliases": [
+   "ゆーちゅーぶ",
+   "youtube"
+  ]
+ },
+ {
+  "label": "連絡先",
+  "packageName": "com.samsung.android.app.contacts",
+  "aliases": []
+ },
+ {
+  "label": "通訳",
+  "packageName": "com.samsung.android.app.interpreter",
+  "aliases": []
+ },
+ {
+  "label": "Bixby",
+  "packageName": "com.samsung.android.bixby.agent",
+  "aliases": []
+ },
+ {
+  "label": "カレンダー",
+  "packageName": "com.samsung.android.calendar",
+  "aliases": []
+ },
+ {
+  "label": "電話",
+  "packageName": "com.samsung.android.dialer",
+  "aliases": []
+ },
+ {
+  "label": "カメラ",
+  "packageName": "com.sec.android.app.camera",
+  "aliases": [
+   "かめら"
+  ]
+ },
+ {
+  "label": "時計",
+  "packageName": "com.sec.android.app.clockpackage",
+  "aliases": [
+   "とけい",
+   "時計",
+   "あらーむ",
+   "くろっく"
+  ]
+ },
+ {
+  "label": "マイファイル",
+  "packageName": "com.sec.android.app.myfiles",
+  "aliases": [
+   "ふぁいる",
+   "ふぁいるまねーじゃー"
+  ]
+ },
+ {
+  "label": "電卓",
+  "packageName": "com.sec.android.app.popupcalculator",
+  "aliases": [
+   "でんたく",
+   "電卓",
+   "けいさんき",
+   "計算機",
+   "かりきゅれーたー"
+  ]
+ },
+ {
+  "label": "Galaxy Store",
+  "packageName": "com.sec.android.app.samsungapps",
+  "aliases": []
+ },
+ {
+  "label": "ボイスレコーダー",
+  "packageName": "com.sec.android.app.voicenote",
+  "aliases": []
+ },
+ {
+  "label": "ギャラリー",
+  "packageName": "com.sec.android.gallery3d",
+  "aliases": [
+   "がぞう",
+   "画像",
+   "しゃしん",
+   "写真",
+   "あるばむ"
+  ]
+ }
+]

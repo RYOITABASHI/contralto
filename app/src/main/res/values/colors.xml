@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Contralto palette (design: Main.dc.html). Dark only for now; the theme uses it in both system modes. -->
+<resources>
+    <color name="night">#FF17131C</color>
+    <color name="surface">#FF221C29</color>
+    <color name="raised">#FF2A2331</color>
+    <color name="line">#FF3A3142</color>
+    <color name="line2">#FF4A3F52</color>
+    <color name="brass">#FFD2AE6A</color>
+    <color name="ivory">#FFEFE8DD</color>
+    <color name="body">#FFD8D0DA</color>
+    <color name="ink2">#FFB5AAB8</color>
+    <color name="ink3">#FF9C90A0</color>
+    <color name="ok">#FF8FBF9A</color>
+    <color name="stop">#FFB4463E</color>
+</resources>

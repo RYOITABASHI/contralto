@@ -1,0 +1,1678 @@
+{
+ "packageName": "com.android.settings",
+ "activityName": "com.android.settings.Settings$ConnectionsSettingsActivity",
+ "screenWidth": 1856,
+ "screenHeight": 2160,
+ "nodes": [
+  {
+   "id": 0,
+   "parentId": -1,
+   "className": "android.widget.FrameLayout",
+   "bounds": {
+    "left": 742,
+    "top": 0,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 1,
+   "parentId": 0,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 742,
+    "top": 0,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 2,
+   "parentId": 1,
+   "className": "android.widget.FrameLayout",
+   "bounds": {
+    "left": 742,
+    "top": 0,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 3,
+   "parentId": 2,
+   "resourceId": "com.android.settings:id/action_bar_root",
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 742,
+    "top": 0,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 4,
+   "parentId": 3,
+   "resourceId": "android:id/content",
+   "className": "android.widget.FrameLayout",
+   "bounds": {
+    "left": 742,
+    "top": 0,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 5,
+   "parentId": 4,
+   "resourceId": "com.android.settings:id/included_window_inset",
+   "className": "android.widget.FrameLayout",
+   "bounds": {
+    "left": 742,
+    "top": 0,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 6,
+   "parentId": 5,
+   "resourceId": "com.android.settings:id/content_parent",
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 742,
+    "top": 0,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 7,
+   "parentId": 6,
+   "resourceId": "com.android.settings:id/coordinator",
+   "className": "android.widget.ScrollView",
+   "bounds": {
+    "left": 742,
+    "top": 0,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 8,
+   "parentId": 7,
+   "resourceId": "com.android.settings:id/sesl_floating_toolbar_layout",
+   "className": "android.widget.FrameLayout",
+   "bounds": {
+    "left": 742,
+    "top": 0,
+    "right": 1856,
+    "bottom": 280
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 9,
+   "parentId": 8,
+   "resourceId": "com.android.settings:id/action_bar",
+   "className": "android.view.ViewGroup",
+   "bounds": {
+    "left": 742,
+    "top": 94,
+    "right": 1856,
+    "bottom": 280
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 10,
+   "parentId": 9,
+   "text": "接続",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 162,
+    "right": 917,
+    "bottom": 223
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 11,
+   "parentId": 9,
+   "className": "androidx.appcompat.widget.LinearLayoutCompat",
+   "bounds": {
+    "left": 1775,
+    "top": 106,
+    "right": 1856,
+    "bottom": 280
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 12,
+   "parentId": 7,
+   "resourceId": "com.android.settings:id/app_bar",
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 742,
+    "top": 0,
+    "right": 1856,
+    "bottom": 280
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 13,
+   "parentId": 12,
+   "resourceId": "com.android.settings:id/collapsing_app_bar",
+   "className": "android.widget.FrameLayout",
+   "bounds": {
+    "left": 771,
+    "top": 0,
+    "right": 1827,
+    "bottom": 280
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 14,
+   "parentId": 7,
+   "resourceId": "com.android.settings:id/content_layout",
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 742,
+    "top": 280,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 15,
+   "parentId": 14,
+   "resourceId": "com.android.settings:id/content_frame",
+   "className": "android.widget.FrameLayout",
+   "bounds": {
+    "left": 742,
+    "top": 280,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 16,
+   "parentId": 15,
+   "resourceId": "com.android.settings:id/main_content",
+   "className": "android.widget.FrameLayout",
+   "bounds": {
+    "left": 742,
+    "top": 280,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 17,
+   "parentId": 16,
+   "resourceId": "com.android.settings:id/container_material",
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 742,
+    "top": 280,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 18,
+   "parentId": 17,
+   "resourceId": "android:id/list_container",
+   "className": "android.widget.FrameLayout",
+   "bounds": {
+    "left": 742,
+    "top": 280,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 19,
+   "parentId": 18,
+   "resourceId": "com.android.settings:id/recycler_view",
+   "className": "androidx.recyclerview.widget.RecyclerView",
+   "bounds": {
+    "left": 742,
+    "top": 280,
+    "right": 1856,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": true,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 20,
+   "parentId": 19,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 280,
+    "right": 1827,
+    "bottom": 441
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 21,
+   "parentId": 20,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 823,
+    "top": 280,
+    "right": 1827,
+    "bottom": 441
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 22,
+   "parentId": 21,
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 280,
+    "right": 1624,
+    "bottom": 441
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 23,
+   "parentId": 22,
+   "resourceId": "com.android.settings:id/title_frame",
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 315,
+    "right": 950,
+    "bottom": 366
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 24,
+   "parentId": 23,
+   "text": "Wi-Fi",
+   "resourceId": "android:id/title",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 315,
+    "right": 950,
+    "bottom": 366
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 25,
+   "parentId": 22,
+   "text": "HomeExample-5G",
+   "resourceId": "android:id/summary",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 366,
+    "right": 1034,
+    "bottom": 406
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 26,
+   "parentId": 21,
+   "resourceId": "android:id/widget_frame",
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 1624,
+    "top": 280,
+    "right": 1804,
+    "bottom": 441
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 27,
+   "parentId": 26,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 1630,
+    "top": 280,
+    "right": 1763,
+    "bottom": 441
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 28,
+   "parentId": 27,
+   "resourceId": "com.android.settings:id/switch_divider_normal",
+   "className": "android.view.View",
+   "bounds": {
+    "left": 1630,
+    "top": 328,
+    "right": 1632,
+    "bottom": 392
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 29,
+   "parentId": 27,
+   "contentDescription": "Wi-Fi",
+   "resourceId": "android:id/switch_widget",
+   "className": "android.widget.Switch",
+   "bounds": {
+    "left": 1632,
+    "top": 280,
+    "right": 1763,
+    "bottom": 441
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "checked": true,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 30,
+   "parentId": 19,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 441,
+    "right": 1827,
+    "bottom": 592
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 31,
+   "parentId": 30,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 823,
+    "top": 441,
+    "right": 1827,
+    "bottom": 592
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 32,
+   "parentId": 31,
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 456,
+    "right": 1624,
+    "bottom": 577
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 33,
+   "parentId": 32,
+   "resourceId": "com.android.settings:id/title_frame",
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 491,
+    "right": 1028,
+    "bottom": 542
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 34,
+   "parentId": 33,
+   "text": "Bluetooth",
+   "resourceId": "android:id/title",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 491,
+    "right": 1028,
+    "bottom": 542
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 35,
+   "parentId": 31,
+   "resourceId": "android:id/widget_frame",
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 1624,
+    "top": 441,
+    "right": 1804,
+    "bottom": 592
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 36,
+   "parentId": 35,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 1630,
+    "top": 441,
+    "right": 1763,
+    "bottom": 592
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 37,
+   "parentId": 36,
+   "resourceId": "com.android.settings:id/switch_divider_normal",
+   "className": "android.view.View",
+   "bounds": {
+    "left": 1630,
+    "top": 484,
+    "right": 1632,
+    "bottom": 548
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 38,
+   "parentId": 36,
+   "contentDescription": "Bluetooth",
+   "resourceId": "android:id/switch_widget",
+   "className": "android.widget.Switch",
+   "bounds": {
+    "left": 1632,
+    "top": 441,
+    "right": 1763,
+    "bottom": 592
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "checked": true,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 39,
+   "parentId": 19,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 592,
+    "right": 1827,
+    "bottom": 743
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 40,
+   "parentId": 39,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 823,
+    "top": 592,
+    "right": 1827,
+    "bottom": 743
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 41,
+   "parentId": 40,
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 607,
+    "right": 1624,
+    "bottom": 728
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 42,
+   "parentId": 41,
+   "resourceId": "com.android.settings:id/title_frame",
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 642,
+    "right": 1340,
+    "bottom": 693
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 43,
+   "parentId": 42,
+   "text": "NFC/おサイフケータイ 設定",
+   "resourceId": "android:id/title",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 642,
+    "right": 1340,
+    "bottom": 693
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 44,
+   "parentId": 40,
+   "resourceId": "android:id/widget_frame",
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 1624,
+    "top": 592,
+    "right": 1804,
+    "bottom": 743
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 45,
+   "parentId": 44,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 1630,
+    "top": 592,
+    "right": 1763,
+    "bottom": 743
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 46,
+   "parentId": 45,
+   "resourceId": "com.android.settings:id/switch_divider_normal",
+   "className": "android.view.View",
+   "bounds": {
+    "left": 1630,
+    "top": 635,
+    "right": 1632,
+    "bottom": 699
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 47,
+   "parentId": 45,
+   "contentDescription": "NFC/おサイフケータイ 設定",
+   "resourceId": "android:id/switch_widget",
+   "className": "android.widget.Switch",
+   "bounds": {
+    "left": 1632,
+    "top": 592,
+    "right": 1763,
+    "bottom": 743
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "checked": true,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 48,
+   "parentId": 19,
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 771,
+    "top": 743,
+    "right": 1827,
+    "bottom": 801
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 49,
+   "parentId": 19,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 801,
+    "right": 1827,
+    "bottom": 952
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 50,
+   "parentId": 49,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 823,
+    "top": 816,
+    "right": 1804,
+    "bottom": 937
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 51,
+   "parentId": 50,
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 816,
+    "right": 1653,
+    "bottom": 937
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 52,
+   "parentId": 51,
+   "resourceId": "com.android.settings:id/title_frame",
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 851,
+    "right": 1340,
+    "bottom": 902
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 53,
+   "parentId": 52,
+   "text": "ウルトラワイドバンド(UWB)",
+   "resourceId": "android:id/title",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 851,
+    "right": 1340,
+    "bottom": 902
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 54,
+   "parentId": 50,
+   "resourceId": "android:id/widget_frame",
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 1653,
+    "top": 816,
+    "right": 1804,
+    "bottom": 937
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 55,
+   "parentId": 54,
+   "resourceId": "android:id/switch_widget",
+   "className": "android.widget.Switch",
+   "bounds": {
+    "left": 1670,
+    "top": 847,
+    "right": 1763,
+    "bottom": 905
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "checked": true,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 56,
+   "parentId": 19,
+   "text": "近くのデバイスの正確な位置情報を特定します。",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 771,
+    "top": 952,
+    "right": 1827,
+    "bottom": 1058
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 57,
+   "parentId": 19,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 1058,
+    "right": 1827,
+    "bottom": 1209
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 58,
+   "parentId": 57,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 823,
+    "top": 1058,
+    "right": 1827,
+    "bottom": 1209
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 59,
+   "parentId": 58,
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 1073,
+    "right": 1624,
+    "bottom": 1194
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 60,
+   "parentId": 59,
+   "resourceId": "com.android.settings:id/title_frame",
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 1108,
+    "right": 1047,
+    "bottom": 1159
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 61,
+   "parentId": 60,
+   "text": "機内モード",
+   "resourceId": "android:id/title",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 1108,
+    "right": 1047,
+    "bottom": 1159
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 62,
+   "parentId": 58,
+   "resourceId": "android:id/widget_frame",
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 1624,
+    "top": 1058,
+    "right": 1804,
+    "bottom": 1209
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 63,
+   "parentId": 62,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 1630,
+    "top": 1058,
+    "right": 1763,
+    "bottom": 1209
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 64,
+   "parentId": 63,
+   "resourceId": "com.android.settings:id/switch_divider_normal",
+   "className": "android.view.View",
+   "bounds": {
+    "left": 1630,
+    "top": 1101,
+    "right": 1632,
+    "bottom": 1165
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 65,
+   "parentId": 63,
+   "contentDescription": "機内モード",
+   "resourceId": "android:id/switch_widget",
+   "className": "android.widget.Switch",
+   "bounds": {
+    "left": 1632,
+    "top": 1058,
+    "right": 1763,
+    "bottom": 1209
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "checked": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 66,
+   "parentId": 19,
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 771,
+    "top": 1209,
+    "right": 1827,
+    "bottom": 1267
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 67,
+   "parentId": 19,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 1267,
+    "right": 1827,
+    "bottom": 1418
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 68,
+   "parentId": 67,
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 1282,
+    "right": 1804,
+    "bottom": 1403
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 69,
+   "parentId": 68,
+   "resourceId": "com.android.settings:id/title_frame",
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 1317,
+    "right": 1145,
+    "bottom": 1368
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 70,
+   "parentId": 69,
+   "text": "SIMマネージャー",
+   "resourceId": "android:id/title",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 1317,
+    "right": 1145,
+    "bottom": 1368
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 71,
+   "parentId": 19,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 1418,
+    "right": 1827,
+    "bottom": 1569
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 72,
+   "parentId": 71,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 1418,
+    "right": 1827,
+    "bottom": 1569
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 73,
+   "parentId": 72,
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 1422,
+    "right": 1775,
+    "bottom": 1565
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 74,
+   "parentId": 73,
+   "text": "モバイルネットワーク",
+   "resourceId": "android:id/title",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 1468,
+    "right": 1213,
+    "bottom": 1519
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 75,
+   "parentId": 19,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 1569,
+    "right": 1827,
+    "bottom": 1720
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 76,
+   "parentId": 75,
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 1584,
+    "right": 1804,
+    "bottom": 1705
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 77,
+   "parentId": 76,
+   "resourceId": "com.android.settings:id/title_frame",
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 1619,
+    "right": 1086,
+    "bottom": 1670
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 78,
+   "parentId": 77,
+   "text": "データ​使用量",
+   "resourceId": "android:id/title",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 1619,
+    "right": 1086,
+    "bottom": 1670
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 79,
+   "parentId": 19,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 1720,
+    "right": 1827,
+    "bottom": 1871
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 80,
+   "parentId": 79,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 1720,
+    "right": 1827,
+    "bottom": 1871
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 81,
+   "parentId": 80,
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 1724,
+    "right": 1775,
+    "bottom": 1867
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 82,
+   "parentId": 81,
+   "text": "テザリング",
+   "resourceId": "android:id/title",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 1770,
+    "right": 1018,
+    "bottom": 1821
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 83,
+   "parentId": 19,
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 771,
+    "top": 1871,
+    "right": 1827,
+    "bottom": 1929
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 84,
+   "parentId": 19,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 1929,
+    "right": 1827,
+    "bottom": 2080
+   },
+   "clickable": true,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 85,
+   "parentId": 84,
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 1944,
+    "right": 1804,
+    "bottom": 2065
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 86,
+   "parentId": 85,
+   "resourceId": "com.android.settings:id/title_frame",
+   "className": "android.widget.RelativeLayout",
+   "bounds": {
+    "left": 823,
+    "top": 1979,
+    "right": 1164,
+    "bottom": 2030
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 87,
+   "parentId": 86,
+   "text": "その他の接続設定",
+   "resourceId": "android:id/title",
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 823,
+    "top": 1979,
+    "right": 1164,
+    "bottom": 2030
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 88,
+   "parentId": 19,
+   "className": "android.widget.TextView",
+   "bounds": {
+    "left": 771,
+    "top": 2080,
+    "right": 1827,
+    "bottom": 2138
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 89,
+   "parentId": 19,
+   "className": "android.widget.FrameLayout",
+   "bounds": {
+    "left": 771,
+    "top": 2138,
+    "right": 1827,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 90,
+   "parentId": 89,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 2138,
+    "right": 1827,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 91,
+   "parentId": 90,
+   "resourceId": "com.android.settings:id/relative_link_container",
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 2138,
+    "right": 1827,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 92,
+   "parentId": 91,
+   "className": "android.widget.LinearLayout",
+   "bounds": {
+    "left": 771,
+    "top": 2138,
+    "right": 1827,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  },
+  {
+   "id": 93,
+   "parentId": 7,
+   "resourceId": "com.android.settings:id/round_corner",
+   "className": "android.view.View",
+   "bounds": {
+    "left": 771,
+    "top": 0,
+    "right": 1827,
+    "bottom": 2160
+   },
+   "clickable": false,
+   "longClickable": false,
+   "editable": false,
+   "scrollable": false,
+   "enabled": true,
+   "visibleToUser": true
+  }
+ ]
+}
