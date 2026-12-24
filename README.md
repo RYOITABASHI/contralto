@@ -14,7 +14,7 @@ A model on the phone itself is experimental.
 The demo (66 s; [download it with sound](https://github.com/RYOITABASHI/contralto/releases/download/v0.1.0/contralto-demo.mp4), 4 MB): it starts a stopwatch, calculates on the screen, searches Google Maps
 in the background and then shows the result. The Maps search uses Shizuku and ChatGPT. Waits are sped up where marked.
 
-> **Status: early development (version 0.1.0).** Everything was developed and measured on one phone, a Galaxy Z Fold6
+> **Status: early development (version 0.1.1).** Everything was developed and measured on one phone, a Galaxy Z Fold6
 > with Android 17. Read [Known weaknesses](#known-weaknesses) before you rely on it.
 
 ## Getting started

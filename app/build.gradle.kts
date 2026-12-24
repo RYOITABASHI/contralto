@@ -26,8 +26,8 @@ android {
         applicationId = "dev.contralto.app"
         minSdk = 31
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
         buildConfigField("boolean", "WAKE_ORT", wakeOrt.toString())
         if (wakeOrt) ndk { abiFilters += "arm64-v8a" }
     }

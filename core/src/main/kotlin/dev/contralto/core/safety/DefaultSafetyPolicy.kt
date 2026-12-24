@@ -111,8 +111,11 @@ class DefaultSafetyPolicy(
         (RiskWords.purchase(text) ?: RiskWords.confirmsPrice(labels))?.let { return Verdict.Block("purchase / payment control: '$it'") }
         if (!isBackspaceKey(screen, labels)) {
             RiskWords.delete(labels)?.let { return Verdict.Confirm("delete control: '$it'") }
+            // A bin drawn as an icon, with no words at all: only its id says what it does.
+            if (labels.isEmpty() && !hasKeypad(screen) && target.resourceId?.substringAfterLast('/')?.let(DELETE_ID::containsMatchIn) == true)
+                return Verdict.Confirm("delete control: 'delete'")
             if (RiskWords.isAffirmative(labels)) {
-                question(screen, RiskWords::deleteQuestion)?.let { return Verdict.Confirm("delete control: '$it'") }
+                (question(screen, RiskWords::deleteQuestion) ?: deleteTitle(screen))?.let { return Verdict.Confirm("delete control: '$it'") }
             }
         }
         RiskWords.commit(labels)?.let { return Verdict.Confirm("booking / sign-up control: '$it'") }
@@ -120,6 +123,7 @@ class DefaultSafetyPolicy(
             question(screen, RiskWords::commitQuestion)?.let { return Verdict.Confirm("booking / sign-up control: '$it'") }
         }
         RiskWords.send(text)?.let { return Verdict.Confirm("send / post control: '$it'") }
+        if (SendGuard.sendsTyped(target, screen)) return Verdict.Confirm("send / post control: 'send'")
         RiskWords.save(labels)?.let { return Verdict.Confirm("save control: '$it'") }
         return Verdict.Allow
     }
@@ -127,6 +131,14 @@ class DefaultSafetyPolicy(
     /** A key labelled just 「削除」 / Delete on a keypad (all ten digit keys on screen) erases one typed character. */
     private fun isBackspaceKey(screen: ScreenSnapshot, labels: List<String>): Boolean {
         if (labels.isEmpty() || !labels.all { RiskWords.isBareDelete(it) }) return false
+        return hasKeypad(screen)
+    }
+
+    /** The title of a dialog that asks without a question ("Delete Items" / CONFIRM). */
+    private fun deleteTitle(screen: ScreenSnapshot): String? =
+        screen.nodes.asSequence().filter { it.visibleToUser && !it.clickable && !it.editable }.mapNotNull { it.text }.firstNotNullOfOrNull { RiskWords.delete(listOf(it)) }
+
+    private fun hasKeypad(screen: ScreenSnapshot): Boolean {
         val digits = screen.nodes.filter { it.clickable && it.visibleToUser }
             .mapNotNull { n -> (n.text ?: n.contentDescription)?.trim()?.singleOrNull()?.takeIf { it in '0'..'9' } }.toSet()
         return digits.size == 10
@@ -173,6 +185,7 @@ class DefaultSafetyPolicy(
     }
 }
 
+private val DELETE_ID = Regex("(?:^|_)(?:delete|trash|remove|erase)(?:$|_)|^(?:delete|trash|remove|erase)[A-Z]|(?:Delete|Trash|Remove|Erase)(?:$|[A-Z_])")
 private val SEARCH_FIELD = Regex("url|omnibox|search|query|address|検索|アドレス|URL|搜索|网址", RegexOption.IGNORE_CASE)
 
 /** Wording that marks a control as a purchase / payment (Block), or a delete, booking / sign-up or send / post (Confirm). */

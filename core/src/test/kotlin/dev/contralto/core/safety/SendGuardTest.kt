@@ -41,6 +41,22 @@ class SendGuardTest {
         refused("enter", look(chat("田中 太郎", null), a = Action.TypeText(4, "10分遅れます", submit = true)))
     }
 
+    /** Seen on 2026-12-23: a button that says "SMS" / "OK", only its id says send. It was pressed without asking. */
+    @Test fun aSendButtonWithAnotherLabelIsStillASend() {
+        for (label in listOf("SMS", "OK", "MMS")) {
+            val s = chat("田中 太郎", "10分遅れます", label, "x:id/thread_send_message")
+            assertIs<SendGuard.Look.Ready>(look(s), label)
+            refused("not_asked", look(s, ctx("田中さんとのチャットを開いて")))
+            // The brains without the richer contract have only the policy.
+            assertIs<dev.contralto.core.Verdict.Confirm>(DefaultSafetyPolicy().check(Action.ClickNode(send), s), label)
+        }
+        val other = chat("田中 太郎", "10分遅れます", "絵文字", "x:id/emoji")
+        assertEquals(SendGuard.Look.No, look(other))
+        assertEquals(dev.contralto.core.Verdict.Allow, DefaultSafetyPolicy().check(Action.ClickNode(send), other))
+        // Nothing typed: nothing can be sent.
+        assertEquals(SendGuard.Look.No, look(chat("田中 太郎", null, "SMS", "x:id/thread_send_message")))
+    }
+
     @Test fun otherControlsAreNoSend() {
         assertEquals(SendGuard.Look.No, look(chat("田中 太郎", null, null, "x:id/mic"))) // nothing typed yet
         assertEquals(SendGuard.Look.No, look(chat("田中 太郎", "10分"), a = Action.ClickNode(3)))

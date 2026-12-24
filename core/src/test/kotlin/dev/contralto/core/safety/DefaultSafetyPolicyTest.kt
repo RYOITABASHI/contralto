@@ -243,6 +243,28 @@ class DefaultSafetyPolicyTest {
         assertEquals(Verdict.Allow, p.check(Action.ClickNode(id), s))
     }
 
+    /** Seen on 2026-12-23: a bin icon without any words, then "Delete Items" / CONFIRM. Three entries went without a question. */
+    @Test fun aBinIconAndADialogWithoutAQuestionNeedConfirmation() {
+        fun icon(id: String, keypad: Boolean = false): Verdict {
+            val b = S1Fixtures.Builder("com.example.expense")
+            if (keypad) for (d in 0..9) b.add(text = "$d", clickable = true, b = Bounds(d * 100, 1000, d * 100 + 90, 1090))
+            val n = b.add(cls = "android.widget.ImageButton", clickable = true, b = Bounds(900, 50, 1000, 150))
+            val s = b.build()
+            return p.check(Action.ClickNode(n), s.copy(nodes = s.nodes.map { if (it.id == n) it.copy(resourceId = "com.example.expense:id/$id") else it }))
+        }
+        for (id in listOf("btn_delete", "delete", "deleteButton", "action_trash", "btnRemove")) assertIs<Verdict.Confirm>(icon(id), id)
+        for (id in listOf("btn_edit", "undeleted_list", "removed", "fab")) assertEquals(Verdict.Allow, icon(id), id)
+        assertEquals(Verdict.Allow, icon("btn_delete", keypad = true))
+        fun dialog(title: String): Verdict {
+            val b = S1Fixtures.Builder("com.example.expense")
+            b.add(text = title, b = Bounds(100, 800, 900, 950))
+            val n = b.add(text = "CONFIRM", cls = "android.widget.Button", clickable = true, b = Bounds(500, 1000, 900, 1150))
+            return p.check(Action.ClickNode(n), b.build())
+        }
+        assertIs<Verdict.Confirm>(dialog("Delete Items")); assertIs<Verdict.Confirm>(dialog("項目の削除"))
+        assertEquals(Verdict.Allow, dialog("Recently deleted")); assertEquals(Verdict.Allow, dialog("Choose a date"))
+    }
+
     @Test fun okOfADeleteDialogNeedsConfirmation() {
         fun dialog(question: String, ok: String): Verdict {
             val b = S1Fixtures.Builder("com.example.gallery")

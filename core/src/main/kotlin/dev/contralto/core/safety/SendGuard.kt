@@ -113,10 +113,18 @@ object SendGuard {
         // 「送信」 itself is always one, with or without a text that can be read.
         if (CommandText.fold(label) in BARE_SEND) return true
         if (filled.isEmpty()) return false
+        // Some buttons say "SMS" or "OK" and only their id says that they send.
+        if (sendsById(n)) return true
         if (label.isNotBlank()) return label.length <= MAX_BUTTON_LABEL && RiskWords.send(label) != null
         // Without a label: by its id, or because it sits right of a filled message field.
         return n.resourceId?.substringAfterLast('/')?.let(SEND_ID::containsMatchIn) == true || filled.any { beside(n.bounds.centerX, n.bounds.centerY, it) }
     }
+
+    private val SENDS_ID = Regex("(?:^|[_-])(?:send|submit)(?:$|[_-])|(?:send|submit)_?(?:message|msg|button|btn)", RegexOption.IGNORE_CASE)
+    private fun sendsById(n: UiNode) = n.checked == null && !n.editable && n.resourceId?.substringAfterLast('/')?.let(SENDS_ID::containsMatchIn) == true
+
+    /** [n] sends by its id and a text is typed: for [DefaultSafetyPolicy], which otherwise judges words only. */
+    fun sendsTyped(n: UiNode, s: ScreenSnapshot): Boolean = sendsById(n) && messageFields(s).isNotEmpty()
 
     private fun beside(x: Int, y: Int, f: UiNode) = y in (f.bounds.top - f.bounds.height / 2)..(f.bounds.bottom + f.bounds.height / 2) && x >= f.bounds.centerX &&
         !(x < f.bounds.right && y in f.bounds.top..f.bounds.bottom && x < f.bounds.right - f.bounds.width / 4)
