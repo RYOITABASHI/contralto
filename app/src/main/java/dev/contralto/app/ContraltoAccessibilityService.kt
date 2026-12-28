@@ -228,12 +228,23 @@ class ContraltoAccessibilityService : AccessibilityService() {
                 floating?.refresh()
                 overlay.hide(); chip.hide(); if (listener == null) badge.hide()
                 runCatching { executor.releaseFocus() }
-                ContraltoStatus.post("#${r.cmdId} ${r.outcome} [${r.tier}] ${r.message}\n" +
-                    getString(R.string.status_total, r.totalMs.toString()) + "  " + r.stagesMs.entries.joinToString("  ") { "${it.key} ${it.value}" })
+                // What was said; ids, tiers and times are in the metrics.
+                ContraltoStatus.post(r.message.ifBlank { r.outcome })
             },
             layouts = layoutCommand,
             currentDestination = { DrivingContext.destination },
             deviceStatus = { q -> deviceStatus(q) },
+            notices = { q, lang ->
+                val s = dev.contralto.core.ask.NoticeSpeech.of(lang)
+                val list = if (NoticeSettings.on(this)) NoticeListener.current(this, execSettings.protectedApps) else null
+                val said = when {
+                    !NoticeSettings.on(this) -> s.off
+                    list == null -> s.notReady
+                    else -> dev.contralto.core.ask.NoticeReader.answer(q, list, runCatching { screenLocked() }.getOrDefault(true), lang)
+                }
+                main.post { speaker?.speakOnPhone(said, s.noVoice) }
+                list != null
+            },
             openSettingsPage = { page, cmd -> openSettingsPage(page, cmd, paneGate, policy) },
             settingsPageStayed = ::settingsPageStayed,
             navigationActive = { runCatching { paneGate.mapsNavigating() }.getOrDefault(false) },
@@ -759,7 +770,7 @@ class ContraltoAccessibilityService : AccessibilityService() {
         private const val PANE_CHECK_MAX_MS = 2_000L
         private const val SETTINGS_STAY_MS = 1500L
         /** Cap of the per-command wake lock (above the orchestrator's watchdog, so it never outlives a stuck command long). */
-        private const val WAKE_MAX_MS = 5 * 60_000L
+        private const val WAKE_MAX_MS = 10 * 60_000L
         /** After USER_PRESENT, how long the keyguard may still read as locked before the held command is left waiting. */
         private const val UNLOCK_SETTLE_MS = 3_000L
         /** Spoken when the on-device brain is skipped for memory (at most once per 5 minutes). */

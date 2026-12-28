@@ -41,6 +41,17 @@ class ClaimCheckTest {
         assertNull(ClaimCheck.answer("2100年はうるう年ではありません", LoopReply(general = true), seen(), "うるう年？"))
     }
 
+    /** Joplin (AndroidWorld NotesTodoItemCount): "3" was right, but no screen shows a count. */
+    @Test fun aBareCountIsAcceptedOnlyWhenACountWasAsked() {
+        val s = seen(page("Recipe Ideas", "Financial Plan", "Work Tasks"))
+        fun check(text: String, words: String, q: String = "Recipe Ideas") = ClaimCheck.answer(text, quote(q), s, words)
+        for (w in listOf("How many to-dos do I have in Ideas? Answer with just a number.", "未完了のタスクはいくつ？", "メモは何件ある？", "有几个待办？")) assertNull(check("3", w), w)
+        assertNotNull(check("3", "How many to-dos are there?", q = "Not there"))
+        assertNotNull(check("120", "How many to-dos are there?"))
+        assertNotNull(check("The meeting is at 3", "How many to-dos are there?"))
+        for (w in listOf("What is the price?", "How many minutes does it take?", "何時から？", "How many km is it?")) assertNotNull(check("35", w), w)
+    }
+
     @Test fun protectedScreensAreNotKept() = assertFalse(seen(page("秘密 1234", secure = true)).quotes("秘密"))
 
     @Test fun numbersAsValues() = assertEquals(listOf("1200", "5", "3.5", "0", "0.5"), ClaimCheck.numbers("１,200 05 3.50 00 0.5"))

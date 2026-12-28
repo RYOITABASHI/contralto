@@ -4,6 +4,7 @@ import dev.contralto.core.Action
 import dev.contralto.core.BrainRequest
 import dev.contralto.core.ScreenSnapshot
 import dev.contralto.core.UiNode
+import dev.contralto.core.rules.Covered
 
 /** Prompt text. [system] must stay byte-identical across calls so llama.cpp can reuse the KV prefix. */
 object BrainPrompt {
@@ -170,6 +171,7 @@ Rules:
      * screen is a cold prefill at about 2.3 ms per token on the test AI server).
      *
      *  - visible, at least [MIN_SIDE_PX] on each side, and on screen;
+     *  - a button hidden behind another one is dropped ([Covered]);
      *  - Chrome's tab strip is dropped: it lists the titles of every open tab (other pages, private to the user,
      *    and up to ~2000 tokens);
      *  - a clickable / editable node without text takes the text of up to [CHILD_LABELS] non-clickable descendants
@@ -181,7 +183,8 @@ Rules:
         fun shown(n: UiNode) = n.visibleToUser && n.bounds.width >= MIN_SIDE_PX && n.bounds.height >= MIN_SIDE_PX &&
             (w <= 0 || h <= 0 || (n.bounds.right > 0 && n.bounds.bottom > 0 && n.bounds.left < w && n.bounds.top < h))
         val stripBottom = chromeTabStripBottom(screen)
-        val visible = screen.nodes.filter { shown(it) && (stripBottom == null || it.bounds.bottom > stripBottom) }
+        val covered = Covered.of(screen)
+        val visible = screen.nodes.filter { shown(it) && it.id !in covered && (stripBottom == null || it.bounds.bottom > stripBottom) }
         val visibleIds = visible.mapTo(HashSet()) { it.id }
         val children = screen.nodes.groupBy { it.parentId }
         val screenArea = w.toLong() * h

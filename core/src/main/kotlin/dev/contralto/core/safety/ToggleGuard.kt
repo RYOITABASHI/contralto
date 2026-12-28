@@ -81,9 +81,60 @@ object ToggleGuard {
         return CHANGE.containsMatchIn(c)
     }
 
-    /** True when [action] on [screen] would flip a toggle, move a slider, or click a row that holds one. */
-    fun changesSetting(action: Action, screen: ScreenSnapshot): Boolean {
+    // ---- Choosing inside a task (owner's decision, 2026-12-23): "add an expense in Health Care" needs the category chip.
+    /** One of several, or a tick in a form. */
+    private val CHOICE_CLASS = Regex("(?:RadioButton|CheckBox|CheckedTextView|Chip|CardView|TabView)$")
+    private val SWITCH_CLASS = Regex("(?:Switch|SwitchCompat|SwitchMaterial|ToggleButton|SeekBar|Slider|RatingBar)$")
+    private val SWITCH_ID = Regex("(?:switch|toggle|seekbar|slider)", RegexOption.IGNORE_CASE)
+    /** The row that holds filter chips (Files: search_chip_group, Contacts: chip_group). */
+    private val CHIP_GROUP_ID = Regex("chip_?group|chips_?(?:container|row|group)", RegexOption.IGNORE_CASE)
+    private val CHIP_CLASS = Regex("(?:^|\\.)(?:CompoundButton|Button|Chip)$")
+    /** The hour, the minute, AM / PM of a time picker. */
+    private val TIME_PART = Regex("\\d{1,2}|a\\.?m\\.?|p\\.?m\\.?|午前|午後|上午|下午", RegexOption.IGNORE_CASE)
+    /** A button that only opens a list, although its id says toggle (a camera's MODE LIST, its FILMSTRIP). */
+    private val OPENS_LIST = Regex("\\b(?:list|menu|filmstrip|gallery)\\b|一覧|ギャラリー|相册|リスト|メニュー|列表|菜单", RegexOption.IGNORE_CASE)
+    private val SETTINGS_APP = Regex("setting|systemui|permissioncontroller|packageinstaller|^android$|^com\\.google\\.android\\.gms$|^com\\.samsung\\.android\\.lool$", RegexOption.IGNORE_CASE)
+    private val SETTINGS_PAGE = Regex("setting|preference", RegexOption.IGNORE_CASE)
+
+    /** The command gives work to do, it does not only ask how something is or to see a page. */
+    fun asksForWork(command: String): Boolean = CommandText.nfkc(command).let { !SHOW_PAGE.containsMatchIn(it) && !QUESTION.containsMatchIn(it) }
+
+    /**
+     * Whether [action] must not run. [mayChange]: the owner asked for a change ([asksForChange]). [mayChoose]: the owner gave
+     * work to do ([asksForWork]), so choices in an ordinary app are part of it. Never on settings pages and system screens,
+     * and on / off switches and sliders stay guarded everywhere; so does what cannot be told apart from a switch.
+     */
+    fun blocks(action: Action, screen: ScreenSnapshot, mayChange: Boolean, mayChoose: Boolean): Boolean =
+        !mayChange && changesSetting(action, screen, mayChoose && !isSettings(screen))
+
+    private fun isSettings(s: ScreenSnapshot) = s.packageName.isBlank() || SETTINGS_APP.containsMatchIn(s.packageName) ||
+        s.activityName?.substringAfterLast('.')?.let(SETTINGS_PAGE::containsMatchIn) == true
+
+    private fun isChoice(n: UiNode): Boolean {
+        val label = (n.text ?: n.contentDescription).orEmpty().trim()
+        val cls = n.className.orEmpty()
+        if (SWITCH_CLASS.containsMatchIn(cls)) return false
+        if (n.checked != null && TIME_PART.matches(label)) return true
+        if (n.resourceId?.substringAfterLast('/')?.let(SWITCH_ID::containsMatchIn) == true) return n.checked == null && OPENS_LIST.containsMatchIn(label)
+        return CHOICE_CLASS.containsMatchIn(cls)
+    }
+
+    /**
+     * A filter ("Images", "Audio") in a row of chips: it narrows what is listed and changes no setting. Only with a label,
+     * directly in a group named as chips, beside another one; a switch by class or id is never one.
+     */
+    private fun isFilterChip(n: UiNode, byId: Map<Int, UiNode>, screen: ScreenSnapshot): Boolean {
+        fun chip(c: UiNode) = c.checked != null && c.className?.let(CHIP_CLASS::containsMatchIn) == true && !(c.text ?: c.contentDescription).isNullOrBlank() &&
+            c.resourceId?.substringAfterLast('/')?.let(SWITCH_ID::containsMatchIn) != true
+        val row = byId[n.parentId] ?: return false
+        return chip(n) && row.resourceId?.substringAfterLast('/')?.let(CHIP_GROUP_ID::containsMatchIn) == true &&
+            screen.nodes.any { it.id != n.id && it.parentId == row.id && chip(it) }
+    }
+
+    /** True when [action] on [screen] would flip a toggle, move a slider, or click a row that holds one; with [choicesAllowed] without mere choices. */
+    fun changesSetting(action: Action, screen: ScreenSnapshot, choicesAllowed: Boolean = false): Boolean {
         val byId = screen.nodes.associateBy { it.id }
+        fun isToggle(n: UiNode) = looksLikeToggle(n) && !(choicesAllowed && (isChoice(n) || isFilterChip(n, byId, screen)))
         if (action is Action.Swipe) {
             // A swipe moves a slider only when it starts on one; on a list row (even one with a switch) it scrolls.
             var n: UiNode? = hit(screen, action.x1, action.y1)
@@ -138,12 +189,10 @@ object ToggleGuard {
         return false
     }
 
-    private fun isToggle(n: UiNode): Boolean =
+    private fun looksLikeToggle(n: UiNode): Boolean =
         n.checked != null ||
             n.className?.let { TOGGLE_CLASS.containsMatchIn(it) } == true ||
             n.resourceId?.substringAfterLast('/')?.let { TOGGLE_ID.containsMatchIn(it) } == true
 
-    private fun hit(s: ScreenSnapshot, x: Int, y: Int): UiNode? = s.nodes.asSequence()
-        .filter { it.visibleToUser && x >= it.bounds.left && x < it.bounds.right && y >= it.bounds.top && y < it.bounds.bottom }
-        .minByOrNull { it.bounds.width.toLong() * it.bounds.height }
+    private fun hit(s: ScreenSnapshot, x: Int, y: Int): UiNode? = dev.contralto.core.rules.Covered.hit(s, x, y)
 }

@@ -30,6 +30,8 @@ internal class GuidedRun(val cmdId: Long, first: ScreenSnapshot, fresh: Boolean,
     var answerRejected = false
     /** A summary was sent back because of a number that no screen showed. */
     var summaryRejected = false
+    /** Whose windows are shown was known at the last look. If a full wait did not help, the next ones are short. */
+    var windowsKnown = true
     /** How often the model waited for a screen to load. */
     var waits = 0
     /** A buying button was already turned down once. */
@@ -79,13 +81,30 @@ internal class GuidedRun(val cmdId: Long, first: ScreenSnapshot, fresh: Boolean,
         if (!on) null else minOf((MAX_STEPS - steps).toLong(), (maxMs - workedMs(trace)) / STEP_MS + 1).toInt().coerceAtLeast(1).takeIf { it <= WARN_AT }
 
     /**
-     * The same action for the third time on the same screen, or a fourth Back in a row. [LoopGuard]'s rhythm (in, back, in,
+     * The same action for the third time on the same screen without any effect, or a fourth Back in a row. [LoopGuard]'s rhythm (in, back, in,
      * back) would stop the ordinary way of reading two search results one after the other.
      */
     fun loops(a: Action, screen: ScreenSnapshot, done: List<Pair<ScreenSnapshot, Action>>): LoopGuard.Stop? = when {
         a == Action.Back && done.takeLastWhile { it.second == Action.Back }.size >= MAX_BACKS -> LoopGuard.Stop.TOO_MANY_BACKS
-        done.count { it.second == a && it.first.packageName == screen.packageName && ResolverHints.sameContent(it.first, screen) } >= 2 -> LoopGuard.Stop.BACK_LOOP
-        else -> null
+        else -> {
+            // A press that led somewhere is not a loop by itself: "DELETE" for the third entry, "Next" for the fifth time.
+            val same = done.indices.filter { i -> done[i].second == a && ResolverHints.sameContent(done[i].first, screen) }
+            if (same.count { !led(it, screen, done) } >= 2 || same.size >= MAX_ROUNDS) LoopGuard.Stop.BACK_LOOP else null
+        }
+    }
+
+    private fun led(i: Int, now: ScreenSnapshot, done: List<Pair<ScreenSnapshot, Action>>) =
+        !ResolverHints.sameContent(done[i].first, done.getOrNull(i + 1)?.first ?: now)
+
+    /**
+     * This very button changed the screen before, and only the last press seems to have done nothing: it may have shown the
+     * same number twice. One more press is allowed; a button that never did anything is not pressed again.
+     */
+    fun worksUsually(a: Action, screen: ScreenSnapshot, done: List<Pair<ScreenSnapshot, Action>>): Boolean {
+        if (!on || a !is Action.ClickNode) return false
+        fun key(s: ScreenSnapshot) = s.nodes.firstOrNull { it.id == a.nodeId }?.let { n -> listOf(s.packageName, n.resourceId, n.className, n.bounds, n.text) }
+        val k = key(screen) ?: return false
+        return done.indices.any { i -> done[i].second == a && key(done[i].first) == k && led(i, screen, done) }
     }
 
     /** False: [a] would open an address that could carry what was read in a private app ([AddressGuard]). */
@@ -97,10 +116,12 @@ internal class GuidedRun(val cmdId: Long, first: ScreenSnapshot, fresh: Boolean,
     }
 
     companion object {
-        /** Reading three results with two scrolls each takes about 15 steps, mail to calendar form about 20. */
-        const val MAX_STEPS = 30
-        /** 30 steps of about 4 s for the model and 1-2 s for the phone; nobody waits longer for an answer. */
-        const val MAX_MS = 180_000L
+        /** The same press from the same screen, even if it always leads somewhere (in, back, in, back). */
+        const val MAX_ROUNDS = 8
+        /** Reading three results takes about 15 steps, mail to calendar form about 20, filling three long forms from a text 50. */
+        const val MAX_STEPS = 60
+        /** 60 steps of about 4 s for the model and 1-2 s for the phone, with some room. The owner can stop it at any time. */
+        const val MAX_MS = 480_000L
         private const val STEP_MS = 6_000L
         private const val WARN_AT = 4
         const val MAX_FEEDBACK = 5

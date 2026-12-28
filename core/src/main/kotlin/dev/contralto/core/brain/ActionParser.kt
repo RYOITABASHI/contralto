@@ -48,6 +48,7 @@ object ActionParser {
     }
 
     const val MAX_PLAN = 6
+    private const val MIN_AGAIN = 5
 
     private fun bad(why: String) = Action.Refuse(why, invalid = true)
 
@@ -165,22 +166,34 @@ object ActionParser {
                 val id = o.number("id", "node_id", "nodeId", "node")?.toInt()
                 if (id != null) {
                     if (screen.nodes.none { it.id == id }) return bad("Unknown node id $id")
+                    if (id in dev.contralto.core.rules.Covered.of(screen)) return bad("Node $id is behind another button")
                     Action.ClickNode(id)
                 } else pt()?.let { (x, y) -> tapOrNode(x, y, screen, snap) } ?: bad("click_node without id")
             }
             "tap", "click_xy" -> {
                 val id = o.number("id", "node_id", "nodeId")?.toInt()
-                if (id != null && screen.nodes.any { it.id == id }) Action.ClickNode(id)
+                if (id != null && screen.nodes.any { it.id == id } && id !in dev.contralto.core.rules.Covered.of(screen)) Action.ClickNode(id)
                 else pt()?.let { (x, y) -> tapOrNode(x, y, screen, snap) } ?: bad("tap without coordinates")
             }
             "long_press", "longpress", "long_click" -> {
-                val (x, y) = pt() ?: return bad("long_press without coordinates")
+                val node = o.number("id", "node_id", "nodeId")?.toInt()?.let { id -> screen.nodes.firstOrNull { it.id == id } }
+                val (x, y) = node?.bounds?.let { (it.left + it.right) / 2 to (it.top + it.bottom) / 2 } ?: pt() ?: return bad("long_press without coordinates")
                 Action.LongPress(x, y)
             }
-            "type_text", "type", "input_text", "input" ->
-                Action.TypeText(o.number("id", "node_id", "nodeId")?.toInt()?.takeIf { id -> screen.nodes.any { it.id == id } },
-                    o.str("text", "value") ?: return bad("type_text without text"),
-                    submit = o.flag("submit", "enter", "press_enter"))
+            "type_text", "type", "input_text", "input" -> {
+                val id = o.number("id", "node_id", "nodeId")?.toInt()?.takeIf { id -> screen.nodes.any { it.id == id } }
+                val text = o.str("text", "value") ?: return bad("type_text without text")
+                val add = o.str("add")?.trim()?.lowercase()?.takeIf { it !in listOf("", "false", "null", "none") }
+                val old = if (add == null) "" else fieldText(screen, id) ?: return bad("type_text add: no such field")
+                // Proposed again after it was done: the field stays as it is.
+                val again = text.trim().length >= MIN_AGAIN
+                Action.TypeText(id, when (add) {
+                    null -> text
+                    "start" -> if (again && old.startsWith(text)) old else text + old
+                    "end" -> if (again && old.endsWith(text)) old else old + text
+                    else -> return bad("type_text add must be start or end")
+                }, submit = o.flag("submit", "enter", "press_enter"))
+            }
             "open_url", "open_link", "navigate", "go_to_url" ->
                 Action.OpenUrl(o.str("url", "link", "text") ?: return bad("open_url without url"),
                     o.str("package", "package_name", "packageName"))
@@ -207,12 +220,25 @@ object ActionParser {
         }
     }
 
+    /**
+     * What stands in the field now, in full: typing replaces everything, and the model may have been shown only the
+     * beginning. "" when only the hint is shown; null when it is not clear which field is meant.
+     */
+    private fun fieldText(screen: ScreenSnapshot, id: Int?): String? {
+        val f = (if (id != null) screen.nodes.firstOrNull { it.id == id } else screen.nodes.singleOrNull { it.editable && it.visibleToUser })
+            ?.takeIf { it.editable } ?: return null
+        return f.text.orEmpty().takeIf { it != f.hintText }.orEmpty()
+    }
+
     /** Prefer click_node over raw coordinates: the smallest visible clickable node containing the point. */
     private fun tapOrNode(x: Int, y: Int, screen: ScreenSnapshot, snap: Boolean): Action {
         if (!snap) return Action.Tap(x, y)
-        val hit = screen.nodes
-            .filter { it.visibleToUser && it.enabled && it.clickable && x >= it.bounds.left && x < it.bounds.right && y >= it.bounds.top && y < it.bounds.bottom }
-            .minByOrNull { it.bounds.width.toLong() * it.bounds.height }
-        return if (hit != null) Action.ClickNode(hit.id) else Action.Tap(x, y)
+        val hit = dev.contralto.core.rules.Covered.hit(screen, x, y) { it.enabled && it.clickable }
+        // A bar with buttons of its own and no words: the point is meant for something drawn over it (a floating "Paste").
+        val bar = hit != null && hit.text.isNullOrBlank() && hit.contentDescription.isNullOrBlank() &&
+            screen.nodes.any { it.parentId == hit.id && it.clickable && it.visibleToUser }
+        // The page of an editor: the place in it matters, and its menu (Paste, Copy) floats over it without a node.
+        val page = hit != null && hit.editable && hit.bounds.height > screen.screenHeight / 8
+        return if (hit != null && !bar && !page) Action.ClickNode(hit.id) else Action.Tap(x, y)
     }
 }

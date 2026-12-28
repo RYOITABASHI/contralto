@@ -28,6 +28,7 @@ import dev.contralto.core.mode.SettingsAsk
 import dev.contralto.core.mode.SettingsPages
 import dev.contralto.core.safety.RefusalPolicy
 import dev.contralto.core.safety.SendGuard
+import dev.contralto.core.safety.Unlisted
 import dev.contralto.core.safety.ToggleGuard
 import dev.contralto.core.safety.UserLimits
 import dev.contralto.core.rules.CalculatorDisplay
@@ -142,6 +143,11 @@ class Orchestrator(
     private val navigateTo: (suspend (String, String?) -> String?)? = null,
     /** 「Wi-Fiの状態は？」: the answer from the system (tier 0), or null when unknown (then the usual tiers). */
     private val deviceStatus: ((dev.contralto.core.mode.DeviceStatus.Query) -> String?)? = null,
+    /**
+     * 「通知読んで」: says it itself, with a voice on the phone, and returns whether it could. What it says never comes back here:
+     * no status line, log, recipe or model sees it. Null = not available.
+     */
+    private val notices: ((dev.contralto.core.ask.NoticeAsk, Lang) -> Boolean)? = null,
     /**
      * 「設定でWi-Fiを開いて」: opens the settings page by intent (tier 0) and returns what to say, or null when it is not
      * handled here (e.g. split screen without a Settings pane: the usual tiers decide).
@@ -364,7 +370,7 @@ class Orchestrator(
                 // A split screen that sent the command there has said so itself.
                 startUnsaid = plan?.mode == dev.contralto.core.mode.ExecutionMode.BACKGROUND && surfaces?.inBackground == true
                 onStart(id)
-                out = if (answer != null) { say(answer.message); answer }
+                out = if (answer != null) { if (!saidInCommand) say(answer.message); answer }
                 else if (refusal != null) { say(refusal); Outcome("refused", refusal) } else {
                     // The body runs apart from this job, so a body stuck in a blocking call cannot keep the command
                     // from ending: the watchdog ends it, and the metric and the spoken result follow below.
@@ -474,6 +480,21 @@ class Orchestrator(
         return s
     }
 
+    /** Reads an app that has just come up until it shows something and two looks in a row are alike, for at most [DRAW_MS]. */
+    private suspend fun opened(first: ScreenSnapshot, trace: CommandTrace, stop: AtomicBoolean): ScreenSnapshot {
+        var s = first
+        val t0 = System.nanoTime()
+        while (!s.secure && (System.nanoTime() - t0) / 1_000_000 < DRAW_MS) {
+            delay(BLANK_WAIT_MS)
+            checkStop(stop)
+            val now = snapshot(trace)
+            val still = ResolverHints.sameContent(s, now) && now.nodes.any { !it.text.isNullOrBlank() || !it.contentDescription.isNullOrBlank() }
+            s = now
+            if (still) break
+        }
+        return s
+    }
+
     /** Device status and spoken arithmetic are available even without a virtual display. */
     private fun deviceAnswer(command: String, trace: CommandTrace): Outcome? {
         if (deviceStatus != null) dev.contralto.core.mode.DeviceStatus.parse(command, lang)
@@ -484,6 +505,13 @@ class Orchestrator(
             val said = deviceStatus.invoke(q)
             trace.tier = Tier.RULES.name
             return Outcome(if (said != null) "answer" else "refused", said ?: mm.statusUnknown, ok = said != null)
+        }
+        // Before any model: it would open the notification shade and send what it shows.
+        if (notices != null) dev.contralto.core.ask.NoticeAsk.parse(command, lang)?.let { q ->
+            trace.tier = Tier.RULES.name
+            val ok = notices.invoke(q, lang)
+            saidInCommand = true
+            return Outcome(if (ok) "answer" else "refused", if (ok) m.done else "", ok = ok)
         }
         // 0-. Spoken arithmetic (「12かける3は？」); 「電卓で…」 keeps the Calculator path.
         dev.contralto.core.mode.Arithmetic.answer(command, lang)?.let { said ->
@@ -651,7 +679,7 @@ class Orchestrator(
             val plan = trace.stage("plan") { CommandPlanner.plan(command, apps(), lang) }
             val crossApp = goalsEnabled() && CrossApp.isCrossApp(command, apps(), lang)
             if (plan != null && !(crossApp && plan.steps.any { it is PlanStep.Brain })) return runPlan(command, plan, screen, trace, stop)
-            if (crossApp) runGoals(command, screen, trace, stop)?.let { return it }
+            if (crossApp && brainProvider()?.worksWhole != true) runGoals(command, screen, trace, stop)?.let { return it }
         }
 
         // 3. Rules (tier 0), with one re-snapshot for a transient screen and a bounded scroll-and-retry.
@@ -1015,6 +1043,7 @@ class Orchestrator(
     /** SafetyPolicy gate. Returns null when the action may run. */
     private suspend fun gate(a: Action, screen: ScreenSnapshot, trace: CommandTrace, stop: AtomicBoolean, confirmWith: Confirmer?): Outcome? {
         val v = trace.stage("safety") { policy.check(a, screen) }
+        val agreed = trace.deleteAgreed.also { trace.deleteAgreed = null }
         when (v) {
             is Verdict.Allow -> {}
             // v.reason is an English code for the log; what is said and shown follows the command's language.
@@ -1024,13 +1053,16 @@ class Orchestrator(
                 say(said)
                 return Outcome("blocked", said)
             }
-            is Verdict.Confirm -> {
+            is Verdict.Confirm -> if (agreed != null && v.reason.startsWith("delete control") && dev.contralto.core.safety.DeleteOnce.sameDeletion(agreed, a, screen)) {
+                Log.i(TAG, "safety: the app's own question about the agreed deletion")
+            } else {
                 Log.i(TAG, "safety confirm: ${v.reason}")
                 val c = confirmWith ?: return Outcome("declined", m.noConfirmChannel(m.safetyReason(v.reason)))
                 // A reason that is already a question (「目的地を東京駅に変更しますか？」) is asked as it is.
                 val q = if (SafetyReasons.isQuestion(v.reason)) v.reason else m.confirmQuestion(m.safetyReason(v.reason))
                 val yes = trace.stage("confirm") { c.confirm(q) }
                 if (!yes) return Outcome("declined", m.declined)
+                if (a is Action.ClickNode && v.reason.startsWith("delete control")) trace.deleteAgreed = screen to a.nodeId
             }
         }
         checkStop(stop)
@@ -1292,6 +1324,7 @@ class Orchestrator(
         var screen = first
         var last: Pair<ScreenSnapshot, Action>? = null
         var mayChange = ToggleGuard.asksForChange(command)
+        var mayChoose = ToggleGuard.asksForWork(command)
         var toggleBlocks = 0
         var rememberReminders = 0
         val notOpened = HashSet<Action>()
@@ -1331,6 +1364,7 @@ class Orchestrator(
             metrics.emit("steered") { put("cmd", trace.cmdId); put("n", added.size); put("chars", new.sumOf { it.length }) }
             screenIndependent = screenIndependent && new.all(dev.contralto.core.ask.AskRouter::screenIndependent)
             mayChange = mayChange || new.any(ToggleGuard::asksForChange)
+            mayChoose = mayChoose || new.any(ToggleGuard::asksForWork)
             // A yes was given to the command as it was.
             DrivingContext.confirmed = false
             run.steered(trace)
@@ -1357,20 +1391,31 @@ class Orchestrator(
             return true
         }
         var step = -1
+        var reread = 0
         while (plain < MAX_BRAIN_STEPS && !run.stepsUp() && !run.timeUp(trace)) {
             step++
             checkStop(stop)
             takeAdded()
-            if (step > 0) screen = snapshot(trace)
+            // Also the first look when the plan is next in line: a rule may just have opened the app.
+            val whole = (run.on || brain.worksWhole) && !screenIndependent
+            if (step > 0 || reread > 0) {
+                // An app that starts cold does not say whose window it is for a second or two. While that is unknown nothing
+                // goes to the plan (CloudPolicy), and the small model would act on a half-drawn screen in its place.
+                if (whole) run.windowsKnown = executor.awaitWindows(if (run.windowsKnown) OPENING_MS else WINDOWS_MS)
+                screen = snapshot(trace)
+            }
             if (!screenIndependent) screen = drawn(screen, trace, stop)
+            // Another app has just come up: its first picture is a start page or half a screen.
+            if (whole && steps.lastOrNull()?.first?.packageName != screen.packageName) screen = opened(screen, trace, stop)
             var png: ByteArray? = null
             var late: (suspend () -> ByteArray?)? = null
+            var look: List<Int>? = null
             if (!screen.secure && !screenIndependent) {
                 val images = visionEnabled()
                 val edge = ImageSizing.longEdge(screen.screenWidth, screen.screenHeight, screenshotLongEdge(), screenshotSizing())
                 suspend fun shoot(): Shot =
                     trace.stage("screenshot", { s: Shot -> mapOf("bytes" to (s.png?.size ?: 0), "secure" to (if (s.secure) 1 else 0)) }) { executor.capture(edge) }
-                val secure = if (images && brain.readsImages) shoot().also { png = it.png }.secure else {
+                val secure = if (images && brain.readsImages) shoot().also { png = it.png; look = it.look }.secure else {
                     // Images are off, or the model next in line cannot see: no picture is made. Whether the screen is
                     // FLAG_SECURE must still be known (its nodes are not sent either). If that model fails and the
                     // next one can see, the picture is taken then (never with images off).
@@ -1379,10 +1424,18 @@ class Orchestrator(
                 }
                 if (secure) screen = screen.copy(secure = true, nodes = emptyList())
             }
+            // The windows changed while the screen was being read: it shows neither the old nor the new one. Read it again.
+            if (whole && !screen.secure && run.windowsKnown && reread < MAX_REREADS && executor.visiblePackages() == null) {
+                reread++
+                metrics.emit("reread") { put("cmd", trace.cmdId); put("step", step); put("n", reread) }
+                step--
+                continue
+            }
             if (goal?.appPkg != null && screen.packageName != goal.appPkg) return leaveForeignApp(goal.appPkg, screen, trace, stop)
             // FLAG_SECURE screens are never sent to the brain (neither nodes nor pixels).
             if (screen.secure && !screenIndependent) return Outcome("secure_screen", m.secureScreen)
             checkStop(stop)
+            if (run.on) screen = screen.copy(look = look)
             trail.arrived(screen)
             run.shown(screen)
             val requestScreen = if (screenIndependent) screen.copy(packageName = "", activityName = null, nodes = emptyList(), secure = false) else screen
@@ -1421,6 +1474,7 @@ class Orchestrator(
                 return Outcome(if (skip != null && !skip.afterRemoteFailure) "brain_skipped" else "brain_error", msg)
             }
             trace.brainSteps++
+            reread = 0
             // The owner spoke meanwhile: this reply is to the command as it was, and nothing of it is used.
             checkStop(stop)
             if (takeAdded()) continue
@@ -1428,6 +1482,7 @@ class Orchestrator(
             if ((br.imageBytes ?: png?.size ?: 0) > 0) pictured = true
             val claim = br.loop
             if (claim != null) run.took(claim) else plain++
+            if (run.on) screen = screen.copy(look = look) // also the first step, now that the contract is known
             trace.promptTokens += br.promptTokens ?: 0
             trace.cachedTokens += br.cachedTokens ?: 0
             metrics.emit("brain") {
@@ -1507,7 +1562,8 @@ class Orchestrator(
                     say(m.stuck); return Outcome("stuck", m.stuck) // told once already
                 }
                 history += proposed
-                notes += launch.note
+                // The strong model is told what it may have meant; nothing is opened for it. The small models read 30 characters.
+                notes += launch.note + if (run.on) LaunchResolver.similarNote((proposed as Action.LaunchApp).packageName, apps()) else ""
                 continue
             }
             val chosen = retargetType((launch as? LaunchResolver.Result.Launch)?.let { Action.LaunchApp(it.packageName) } ?: proposed, screen)
@@ -1609,7 +1665,7 @@ class Orchestrator(
                 else -> {
                     // The model must not change a setting the command did not ask to change (it once turned
                     // Wi-Fi off to answer 「Wi-Fiはオンになってる？」). Not executed; the model is told once.
-                    if (!mayChange && ToggleGuard.changesSetting(a, screen)) {
+                    if (ToggleGuard.blocks(a, screen, mayChange, mayChoose && run.on)) {
                         metrics.emit("toggleGuard") { put("cmd", trace.cmdId); put("step", step) }
                         if (++toggleBlocks > 1) {
                             say(m.toggleRefused)
@@ -1640,11 +1696,26 @@ class Orchestrator(
                         return Outcome("stuck", said)
                     }
                     val prev = last
-                    if (prev != null && prev.second == a && ResolverHints.sameContent(prev.first, screen)) {
-                        if (sendBack(a, "REPEAT", "NOT RUN: same, changed nothing") || anotherWay(a, "REPEAT")) continue
+                    // It switched something on or off, and only the history says so: the strong model may want it back. The third
+                    // press is stopped above ([GuidedRun.loops]). A small one only presses again.
+                    val switched = prev != null && !ResolverHints.sameChecks(prev.first, screen)
+                    // A list that was still loading jumps back to its top, and the scroll is lost (Files, after a filter): once more works.
+                    val again = run.on && (switched || a is Action.Scroll)
+                    if (prev != null && prev.second == a && ResolverHints.sameContent(prev.first, screen) && !again && !run.worksUsually(a, screen, steps)) {
+                        if (sendBack(a, "REPEAT", if (switched) "NOT RUN: it did switch on/off" else "NOT RUN: same, changed nothing") || anotherWay(a, "REPEAT")) continue
                         say(m.stuck)
                         return Outcome("stuck", m.stuck)
                     }
+                    if (Unlisted.at(a, screen)) {
+                        // Every check below judges by the list: read it once more before a press on something that is not in it.
+                        val note = if (!Unlisted.at(a, snapshot(trace))) Unlisted.CHANGED else if (Unlisted.risky(run.ownerWords(limitsOf))) Unlisted.NOTHING else null
+                        if (note != null) {
+                            if (sendBack(a, "unlisted", note)) continue
+                            say(m.stuck)
+                            return Outcome("stuck", m.stuck)
+                        }
+                    }
+                    var form: SendGuard.Look.Form? = null
                     if (run.on) {
                         if (!run.mayOpen(a, screen, trace.seen, limitsOf)) {
                             if (sendBack(a, "address", dev.contralto.core.safety.AddressGuard.NOTE)) continue
@@ -1666,6 +1737,7 @@ class Orchestrator(
                                 say(lm.notSent)
                                 return Outcome("not_sent", lm.notSent)
                             }
+                            is SendGuard.Look.Form -> form = look
                             is SendGuard.Look.Ready -> {
                                 val out = sendMessage(look, screen, trace, stop)
                                 if (out == null) { takeAdded(); continue }
@@ -1680,10 +1752,20 @@ class Orchestrator(
                         }
                     }
                     last = screen to a
-                    val gate = gate(a, screen, trace, stop, confirmer)
-                    if (gate != null) return gate
+                    var press = a
+                    if (form != null) {
+                        trace.deleteAgreed = null
+                        val c = confirmer ?: return Outcome("declined", m.noConfirmChannel(lm.formQuestion(form.texts)))
+                        if (!trace.stage("confirm") { c.confirm(lm.formQuestion(form.texts)) }) return Outcome("declined", m.declined)
+                        checkStop(stop)
+                        val now = snapshot(trace)
+                        val click = SendGuard.same(form, screen, now)
+                        if (click == null || policy.check(click, now) is Verdict.Block) { say(lm.sendChanged); return Outcome("not_sent", lm.sendChanged) }
+                        press = click
+                        checkStop(stop)
+                    } else gate(a, screen, trace, stop, confirmer)?.let { return it }
                     if (takeAdded()) continue
-                    val r = trace.stage("execute", { r: dev.contralto.core.ExecResult -> mapOf("ok" to (if (r.ok) 1 else 0), "settleMs" to executor.lastSettleMs) }) { executor.execute(a) }
+                    val r = trace.stage("execute", { r: dev.contralto.core.ExecResult -> mapOf("ok" to (if (r.ok) 1 else 0), "settleMs" to executor.lastSettleMs) }) { executor.execute(press) }
                     lastFailed = !r.ok
                     trace.actions++
                     history += a
@@ -1694,9 +1776,9 @@ class Orchestrator(
                     if (!r.ok) Log.i(TAG, "brain action ${a::class.simpleName} failed: ${r.message}")
                     if (r.ok && br.followUps.isNotEmpty()) {
                         val h0 = history.size
-                        val more = runFollowUps(br.followUps.map { UserLimits.apply(it, limitsOf) }, screen, trace, stop, history, notes, steps, mayChange, limitsOf,
+                        val more = runFollowUps(br.followUps.map { UserLimits.apply(it, limitsOf) }, screen, trace, stop, history, notes, steps, mayChange, mayChoose && run.on, limitsOf,
                             // Sending is always a step of its own, on a screen the model has seen.
-                            expected = { f, now -> !run.on || (run.mayOpen(f, now, trace.seen, limitsOf) && SendGuard.look(f, now, run.sendContext(limitsOf, now)) == SendGuard.Look.No) })
+                            expected = { f, now -> !(Unlisted.at(f, now) && Unlisted.risky(run.ownerWords(limitsOf))) && (!run.on || (run.mayOpen(f, now, trace.seen, limitsOf) && SendGuard.look(f, now, run.sendContext(limitsOf, now)) == SendGuard.Look.No)) })
                         metrics.emit("followUps") { put("cmd", trace.cmdId); put("step", step); put("proposed", br.followUps.size); put("ran", more.count) }
                         more.blocked?.let { return it }
                         ran += history.subList(h0, h0 + more.count).map(::loopSig)
@@ -1742,7 +1824,7 @@ class Orchestrator(
     private suspend fun runFollowUps(
         plan: List<Action>, planned: ScreenSnapshot, trace: CommandTrace, stop: AtomicBoolean,
         history: MutableList<Action>, notes: MutableList<String>, steps: MutableList<Pair<ScreenSnapshot, Action>>,
-        mayChange: Boolean, userWords: String,
+        mayChange: Boolean, mayChoose: Boolean, userWords: String,
         /** False: the plan ends here (the next brain call decides). */
         expected: (Action, ScreenSnapshot) -> Boolean = { _, _ -> true },
     ): FollowUps {
@@ -1765,7 +1847,7 @@ class Orchestrator(
                     break
                 }
             } else retarget(f, planned, now) ?: break
-            if (!mayChange && ToggleGuard.changesSetting(a, now)) break
+            if (ToggleGuard.blocks(a, now, mayChange, mayChoose)) break
             if (!expected(a, now)) break
             gate(a, now, trace, stop, confirmer)?.let { return FollowUps(count, last, it) }
             if (steer.has) break
@@ -1855,6 +1937,9 @@ class Orchestrator(
         @Volatile var DEBUG_STEPS = false
         val STUCK = Messages.Ja.stuck
         const val LAUNCH_WAIT_MS = 3000L
+        /** Until an app that is starting says whose window it is. */
+        private const val OPENING_MS = 5000L
+        private const val MAX_REREADS = 2
         /**
          * Watchdog: no stage ending for this long ends the command. Above the longest single stage seen legitimately
          * (a 60 s brain timeout, then the on-device brain loading for up to 90 s).
@@ -1896,6 +1981,7 @@ class Orchestrator(
         private const val UNUSABLE_HINT = "zero-area/off-screen"
         private const val UNUSABLE_WAIT_MS = 300L
         private const val BLANK_WAITS = 5
+        private const val DRAW_MS = 4000L
         private const val BLANK_WAIT_MS = 300L
         private val PLACEHOLDER = Regex("\\{([^\\{\\}]{1,24})\\}")
 

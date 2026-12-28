@@ -54,6 +54,14 @@ object ClaimCheck {
 
     /** Things the model counted itself (「3件あります」): no screen shows that number. */
     private val COUNTED = Regex("(?<![\\d.,])(\\d{1,2})\\s*(?:つ|件|個|人|名|枚|本|点|種類|通り|か所|箇所|results?|items?|ways|个|条|种)")
+    /** The owner asked for a count of things (not for minutes, a distance, a price: those are read, not counted). */
+    private val ASKS_COUNT = Regex("いくつ|何(?:件|個|人|名|枚|本|種類|通り|か所|箇所)|" +
+        "\\bhow many\\b(?!\\s+(?:(?:more|total)\\s+)?(?:seconds?|minutes?|hours?|days?|weeks?|months?|years?|times|steps?|points?|dollars?|yen|euros?|percent|degrees?|calories|k?m|km|kilomet\\w+|met(?:er|re)s?|miles?|feet|grams?|kg|kilos?|[kmg]b)\\b)|" +
+        "\\bcount (?:the|my|all|how many)\\b|几[个条件张项种位]|多少[个条件张项种]", RegexOption.IGNORE_CASE)
+    private val BARE_COUNT = Regex("\\d{1,2}[.。]?")
+    /** "3" for "how many to-dos…?": counted by the model, so no screen shows it. */
+    private fun bareCount(text: String, ownerWords: String): Boolean =
+        BARE_COUNT.matches(CommandText.nfkc(text).trim()) && ASKS_COUNT.containsMatchIn(CommandText.nfkc(ownerWords))
     private val AFTERNOON = Regex("午後|夜|夕方|晩|\\bp\\.?m\\b|下午|晚上", RegexOption.IGNORE_CASE)
 
     /** A question must end with a non-empty Answer; Done only reports work and cannot satisfy the question. */
@@ -71,7 +79,7 @@ object ClaimCheck {
         val here = SeenTexts().apply { add(now) }
         return when {
             claim.evidence.isEmpty() -> "NOT ACCEPTED: give evidence, an exact text visible on this screen"
-            claim.evidence.none(here::quotes) -> "NOT ACCEPTED: that evidence is not on this screen"
+            claim.evidence.none(here::quotes) -> "NOT ACCEPTED: that evidence is not in the node list of this screen; copy a text from the list, not from the screenshot"
             else -> null
         }
     }
@@ -86,7 +94,8 @@ object ClaimCheck {
      */
     fun answer(text: String, claim: LoopReply, seen: SeenTexts, ownerWords: String): String? {
         if (claim.general) return null
-        if (claim.evidence.none(seen::quotes)) return "NOT ACCEPTED: quote as evidence a text that was on a screen, or find one"
+        if (claim.evidence.none(seen::quotes)) return "NOT ACCEPTED: quote as evidence a text from the node list of a screen, not from the screenshot, or find one"
+        if (bareCount(text, ownerWords)) return null
         return unseenNumber(text, seen, ownerWords)?.let { "NOT ACCEPTED: the number $it was on no screen; copy numbers as shown" }
     }
 

@@ -56,6 +56,8 @@ class VirtualDisplayExecutor(
 ) : ScreenExecutor {
 
     @Volatile private var lastNodes: List<AccessibilityNodeInfo> = emptyList()
+    /** Ids in [lastNodes] that another button hides: never pressed, for the finger would touch that one. */
+    @Volatile private var covered: Set<Int> = emptySet()
     private val secureScreens: MutableSet<String> = ConcurrentHashMap.newKeySet()
     @Volatile private var lastKey: String = ""
     @Volatile override var lastSettleMs: Long = 0
@@ -105,10 +107,12 @@ class VirtualDisplayExecutor(
         }
         val r = Snapshotter.capture(root, pkg, act, w, h)
         lastNodes = r.nodes
+        covered = dev.contralto.core.rules.Covered.of(r.snapshot)
         Log.d(TAG, "vd snapshot ${r.snapshot.nodes.size} nodes in ${Metrics.ms(System.nanoTime() - t0)} ms")
         return r.snapshot
     }
 
+    override suspend fun awaitWindows(maxMs: Long): Boolean = dev.contralto.app.untilKnown(maxMs) { visiblePackages() }
     override suspend fun visiblePackages(): Set<String>? = dev.contralto.app.packagesOf {
         runCatching { svc.windowsOnAllDisplays.get(displayId) }.getOrNull().orEmpty().filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
     }
@@ -182,7 +186,7 @@ class VirtualDisplayExecutor(
         } else sw
         val bos = ByteArrayOutputStream(256 * 1024)
         scaled.compress(Bitmap.CompressFormat.PNG, 100, bos)
-        val shot = Shot(bos.toByteArray(), false, null, scaled.width, scaled.height)
+        val shot = Shot(bos.toByteArray(), false, null, scaled.width, scaled.height, dev.contralto.core.rules.Look.of(scaled.width, scaled.height, scaled::getPixel))
         scaled.recycle()
         return shot
     }
@@ -240,7 +244,8 @@ class VirtualDisplayExecutor(
         is Action.LaunchApp -> launch(a.packageName)
         is Action.ClickNode -> click(a.nodeId)
         is Action.Tap -> tap(a.x, a.y, 50)
-        is Action.LongPress -> tap(a.x, a.y, 700)
+        is Action.LongPress -> size().let { (w, h) -> dev.contralto.app.NodeLongPress.run(lastNodes, a.x, a.y, w.toLong() * h, covered) }
+            .let { byNode -> if (byNode) true to "longpress node" else tap(a.x, a.y, 700) }
         is Action.Swipe -> size().let { (w, h) -> dev.contralto.core.rules.ResolverHints.clampSwipe(a, w, h) }
             ?.let { s -> swipe(s.x1, s.y1, s.x2, s.y2, s.durationMs) } ?: (false to "swipe off screen: skipped")
         is Action.TypeText -> type(a.nodeId, a.text, a.submit)
@@ -292,6 +297,7 @@ class VirtualDisplayExecutor(
 
     private suspend fun click(id: Int): Pair<Boolean, String> {
         val node = lastNodes.getOrNull(id) ?: return false to "unknown node"
+        if (id in covered) return false to "behind another button"
         node.refresh()
         var n: AccessibilityNodeInfo? = node
         var depth = 0

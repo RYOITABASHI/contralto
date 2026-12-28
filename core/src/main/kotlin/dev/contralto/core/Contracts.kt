@@ -43,6 +43,8 @@ data class UiNode(
     val checked: Boolean? = null,
     val enabled: Boolean = true,
     val visibleToUser: Boolean = true,
+    /** Among its siblings: the higher one is drawn over the lower one. 0 when unknown. */
+    val drawing: Int = 0,
 )
 
 /** What the agent sees of the current screen. */
@@ -56,6 +58,8 @@ data class ScreenSnapshot(
     /** True when the window is FLAG_SECURE or otherwise must not be read. */
     val secure: Boolean = false,
     val capturedAtMs: Long = 0,
+    /** How it looked, coarsely ([dev.contralto.core.rules.Look]); null when no picture was taken. In memory only. */
+    @kotlinx.serialization.Transient val look: List<Int>? = null,
 )
 
 /** A launchable app on the device. [aliases] are extra spoken names (katakana, romaji, nicknames). */
@@ -275,6 +279,8 @@ interface Planner {
 interface Brain {
     /** False when the model that would answer now cannot read images: no screenshot is taken or sent for it. */
     val readsImages: Boolean get() = true
+    /** True when the model that would answer now carries a command through several apps by its own notes: it is not split into goals. */
+    val worksWhole: Boolean get() = false
     suspend fun decide(request: BrainRequest): BrainResult
 }
 

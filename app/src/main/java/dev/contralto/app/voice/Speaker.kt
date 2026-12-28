@@ -36,7 +36,7 @@ class Speaker(context: Context, private val locale: Locale = Locale.JAPAN) {
     @Volatile var statusMessage: String? = null
         private set
     var onReady: ((Boolean) -> Unit)? = null
-    private var pending: String? = null
+    private var pending: (() -> Unit)? = null
     private var counter = 0
     /** Media volume 0 / muted: shows what would have been said ([SilentCaption]); prompts also buzz and stay. */
     var onSilent: ((text: String, plan: dev.contralto.core.mode.SilentCaption.Plan) -> Unit)? = null
@@ -83,7 +83,7 @@ class Speaker(context: Context, private val locale: Locale = Locale.JAPAN) {
             onReady?.invoke(true)
             // A remote utterance fell back before the engine was ready: read the rest now (if still the current one).
             pendingFallback?.let { (id, spoken) -> pendingFallback = null; if (id == current) speakSystem(engine, id, spoken) }
-            pending?.let { pending = null; speak(it) }
+            pending?.let { pending = null; it() }
         }
     }
 
@@ -93,7 +93,12 @@ class Speaker(context: Context, private val locale: Locale = Locale.JAPAN) {
             .maxByOrNull { it.quality }
 
     /** Speaks [text], interrupting anything currently spoken. [prompt]: a question awaiting the owner's answer. */
-    fun speak(text: String, prompt: Boolean = false) {
+    fun speak(text: String, prompt: Boolean = false) = speak(text, prompt, null)
+
+    /** Speaks [text] with a voice that works on the phone alone: not the server's, not one that needs the network. Without one, [instead] is said. */
+    fun speakOnPhone(text: String, instead: String) = speak(text, false, instead)
+
+    private fun speak(text: String, prompt: Boolean, instead: String?) {
         val wanted = languageOf?.invoke()
         wanted?.let { l -> if (!useLanguage(l)) onLanguageMissing?.invoke(l) }
         val a = audio
@@ -104,15 +109,16 @@ class Speaker(context: Context, private val locale: Locale = Locale.JAPAN) {
         }
         cancelRemote() // a new utterance interrupts the remote one, like QUEUE_FLUSH does for the system voice
         val lang = wanted ?: voiceLang
-        if (speakRemote(text, lang)) return
+        if (instead == null && speakRemote(text, lang)) return
         val engine = tts
-        if (!ready || engine == null) { pending = text; return }
+        if (!ready || engine == null) { pending = { speak(text, prompt, instead) }; return }
         val id = "contralto-${counter++}"
         current = id
         audio?.requestAudioFocus(focus)
         // Only the spoken form is rewritten (numbers, units, app names, URLs, codes: docs/tts-eval.md); the silent
         // caption above and every log keep the original text. The text's language decides, else the voice's.
-        engine.speak(spokenForm(text, lang), TextToSpeech.QUEUE_FLUSH, null, id)
+        val local = instead == null || runCatching { engine.voice?.isNetworkConnectionRequired == false }.getOrDefault(false)
+        engine.speak(spokenForm(if (local) text else instead!!, lang), TextToSpeech.QUEUE_FLUSH, null, id)
     }
 
     private fun speakSystem(engine: TextToSpeech, id: String, spoken: String) {

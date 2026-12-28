@@ -7,43 +7,36 @@ import dev.contralto.core.brain.LlamaServerCommand
 /**
  * First-run setup (docs/first-run.md): one decision per screen, every screen can be skipped. Pure logic (no Android
  * types) so the order, the skipping rules and the launch decision are unit-tested; OnboardingActivity draws it.
+ * Shizuku and the protected apps are optional: the settings open them as single pages, the setup leaves them out.
  */
-enum class Step { WELCOME, LANGUAGE, MIC, ACCESSIBILITY, NOTIFICATIONS, SHIZUKU, AI_SERVER, PROTECTED_APPS, LAUNCHER, DONE;
+enum class Step { WELCOME, LANGUAGE, MIC, ACCESSIBILITY, SHIZUKU, AI_SERVER, PROTECTED_APPS, LAUNCHER, DONE;
     companion object { fun parse(s: String?): Step? = entries.firstOrNull { it.name == s } }
 }
 
-/** What the device offers. [notificationsDeclared]: the app declares POST_NOTIFICATIONS (it posts none today). */
-data class Device(val sdk: Int, val notificationsDeclared: Boolean)
-
 object OnboardingFlow {
-    /** The notification permission exists from Android 13 (API 33), and is only asked for if the app declares it. */
-    fun applies(step: Step, d: Device): Boolean = when (step) {
-        Step.NOTIFICATIONS -> d.sdk >= 33 && d.notificationsDeclared
-        else -> true
-    }
+    /** Opened from the settings only ([OnboardingActivity.EXTRA_PAGE]). */
+    val PAGES = setOf(Step.SHIZUKU, Step.PROTECTED_APPS)
 
-    fun steps(d: Device): List<Step> = Step.entries.filter { applies(it, d) }
+    val steps: List<Step> = Step.entries - PAGES
 
     /** The screen after [step] (DONE stays DONE). */
-    fun next(step: Step, d: Device): Step =
-        Step.entries.drop(step.ordinal + 1).firstOrNull { applies(it, d) } ?: Step.DONE
+    fun next(step: Step): Step = steps.firstOrNull { it > step } ?: Step.DONE
 
     /** The screen before [step]; null on the first one. */
-    fun back(step: Step, d: Device): Step? =
-        Step.entries.take(step.ordinal).lastOrNull { applies(it, d) }
+    fun back(step: Step): Step? = steps.lastOrNull { it < step }
 
-    /** 1-based position and count of the steps between WELCOME and DONE (for "3 / 8"); null on those two. */
-    fun position(step: Step, d: Device): Pair<Int, Int>? {
-        val middle = steps(d).filter { it != Step.WELCOME && it != Step.DONE }
+    /** 1-based position and count of the steps between WELCOME and DONE (for "3 / 5"); null on those two and on pages. */
+    fun position(step: Step): Pair<Int, Int>? {
+        val middle = steps - setOf(Step.WELCOME, Step.DONE)
         val i = middle.indexOf(step)
         return if (i < 0) null else (i + 1) to middle.size
     }
 
-    /** Where a saved run resumes: the saved step if it still applies, else the next one that does. */
-    fun resume(saved: Step?, d: Device): Step = when {
-        saved == null -> Step.WELCOME
-        applies(saved, d) -> saved
-        else -> next(saved, d)
+    /** Where a saved run resumes: the saved step, or the next one when the setup no longer has it. */
+    fun resume(saved: Step?): Step = when (saved) {
+        null -> Step.WELCOME
+        in PAGES -> next(saved)
+        else -> saved
     }
 }
 
@@ -61,11 +54,12 @@ fun launchDecision(completed: Boolean, savedStep: Step?, priorData: Boolean): La
     else -> Launch.SHOW
 }
 
-/** The AI server choice (docs/first-run.md 3). Cloud APIs are never offered; EndpointGuard refuses them. */
-enum class BrainChoice { NONE, SERVER;
+/** What answers unknown screens (docs/first-run.md 3). The only cloud service offered is the owner's own ChatGPT plan. */
+enum class BrainChoice { CHATGPT, NONE, SERVER;
     companion object {
-        /** The current setting: no endpoint saved = NONE. */
-        fun of(endpoints: List<String>): BrainChoice = if (endpoints.isEmpty()) NONE else SERVER
+        /** The current setting: ChatGPT is asked first when it is on; no endpoint saved = NONE. */
+        fun of(endpoints: List<String>, chatGpt: Boolean): BrainChoice =
+            if (chatGpt) CHATGPT else if (endpoints.isEmpty()) NONE else SERVER
     }
 }
 
@@ -73,9 +67,10 @@ enum class BrainChoice { NONE, SERVER;
  * What answers unknown screens: the server choice plus the managed on-device AI (BrainSettings.onDeviceEnabled,
  * OnDeviceBrainManager). No server + on-device = the on-device AI only; server + on-device = it is the fallback.
  */
-enum class BrainMode { NONE, ON_DEVICE_ONLY, SERVER, SERVER_WITH_ON_DEVICE;
+enum class BrainMode { CHATGPT, NONE, ON_DEVICE_ONLY, SERVER, SERVER_WITH_ON_DEVICE;
     companion object {
         fun of(choice: BrainChoice, onDevice: Boolean): BrainMode = when (choice) {
+            BrainChoice.CHATGPT -> CHATGPT
             BrainChoice.NONE -> if (onDevice) ON_DEVICE_ONLY else NONE
             BrainChoice.SERVER -> if (onDevice) SERVER_WITH_ON_DEVICE else SERVER
         }

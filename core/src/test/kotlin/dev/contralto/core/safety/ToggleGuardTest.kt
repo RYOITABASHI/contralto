@@ -91,4 +91,49 @@ class ToggleGuardTest {
         assertFalse(ToggleGuard.changesSetting(Action.Back, screen))
         assertFalse(ToggleGuard.changesSetting(Action.Scroll(dev.contralto.core.Direction.DOWN), screen))
     }
+
+    /** What stopped AndroidWorld tasks on 2026-12-23, and what must still be stopped. */
+    @Test fun choicesInATaskAreNoSettingButSwitchesAre() {
+        fun node(cls: String, label: String? = null, id: String? = null, checked: Boolean? = false) =
+            UiNode(1, 0, text = label, className = cls, resourceId = id?.let { "x:id/$it" }, checked = checked, clickable = true, bounds = Bounds(100, 100, 300, 200))
+        fun blocks(n: UiNode, pkg: String = "com.example.expense", activity: String? = "x.Main", work: Boolean = true) =
+            ToggleGuard.blocks(Action.ClickNode(1), ScreenSnapshot(pkg, activity, 1000, 2000, listOf(UiNode(0, -1, bounds = Bounds(0, 0, 1000, 2000)), n)), false, work)
+        val choices = listOf(node("androidx.cardview.widget.CardView", id = "cd_category"), node("android.widget.RadioButton", "毎週"), node("android.widget.CheckBox", "牛乳", "checkbox"),
+            node("android.view.View", "15", "material_minute_tv"), node("android.widget.CompoundButton", "PM"), node("android.widget.Button", "MODE LIST", "mode_toggle_button", null),
+            node("android.widget.Button", "FILMSTRIP", "filmstrip_toggle_button", null))
+        for (n in choices) {
+            assertFalse(blocks(n), "$n")
+            assertTrue(blocks(n, work = false), "only asked: $n")
+            for (p in listOf("com.android.settings", "com.android.systemui", "com.samsung.android.app.settings.bixby", "com.google.android.permissioncontroller", "android", "")) assertTrue(blocks(n, p), "$p $n")
+            assertTrue(blocks(n, activity = "com.example.SettingsActivity"), "$n")
+        }
+        for (n in listOf(node("android.widget.Switch", "通知"), node("com.google.android.material.switchmaterial.SwitchMaterial", "通知"), node("android.widget.ToggleButton", "15"),
+            node("android.widget.CheckBox", "同期", "sync_switch"), node("android.view.View", "通知"), node("android.widget.CompoundButton", "通知"),
+            node("android.widget.ImageButton", "フラッシュ", "flash_toggle_button", null), node("android.widget.SeekBar", checked = null))) assertTrue(blocks(n), "$n")
+    }
+
+    /** Files (AndroidWorld FilesMoveFile): "Images" above the list was taken for a switch. */
+    @Test fun filterChipsNarrowAListButNothingElseInARowDoes() {
+        fun blocks(cls: String = "android.widget.CompoundButton", row: String? = "search_chip_group", label: String? = "Images", id: String? = null, second: Boolean = true,
+            work: Boolean = true, pkg: String = "com.google.android.documentsui", activity: String? = "x.FilesActivity", tap: Boolean = false): Boolean {
+            val nodes = listOfNotNull(UiNode(0, -1, bounds = Bounds(0, 0, 1000, 2000)), UiNode(1, 0, resourceId = row?.let { "x:id/$it" }, className = "android.widget.LinearLayout", bounds = Bounds(0, 100, 1000, 200)),
+                UiNode(2, 1, text = label, className = cls, resourceId = id?.let { "x:id/$it" }, checked = false, clickable = true, bounds = Bounds(0, 100, 200, 200)),
+                if (second) UiNode(3, 1, text = "Audio", className = cls, checked = false, clickable = true, bounds = Bounds(210, 100, 400, 200)) else null)
+            return ToggleGuard.blocks(if (tap) Action.Tap(100, 150) else Action.ClickNode(2), ScreenSnapshot(pkg, activity, 1000, 2000, nodes), false, work)
+        }
+        assertFalse(blocks())
+        assertFalse(blocks(tap = true))
+        assertFalse(blocks(cls = "android.widget.Button", row = "chip_group", pkg = "com.google.android.contacts"))
+        assertTrue(blocks(work = false))
+        assertTrue(blocks(row = null)); assertTrue(blocks(row = "options")); assertTrue(blocks(second = false)); assertTrue(blocks(label = null))
+        assertTrue(blocks(id = "wifi_switch"))
+        for (c in listOf("android.widget.Switch", "android.widget.ToggleButton", "android.view.View")) assertTrue(blocks(cls = c), c)
+        for (p in listOf("com.android.settings", "com.android.systemui", "")) assertTrue(blocks(pkg = p), p)
+        assertTrue(blocks(activity = "x.SettingsActivity"))
+    }
+
+    @Test fun aQuestionOrAPageIsNoWork() {
+        for (c in listOf("動画を1本撮って", "Take one video.", "支出を追加して", "17時に会議を入れて")) assertTrue(ToggleGuard.asksForWork(c), c)
+        for (c in listOf("通知はオンになってる？", "Is dark mode on?", "通知の設定画面を開いて", "アラームは有効ですか")) assertFalse(ToggleGuard.asksForWork(c), c)
+    }
 }

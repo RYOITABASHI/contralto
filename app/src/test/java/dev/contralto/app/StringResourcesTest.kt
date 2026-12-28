@@ -1,5 +1,10 @@
 package dev.contralto.app
 
+import dev.contralto.core.i18n.Lang
+import dev.contralto.core.mode.ScreenLock
+import dev.contralto.core.rules.CommandText
+import dev.contralto.core.rules.Intent
+import dev.contralto.core.rules.IntentParser
 import java.io.File
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -39,6 +44,15 @@ class StringResourcesTest {
             val onb = strings(dir).filterKeys { it.startsWith("onb_") }
             assertTrue(onb.size > 70, dir)
             for ((k, v) in onb) assertTrue(!Regex("(?i)\\bkoe\\b|contralto").containsMatchIn(v), "$dir/$k")
+        }
+    }
+
+    /** The home screen's examples run without an AI: the first opens an app by rule, the others are only answered. */
+    @Test fun theExamplesNeedNoAi() {
+        for ((dir, lang) in listOf("values" to Lang.EN, "values-ja" to Lang.JA, "values-zh" to Lang.ZH)) {
+            val s = strings(dir)
+            assertTrue(IntentParser.parse(CommandText.clean(s.getValue("home_example_1"), lang), lang) is Intent.Open, dir)
+            for (k in listOf("home_example_2", "home_example_3")) assertTrue(ScreenLock.answerOnly(s.getValue(k), lang), "$dir/$k")
         }
     }
 }

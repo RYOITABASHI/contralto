@@ -33,6 +33,23 @@ class ActionTrailTest {
             "page \"設定\", where you started", "page \"ディスプレイ\", seen at step 1"), t.results())
     }
 
+    /** Files, 12-24: "Images" went on, and the history said "nothing changed". */
+    @Test fun aSwitchedControlIsToldByName() {
+        fun s(vararg on: Boolean?) = ScreenSnapshot("com.example", null, 1000, 2000, listOf(UiNode(0, -1, bounds = Bounds(0, 0, 1000, 2000)),
+            UiNode(1, 0, text = "Images\"", checked = on[0], clickable = true, bounds = Bounds(0, 0, 100, 50)), UiNode(2, 0, contentDescription = "Audio", checked = on[1], bounds = Bounds(100, 0, 200, 50)),
+            UiNode(3, 0, clickable = true, bounds = Bounds(0, 100, 1000, 200)), UiNode(4, 3, text = "Wi-Fi", bounds = Bounds(0, 100, 500, 200)), UiNode(5, 3, checked = on[2], bounds = Bounds(900, 100, 1000, 200)),
+            UiNode(6, 0, checked = on[3], bounds = Bounds(900, 300, 1000, 400))))
+        val off = s(false, false, false, false)
+        fun led(before: ScreenSnapshot, now: ScreenSnapshot) = ActionTrail().run { arrived(before); ran(0, before); arrived(now); results().single() }
+        assertEquals("\"Images\" is now on", led(off, s(true, false, false, false)))
+        assertEquals("\"Images\" is now off", led(s(true, false, false, false), off))
+        assertEquals("\"Audio\" is now on, \"Images\" is now off", led(s(true, false, false, false), s(false, true, false, false)))
+        assertEquals("\"Wi-Fi\" is now on", led(off, s(false, false, true, false)))
+        assertEquals("a control without a label is now on", led(off, s(false, false, false, true)))
+        assertEquals("\"Images\" is now on, \"Audio\" is now on, and 2 more", led(off, s(true, true, true, true)))
+        assertEquals("nothing changed", led(off, off))
+    }
+
     @Test fun theTitleIsThatOfTheDetailPane() {
         assertEquals("接続", ActionTrail.title(S1Fixtures.settings))
         assertEquals("", ActionTrail.title(page(null, "行")))

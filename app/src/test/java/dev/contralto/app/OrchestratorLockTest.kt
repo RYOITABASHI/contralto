@@ -70,6 +70,8 @@ class OrchestratorLockTest {
         }
     }
 
+    private val asked = CopyOnWriteArrayList<dev.contralto.core.ask.NoticeAsk>()
+
     private fun rig(preferred: Lang = Lang.JA, block: CountDownLatch? = null, stallMs: Long = Orchestrator.STALL_MS): Rig {
         val said = CopyOnWriteArrayList<String>()
         val results = CopyOnWriteArrayList<CommandResult>()
@@ -90,6 +92,7 @@ class OrchestratorLockTest {
             },
             onFinish = { results += it }, langOf = langOf,
             deviceStatus = { q -> if (q == DeviceStatus.Query.TIME) DeviceStatus.timeAnswer(9, 5, CommandLang.current) else null },
+            notices = { q, _ -> asked += q; true },
             screenLocked = { r.locked }, clockMs = { r.now },
             keepAwake = { on -> if (on) awake.incrementAndGet() else awake.decrementAndGet() },
             stallMs = stallMs,
@@ -144,6 +147,22 @@ class OrchestratorLockTest {
         assertTrue(r.said.contains(a.message), r.said.toString())
         assertTrue(r.exec.executed.isEmpty())
         assertTrue(!r.o.hasPending())
+    }
+
+    @Test fun notificationsAreReadApartFromEverythingElse() {
+        val r = rig()
+        for ((i, locked) in listOf(true, false).withIndex()) {
+            r.locked = locked
+            r.o.submit("通知読んで")
+            val a = r.result(i + 1)
+            assertEquals("answer", a.outcome)
+            assertEquals(Messages.of(Lang.JA).done, a.message)
+        }
+        assertEquals(2, asked.size)
+        assertTrue(r.said.isEmpty(), "what is read never passes through the command's own messages: ${r.said}")
+        assertEquals(0, r.brain.calls.get())
+        assertEquals(0, r.exec.snapshots.get())
+        assertTrue(r.exec.executed.isEmpty())
     }
 
     @Test fun theHeldCommandRunsAfterTheUnlock() {

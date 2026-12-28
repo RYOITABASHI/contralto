@@ -158,10 +158,7 @@ class DefaultSafetyPolicy(
 
     /** Smallest visible node whose bounds contain the point. */
     private fun hitTest(screen: ScreenSnapshot, x: Int, y: Int): UiNode? =
-        screen.nodes.asSequence()
-            .filter { it.visibleToUser }
-            .filter { x >= it.bounds.left && x < it.bounds.right && y >= it.bounds.top && y < it.bounds.bottom }
-            .minByOrNull { it.bounds.width.toLong() * it.bounds.height }
+        dev.contralto.core.rules.Covered.hit(screen, x, y)
 
     private class Tree(screen: ScreenSnapshot) {
         private val byId = screen.nodes.associateBy { it.id }

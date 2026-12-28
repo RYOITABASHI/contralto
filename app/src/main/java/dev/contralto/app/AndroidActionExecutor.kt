@@ -28,7 +28,7 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 /** Result of a screenshot attempt. [secure] = the screen contains a FLAG_SECURE window. */
-class Shot(val png: ByteArray?, val secure: Boolean, val error: Int?, val width: Int = 0, val height: Int = 0)
+class Shot(val png: ByteArray?, val secure: Boolean, val error: Int?, val width: Int = 0, val height: Int = 0, val look: List<Int>? = null)
 
 /** App-side extension of [ActionExecutor] that also reports secure screens. */
 /**
@@ -53,6 +53,19 @@ internal suspend fun packagesOf(windows: () -> List<android.view.accessibility.A
     return null
 }
 
+/** The ordinary wait for the windows after an action. */
+internal const val WINDOWS_MS = 640L
+
+/** Asks [visible] until it knows whose windows are shown, for at most [maxMs]; false: still unknown. */
+internal suspend fun untilKnown(maxMs: Long, visible: suspend () -> Set<String>?): Boolean {
+    val t0 = System.nanoTime()
+    while (true) {
+        if (visible() != null) return true
+        if ((System.nanoTime() - t0) / 1_000_000 >= maxMs) return false
+        delay(80)
+    }
+}
+
 /** The split screen ended during a command: the command stops (and says [Panes.SPLIT_ENDED]). */
 class SplitEnded : kotlinx.coroutines.CancellationException("split screen ended")
 
@@ -63,6 +76,11 @@ interface ScreenExecutor : ActionExecutor {
      * screenshot request, so one is requested and dropped unread: no bitmap, no scaling, no PNG.
      */
     suspend fun probeSecure(): Boolean = capture(1).secure
+    /**
+     * Waits (briefly) until every window belongs to a known app, as it does not while one app gives way to another. Called
+     * before the screen is read, so that what is sent and what is checked right before sending are the same windows.
+     */
+    suspend fun awaitWindows(maxMs: Long = WINDOWS_MS): Boolean = true
     /**
      * A tap or typing for the read-only questions about mail ([StrictNodes]): exactly the view that was read, by its own
      * accessibility action, or nothing (false).
@@ -125,6 +143,8 @@ class AndroidActionExecutor(
     /** Windows above the work pane (pop-ups, menus, system overlays), clamped to it (screen space): no gestures there. */
     @Volatile private var above: List<dev.contralto.core.Bounds> = emptyList()
     @Volatile private var lastNodes: List<AccessibilityNodeInfo> = emptyList()
+    /** Ids in [lastNodes] that another button hides: never pressed, for the finger would touch that one. */
+    @Volatile private var covered: Set<Int> = emptySet()
     /** "package/activity" keys seen to be FLAG_SECURE (learned from takeScreenshot). */
     private val secureScreens: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
@@ -166,6 +186,7 @@ class AndroidActionExecutor(
         }
         val r = Snapshotter.capture(panes, pkg, act, w, h)
         lastNodes = r.nodes
+        covered = dev.contralto.core.rules.Covered.of(r.snapshot)
         Log.d(TAG, "snapshot ${r.snapshot.nodes.size} nodes in ${Metrics.ms(System.nanoTime() - t0)} ms")
         return r.snapshot
     }
@@ -191,6 +212,7 @@ class AndroidActionExecutor(
 
     /** Every app window of the display, also beside or above a pane (never less than what the picture can show). */
     override suspend fun visiblePackages(): Set<String>? = packagesOf { appWindows() }
+    override suspend fun awaitWindows(maxMs: Long): Boolean = untilKnown(maxMs) { visiblePackages() }
 
     private fun appWindows() = runCatching { svc.windows }.getOrNull().orEmpty().filter {
         it.displayId == Display.DEFAULT_DISPLAY && it.type == android.view.accessibility.AccessibilityWindowInfo.TYPE_APPLICATION
@@ -364,6 +386,7 @@ class AndroidActionExecutor(
         val (sw, sh) = screenSize()
         val r = Snapshotter.capture(listOf(root), pkg, act, sw, sh)
         lastNodes = r.nodes
+        covered = dev.contralto.core.rules.Covered.of(r.snapshot)
         // Nodes under a keyboard (Contralto's own, or the owner's reaching into this pane) are not visible / tappable.
         // ...and nodes under any window above the pane (a pop-up over it, a menu, an overlay).
         return Panes.crop(r.snapshot, p, imeBounds(), occluders(p))
@@ -465,7 +488,7 @@ class AndroidActionExecutor(
         } else sw
         val bos = ByteArrayOutputStream(256 * 1024)
         scaled.compress(Bitmap.CompressFormat.PNG, 100, bos)
-        val shot = Shot(bos.toByteArray(), false, null, scaled.width, scaled.height)
+        val shot = Shot(bos.toByteArray(), false, null, scaled.width, scaled.height, dev.contralto.core.rules.Look.of(scaled.width, scaled.height, scaled::getPixel))
         scaled.recycle()
         return shot
     }
@@ -556,7 +579,8 @@ class AndroidActionExecutor(
         }
         is Action.ClickNode -> click(a.nodeId)
         is Action.Tap -> tap(a.x, a.y, 50) to "tap(${a.x},${a.y})"
-        is Action.LongPress -> tap(a.x, a.y, 700) to "longpress(${a.x},${a.y})"
+        is Action.LongPress -> screenSize().let { (w, h) -> NodeLongPress.run(lastNodes, a.x, a.y, w.toLong() * h, covered) }
+            .let { byNode -> (byNode || tap(a.x, a.y, 700)) to "longpress(${a.x},${a.y})" + if (byNode) " node" else "" }
         // Off-screen points (a list partly off screen, a brain guess) are moved inside or the swipe is skipped.
         is Action.Swipe -> screenSize().let { (w, h) -> dev.contralto.core.rules.ResolverHints.clampSwipe(a, w, h) }
             ?.let { s -> swipe(s.x1, s.y1, s.x2, s.y2, s.durationMs) to "swipe(${s.x1},${s.y1}->${s.x2},${s.y2})" + (if (s != a) " clamped" else "") }
@@ -571,6 +595,7 @@ class AndroidActionExecutor(
 
     private suspend fun click(id: Int): Pair<Boolean, String> {
         val node = lastNodes.getOrNull(id) ?: return false to "unknown node"
+        if (id in covered) return false to "behind another button"
         node.refresh()
         var n: AccessibilityNodeInfo? = node
         var depth = 0

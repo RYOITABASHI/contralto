@@ -34,6 +34,7 @@ class MainActivity : ContraltoActivity() {
     private lateinit var a11yButton: View
     private lateinit var prompt: TextView
     private lateinit var lastResult: TextView
+    private lateinit var examples: LinearLayout
     private lateinit var voiceStatus: TextView
     private lateinit var micButton: ImageButton
     private lateinit var outerRing: View
@@ -73,7 +74,9 @@ class MainActivity : ContraltoActivity() {
         statusBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         col.addView(statusBox, ui.matchWrap(top = 12))
         a11yButton = ui.secondaryButton(getString(R.string.open_a11y_settings)) {
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+            // Not the system settings directly: the setup's page says what it is for and how to get past "Restricted setting".
+            startActivity(Intent(this, dev.contralto.app.onboarding.OnboardingActivity::class.java)
+                .putExtra(dev.contralto.app.onboarding.OnboardingActivity.EXTRA_PAGE, dev.contralto.app.onboarding.Step.ACCESSIBILITY.name))
         }
         col.addView(a11yButton, ui.matchWrap(top = 12))
 
@@ -101,6 +104,13 @@ class MainActivity : ContraltoActivity() {
             gravity = Gravity.CENTER; accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         }
         center.addView(voiceStatus, ui.matchWrap(top = 28))
+        examples = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        examples.addView(ui.text(getString(R.string.home_examples), 13f, Palette.INK3).apply { gravity = Gravity.CENTER }, ui.matchWrap())
+        for (id in listOf(R.string.home_example_1, R.string.home_example_2, R.string.home_example_3)) {
+            val command = getString(id)
+            examples.addView(ui.quietButton(command) { if (!listening) run(command) }, ui.matchWrap())
+        }
+        center.addView(examples, ui.matchWrap(top = 20))
         col.addView(center, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply {
             topMargin = ui.dp(24); bottomMargin = ui.dp(24)
         })
@@ -127,6 +137,9 @@ class MainActivity : ContraltoActivity() {
         refreshStatus()
         lastResult.text = ContraltoStatus.last ?: getString(R.string.status_none)
         ContraltoStatus.listener = { lastResult.text = it }
+        val setup = dev.contralto.app.onboarding.OnboardingStore(this)
+        if (ContraltoStatus.last != null) setup.ranCommand = true
+        examples.visibility = if (setup.ranCommand) View.GONE else View.VISIBLE
         if (!listening) showHint()
         dev.contralto.app.brain.OnDeviceBoard.listener = { runOnUiThread { refreshStatus() } }
     }
@@ -144,7 +157,7 @@ class MainActivity : ContraltoActivity() {
             statusBox.addView(ui.statusLine(getString(if (ready) R.string.gpt_using else R.string.gpt_home_not_ready), ready), ui.matchWrap(top = 8))
         }
         val endpoints = settings.endpoints
-        statusBox.addView(ui.statusLine(
+        if (endpoints.isNotEmpty() || !gpt.on) statusBox.addView(ui.statusLine(
             if (endpoints.isEmpty()) getString(R.string.home_ai_none) else getString(R.string.home_ai_set, endpoints.size),
             endpoints.isNotEmpty()), ui.matchWrap(top = 8))
         if (settings.onDeviceEnabled) {
@@ -190,6 +203,13 @@ class MainActivity : ContraltoActivity() {
         micButton.contentDescription = getString(if (on) R.string.mic_listening else R.string.home_talk)
         outerRing.background = ui.oval(0, if (on) Palette.BRASS else Palette.LINE, if (on) 1.5f else 1f)
         prompt.text = getString(if (on) R.string.listening else R.string.home_prompt)
+    }
+
+    /** Runs a command that was tapped instead of spoken. */
+    private fun run(command: String) {
+        val svc = ContraltoAccessibilityService.instance
+        voiceStatus.text = if (svc == null) getString(R.string.enable_a11y_first) else command
+        svc?.orchestrator?.submit(command)
     }
 
     private fun onMic() {

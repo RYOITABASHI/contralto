@@ -63,6 +63,7 @@ object Snapshotter {
                 checked = if (n.isCheckable) n.isChecked else null,
                 enabled = n.isEnabled,
                 visibleToUser = n.isVisibleToUser,
+                drawing = n.drawingOrder,
             )
             infos += n
             // push children in reverse so they pop in order (pre-order)

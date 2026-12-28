@@ -76,7 +76,10 @@ class FailoverBrain(
 
     /** Whether the endpoint next in line can see. One known to be unreachable right now is not the one that will answer. */
     override val readsImages: Boolean
-        get() = (inOrder().firstOrNull { it.value.reachable?.invoke() != false && it.value.pass?.invoke() == null } ?: endpoints.withIndex().first()).value.brain.readsImages
+        get() = next().readsImages
+    override val worksWhole: Boolean get() = next().worksWhole
+    private fun next(): Brain =
+        (inOrder().firstOrNull { it.value.reachable?.invoke() != false && it.value.pass?.invoke() == null } ?: endpoints.withIndex().first()).value.brain
 
     override suspend fun decide(request: BrainRequest): BrainResult {
         var png = request.screenshotPng

@@ -85,7 +85,7 @@ class GuidedLoopTest {
     private class Run(val res: CommandResult, val said: List<String>, val questions: List<String>, val metrics: String)
     private fun run(
         command: String, exec: ScreenExecutor, brain: Brain, confirm: ((String) -> Boolean)? = { true }, owner: ((String) -> String?)? = null,
-        ms: Long = GuidedRun.MAX_MS, cache: FileRecipeCache = FileRecipeCache(null), during: (Orchestrator) -> Unit = {},
+        ms: Long = GuidedRun.MAX_MS, cache: FileRecipeCache = FileRecipeCache(null), during: (Orchestrator) -> Unit = {}, images: Boolean = false,
     ): Run {
         val said = mutableListOf<String>(); val questions = mutableListOf<String>()
         val end = CompletableDeferred<CommandResult>()
@@ -95,7 +95,7 @@ class GuidedLoopTest {
             apps = { listOf(AppEntry("Chrome", chrome), AppEntry("トーク", chatApp), AppEntry("メール", "com.example.mail"), AppEntry("カレンダー", "com.example.cal"), AppEntry("銀行", bank)) },
             resolver = RuleResolver(), policy = DefaultSafetyPolicy(), cache = cache, brainProvider = { brain },
             confirmer = confirm?.let { c -> Confirmer { q -> questions += q; c(q) } },
-            announcer = { said += it }, metrics = Metrics(file), visionEnabled = { false },
+            announcer = { said += it }, metrics = Metrics(file), visionEnabled = { images },
             multiStep = object : MultiStepCommands { override fun contains(command: String) = false; override fun add(command: String, endSignature: String?) {} },
             onFinish = { end.complete(it) }, readBackEnabled = { false },
             askOwner = owner?.let { f -> { q: String -> questions += q; f(q) } }, guidedMs = ms,
@@ -105,6 +105,68 @@ class GuidedLoopTest {
         val res = runBlocking { withTimeout(20_000) { end.await() } }
         o.shutdown()
         return Run(res, said, questions, if (file.exists()) file.readText() else "")
+    }
+
+    /** Pressing a tick changes no text. It is told, may be undone once, and is not pressed for ever; a small model does not undo it. */
+    @Test fun aTickThatWentOnIsAChange() {
+        fun list(on: Boolean) = texts("com.example.list", "牛乳", "パン").let { s -> s.copy(nodes = s.nodes.map { if (it.id == 1) it.copy(className = "android.widget.CheckBox", checked = on) else it }) }
+        fun press(claim: LoopReply?): Pair<Script, Int> {
+            val exec = Exec(list(false)) { _, c -> list(c.nodes[1].checked == false) }
+            val tick = { r: BrainRequest -> Say(Action.ClickNode(r.id("牛乳")), claim) }
+            val brain = Script(tick, tick, tick, act(Action.Done("できました"), claim?.let { LoopReply(evidence = listOf("牛乳")) }))
+            run("牛乳をチェックして", exec, brain)
+            return brain to exec.executed.size
+        }
+        val (strong, pressed) = press(LoopReply())
+        assertEquals(2, pressed)
+        assertEquals("\"牛乳\" is now on", strong.asked[1].historyResults[0])
+        assertEquals("\"牛乳\" is now off", strong.asked[2].historyResults[1])
+        val (small, once) = press(null)
+        assertEquals(1, once)
+        assertEquals("NOT RUN: it did switch on/off", small.asked[2].historyNotes[1])
+    }
+
+    /** Files, 12-24: the list was reloading and jumped back to its top, and every further scroll was refused. */
+    @Test fun aLostScrollMayBeTriedOnceMore() {
+        val top = texts("com.example.files", "a.mp3", "b.mp3"); val lower = texts("com.example.files", "b.mp3", "holiday.jpg")
+        fun scrolls(movesAt: Int, small: Boolean = false): Pair<Int, String> {
+            var n = 0
+            val exec = Exec(top) { a, c -> if (a is Action.Scroll && ++n >= movesAt) lower else c }
+            val step = { r: BrainRequest ->
+                val there = r.screen.nodes.any { it.text == "holiday.jpg" }
+                Say(if (there) Action.Done("できました") else Action.Scroll(Direction.DOWN), if (small) null else LoopReply(evidence = if (there) listOf("holiday.jpg") else emptyList()))
+            }
+            val r = run("holiday.jpgを探して", exec, Script(step))
+            return exec.executed.count { it is Action.Scroll } to r.res.outcome
+        }
+        assertEquals(2 to "ok", scrolls(movesAt = 2))
+        assertEquals(2 to "stuck", scrolls(movesAt = 99)) // the end of a list: not for ever
+        assertEquals(1, scrolls(movesAt = 2, small = true).first)
+    }
+
+    /** A game: the piece moves in the picture only (AndroidWorld's maze, 2026-12-23: the second "Down" was not pressed). */
+    @Test fun aChangeSeenOnlyInThePictureIsAChange() {
+        val game = texts("com.example.game", "Down", "Right")
+        fun play(moves: Boolean): Pair<List<String>, List<Action>> {
+            var at = 0
+            val exec = object : ScreenExecutor {
+                val executed = mutableListOf<Action>()
+                override suspend fun snapshot() = game
+                override suspend fun execute(action: Action): ExecResult { executed += action; if (moves) at++; return ExecResult(true) }
+                override suspend fun screenshotPng(maxLongEdge: Int): ByteArray? = null
+                override suspend fun capture(maxLongEdge: Int) = Shot(ByteArray(3), false, null, look = List(576) { if (it == 100 + at) 0 else 255 })
+                override val lastSettleMs: Long = 0
+            }
+            val down = click("Down")
+            val brain = Script(down, down, down, down, done("Down"))
+            run("ゲームで3回下に動かして", exec, brain, images = true)
+            return brain.asked.flatMap { it.historyNotes } to exec.executed
+        }
+        val (free, pressed) = play(moves = true)
+        assertEquals(4, pressed.size, "$pressed")
+        val (told, once) = play(moves = false)
+        assertEquals(1, once.size, "$once")
+        assertTrue(free.none { "NOT RUN" in it } && told.any { "NOT RUN: same" in it }, "$free / $told")
     }
 
     // ---- A: look something up
@@ -173,6 +235,46 @@ class GuidedLoopTest {
             assertEquals("ok", r.res.outcome, r.res.toString())
             assertEquals("青葉カフェと駅前珈琲が見つかりました", r.res.message)
         }
+    }
+
+    /** An app that starts cold does not say whose window it is at first (AndroidWorld, 24 times in 67 tasks, 2026-12-23). */
+    @Test fun aScreenOfAnAppThatIsStillStartingIsNotShownToAnyModel() {
+        val splash = texts("com.example.mail", "起動中"); val inbox = texts("com.example.mail", "受信トレイ")
+        fun cold(unknown: Int) = object : ScreenExecutor by Exec(home, { a, _ -> if (a is Action.LaunchApp) splash else inbox }) {
+            val inner = Exec(home) { a, c -> if (a is Action.LaunchApp) splash else c }
+            var looks = 0; val waits = mutableListOf<Long>()
+            private val opening get() = inner.executed.isNotEmpty()
+            override suspend fun snapshot() = if (!opening) home else if (looks >= unknown) inbox else splash
+            override suspend fun execute(action: Action) = inner.execute(action)
+            override suspend fun visiblePackages(): Set<String>? = if (!opening) setOf(home.packageName) else if (looks++ >= unknown) setOf("com.example.mail") else null
+            override suspend fun awaitWindows(maxMs: Long): Boolean { waits += maxMs; return unknown < 9 }
+        }
+        val open = act(Action.LaunchApp("com.example.mail"))
+        val brain = object : Script(done("受信トレイ")) { override val worksWhole = true } // the rules open the app: the first look counts too
+        val r = run("メールを開いて受信トレイを見せて", cold(1), brain)
+        assertEquals("ok", r.res.outcome, r.res.toString())
+        assertTrue(brain.asked.none { q -> q.screen.nodes.any { it.text == "起動中" } })
+        // Windows that never say whose they are: the brain is asked all the same (the policy decides), and the long wait is not repeated.
+        val never = cold(99); val patient = Script(open, act(Action.Scroll(Direction.DOWN)), act(Action.Scroll(Direction.UP)), done("起動中"))
+        run("新着を確かめて", never, patient)
+        assertTrue(patient.asked.size >= 3)
+        assertEquals(WINDOWS_MS, never.waits[1]); assertTrue(never.waits[0] > WINDOWS_MS)
+    }
+
+    /** The start page of an app has a window but nothing on it yet (Pro Expense and Joplin on the virtual phone, 2026-12-24). */
+    @Test fun anAppIsReadOnceItHasDrawnItself() {
+        val empty = texts("com.example.mail"); val half = texts("com.example.mail", "受信トレイ"); val full = texts("com.example.mail", "受信トレイ", "新着3件")
+        val exec = object : ScreenExecutor by Exec(home, { _, c -> c }) {
+            var up = false; var reads = 0
+            override suspend fun snapshot() = if (!up) home else listOf(empty, empty, half, full).getOrElse(reads++) { full }
+            override suspend fun execute(action: Action): ExecResult { up = true; return ExecResult(true) }
+            override suspend fun visiblePackages() = setOf("com.example.mail")
+        }
+        val brain = Script(act(Action.LaunchApp("com.example.mail")), done("新着3件"))
+        val r = run("新着を確かめて", exec, brain)
+        assertEquals("ok", r.res.outcome, r.res.toString())
+        assertEquals(2, brain.asked.size)
+        assertTrue(brain.asked[1].screen.nodes.any { it.text == "新着3件" })
     }
 
     @Test fun aNumberThatWasOnNoScreenIsNotInTheSummary() {
@@ -345,6 +447,21 @@ class GuidedLoopTest {
         assertEquals("ok", r.res.outcome); assertEquals(1, r.questions.size); assertEquals(1, exec.sends()); assertEquals(3, brain.asked.size)
     }
 
+    @Test fun aWebFormIsSubmittedOnlyAfterAYes() {
+        fun page(value: String) = B(chrome).add("example.com/quiz", edit = true, rid = "com.android.chrome:id/url_bar", at = Bounds(150, 60, 700, 140))
+            .add(value, edit = true, hint = "Product").add("Submit", click = true).end()
+        fun exec() = Exec(page("20250")) { _, _ -> texts(chrome, "Success") }
+        val fill = "答えをフォームに入力して"
+        val yes = exec(); val r = run(fill, yes, Script(click("Submit"), done("Success")))
+        assertEquals("ok", r.res.outcome, r.res.toString()); assertEquals(1, r.questions.size); assertTrue("20250" in r.questions[0]); assertEquals(1, yes.executed.size)
+        val no = exec(); assertEquals("declined", run(fill, no, Script(click("Submit")), confirm = { false }).res.outcome); assertEquals(emptyList(), no.executed)
+        // The form changes while the owner answers.
+        val moved = exec(); assertEquals("not_sent", run(fill, moved, Script(click("Submit")), confirm = { moved.cur = page("7"); true }).res.outcome); assertEquals(emptyList(), moved.executed)
+        // Not asked for: refused without a question, as before.
+        val other = exec(); val o = run("このページを読んで", other, Script(click("Submit"), click("Submit"), click("Submit"), click("Submit")))
+        assertEquals(emptyList(), o.questions); assertEquals(emptyList(), other.executed)
+    }
+
     @Test fun buyingStaysBlocked() {
         val shop = Exec(texts(chrome, "今すぐ購入", "くわしく")) { _, c -> c }
         val r = run("この商品を調べて", shop, Script(click("今すぐ購入")))
@@ -373,6 +490,55 @@ class GuidedLoopTest {
     private val carry = "メールで歯医者の日付を見て、カレンダーに入れて"
     private val read = { _: BrainRequest -> Say(Action.Done(), remember = mapOf("date" to "1月15日")) }
     private val fill = { q: BrainRequest -> Say(Action.TypeText(2, "歯医者"), more = listOf(Action.TypeText(3, q.memory.getValue("date")))) }
+
+    /** A model with its own notes gets the whole command: nothing is cut to a short remembered value in between. */
+    @Test fun aModelThatWorksWholeIsNotGivenGoals() {
+        val text = "作り方 ".repeat(150)
+        val brain = object : Script(act(Action.LaunchApp("com.example.mail"), LoopReply(notes = text)), { q -> assertEquals(text.trim(), q.notes!!.trim()); Say(Action.LaunchApp("com.example.cal"), LoopReply()) }, done("新しい予定")), Planner {
+            override val worksWhole get() = true
+            override suspend fun plan(request: PlanRequest): TaskPlan = error("must not be asked")
+        }
+        assertEquals("ok", run(carry, office(), brain).res.outcome)
+        assertTrue(brain.asked.all { it.command == carry })
+    }
+
+    /** One yes per entry: the bin, then the app's own dialog. The next entry is asked about again. */
+    @Test fun oneQuestionForOneDeletion() {
+        fun list(vararg e: String) = B("com.example.expense").apply { add("支出"); e.forEachIndexed { i, t -> add(t, click = true); add(click = true, rid = "x:id/btn_delete", at = Bounds(900, 300 + 200 * i, 990, 390 + 200 * i)) } }.end()
+        fun sheet(all: Boolean) = B("com.example.expense").add(if (all) "Delete all items" else "Delete Items").add("CONFIRM", click = true).add("CANCEL", click = true).end()
+        fun app(all: Boolean) = Exec(list("昼食", "本")) { a, cur ->
+            val n = cur.nodes.first { it.id == (a as Action.ClickNode).nodeId }
+            when { n.text == "CONFIRM" -> list("本"); n.resourceId == "x:id/btn_delete" -> sheet(all); else -> cur }
+        }
+        val bin = { r: BrainRequest -> Say(Action.ClickNode(r.screen.nodes.first { it.resourceId == "x:id/btn_delete" }.id)) }
+        val two = run("支出を2件削除して", app(false), Script(bin, click("CONFIRM"), bin, click("CONFIRM"), done("支出")))
+        assertEquals("ok", two.res.outcome, two.res.toString()); assertEquals(2, two.questions.size, "${two.questions}")
+        // The entry itself is a sheet that closes by a tap beside it, and so is the dialog.
+        fun beside(s: ScreenSnapshot) = s.copy(nodes = s.nodes + UiNode(s.nodes.size, 0, resourceId = "x:id/touch_outside", clickable = true, bounds = Bounds(0, 0, 1000, 200)))
+        val sheets = Exec(beside(list("昼食"))) { a, cur ->
+            when { cur.nodes.first { it.id == (a as Action.ClickNode).nodeId }.text == "CONFIRM" -> list(); else -> beside(sheet(false)) }
+        }
+        assertEquals(1, run("支出を1件削除して", sheets, Script(bin, click("CONFIRM"), done("支出"))).questions.size)
+        // A selection bar with its own Cancel, then a dialog with another one (the system's file manager).
+        fun files(covered: Boolean) = B("com.example.files").apply {
+            if (covered) { add("Delete a.mp3?"); add("CANCEL", click = true, at = Bounds(600, 1000, 700, 1080)); add("OK", click = true, at = Bounds(800, 1000, 900, 1080)) }
+            else { add("a.mp3"); add("Cancel", click = true, at = Bounds(20, 60, 120, 160)); add(desc = "Delete", click = true, at = Bounds(800, 60, 900, 160)) }
+        }.end()
+        val selected = Exec(files(false)) { a, cur -> if (cur.nodes.any { it.text == "OK" }) texts("com.example.files", "b.mp3") else files(true) }
+        assertEquals(1, run("a.mp3を削除して", selected, Script(click("Delete"), click("OK"), done("b.mp3"))).questions.size)
+        // An entry's sheet with an unlabelled X, then a question with another one (Pro Expense) - or the next entry's sheet.
+        fun entry(name: String, top: Int, question: Boolean) = B("com.example.expense").add(name).add(click = true, rid = "x:id/btn_close", at = Bounds(900, top, 990, top + 80))
+            .add(if (question) "CONFIRM" else null, click = true, rid = if (question) "x:id/btn_confirm" else "x:id/btn_delete", at = Bounds(800, top + 300, 990, top + 380)).end()
+        fun sheetsOf(next: ScreenSnapshot) = Exec(entry("昼食", 1000, false)) { _, cur -> if (cur == next) texts("com.example.expense", "支出") else next }
+        val last = { r: BrainRequest -> Say(Action.ClickNode(r.screen.nodes.last { it.clickable }.id)) }
+        assertEquals(1, run("昼食を削除して", sheetsOf(entry("Delete Items", 1400, true)), Script(last, last, done("支出"))).questions.size)
+        assertEquals(2, run("昼食と本を削除して", sheetsOf(entry("本", 1400, false)), Script(last, last, done("支出"))).questions.size)
+        // The dialog takes more than was agreed to.
+        assertEquals(2, run("支出を1件削除して", app(true), Script(bin, click("CONFIRM"), done("支出"))).questions.size)
+        // A list that deletes at once: every entry is asked about.
+        val direct = Exec(list("昼食", "本", "映画")) { _, cur -> if (cur.nodes.any { it.text == "映画" }) list("本", "映画".take(0) + "傘") else list("傘") }
+        assertEquals(2, run("支出を2件削除して", direct, Script(bin, bin, done("支出"))).questions.size)
+    }
 
     @Test fun carriesADateIntoTheFormAndAsksBeforeSaving() {
         val exec = office()
@@ -442,6 +608,24 @@ class GuidedLoopTest {
         assertEquals("blocked", r.res.outcome); assertTrue(exec.executed.isEmpty())
     }
 
+    /** The dialog is the same for every entry, and a page may show the same number twice: neither is a loop. */
+    @Test fun aPressThatWorksIsNotALoop() {
+        fun list(n: Int) = texts("com.example.recipes", "レシピ $n", "削除メニュー")
+        val dialog = B("com.example.recipes").add("このレシピを処理しますか？").add("実行", click = true).end()
+        var left = 5
+        val exec = Exec(list(5)) { a, cur -> if (cur == dialog) list(--left) else if (a is Action.ClickNode && a.nodeId == 2) dialog else cur }
+        val pairs = (1..5).flatMap { listOf(click("削除メニュー"), click("実行")) }
+        val r = run("レシピを5件かたづけて", exec, Script(*pairs.toTypedArray(), done("レシピ 0")))
+        assertEquals("ok", r.res.outcome, r.res.toString()); assertEquals(0, left)
+
+        val shown = listOf(9, 10, 9, 5, 5, 7); var n = 0
+        fun page(i: Int) = texts(chrome, "数字 ${shown[i]}", "次へ")
+        val web = Exec(page(0)) { _, _ -> page(++n) }
+        val five = Array(5) { click("次へ") }
+        val w = run("ボタンを5回押して数字を読んで", web, Script(*five, done("数字 7")))
+        assertEquals("ok", w.res.outcome, w.res.toString()); assertEquals(5, n)
+    }
+
     @Test fun stuckOnceItIsToldToTryAnotherWayAndCanFinish() {
         val exec = Exec(menu) { a, c -> if (a == Action.ClickNode(2)) texts(chatApp, "大阪 の天気") else c }
         val press = act(Action.ClickNode(1), null)
@@ -464,4 +648,29 @@ class GuidedLoopTest {
         assertEquals(listOf("画面では確かめられていませんが、634メートルです"), said("634メートルです"))
     }
     private fun it0() = BrainRequest("", home, null, emptyList())
+
+    /** Virtual phone, 12-28: the list lacked a button that the picture showed, and the point was pressed without a question. */
+    @Test fun aPointWithNothingListedIsLookedAtAgain() {
+        val app = "com.example.list"
+        val part = B(app).add("予定A").end()
+        val whole = B(app).add("予定A").add("削除", click = true, at = Bounds(800, 1800, 950, 1900)).end()
+        // The list is whole when it is read again: not pressed.
+        class Late : ScreenExecutor {
+            val executed = mutableListOf<Action>(); var reads = 0
+            override suspend fun snapshot() = if (reads++ < 1) part else whole
+            override suspend fun execute(action: Action): ExecResult { executed += action; return ExecResult(true) }
+            override suspend fun screenshotPng(maxLongEdge: Int): ByteArray? = null
+            override suspend fun capture(maxLongEdge: Int) = Shot(null, false, null)
+            override val lastSettleMs: Long = 0
+        }
+        val late = Late()
+        run("予定Aを片付けて", late, Script(act(Action.Tap(900, 1850)), act(Action.Refuse("x"))))
+        assertFalse(late.executed.any { it is Action.Tap }, late.executed.toString())
+        // It stays empty: pressed only when nothing was asked that needs a yes.
+        for ((words, pressed) in listOf("予定Aを削除して" to false, "予定Aに丸を描いて" to true)) {
+            val exec = Exec(part) { _, now -> now }
+            run(words, exec, Script(act(Action.Tap(900, 1850)), act(Action.Refuse("x"))))
+            assertEquals(pressed, exec.executed.any { it is Action.Tap }, words)
+        }
+    }
 }

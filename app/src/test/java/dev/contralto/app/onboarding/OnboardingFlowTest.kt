@@ -6,53 +6,36 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class OnboardingFlowTest {
-    private val a12 = Device(sdk = 31, notificationsDeclared = true)
-    private val a13 = Device(sdk = 33, notificationsDeclared = true)
-    private val a13NoNotif = Device(sdk = 36, notificationsDeclared = false)
-
-    @Test fun fullOrderOnAndroid13WithNotifications() {
-        assertEquals(listOf(Step.WELCOME, Step.LANGUAGE, Step.MIC, Step.ACCESSIBILITY, Step.NOTIFICATIONS, Step.SHIZUKU,
-            Step.AI_SERVER, Step.PROTECTED_APPS, Step.LAUNCHER, Step.DONE), OnboardingFlow.steps(a13))
-    }
-
-    @Test fun notificationStepOnlyFromAndroid13AndWhenDeclared() {
-        assertTrue(Step.NOTIFICATIONS !in OnboardingFlow.steps(a12))
-        assertTrue(Step.NOTIFICATIONS !in OnboardingFlow.steps(a13NoNotif))
-        assertEquals(Step.SHIZUKU, OnboardingFlow.next(Step.ACCESSIBILITY, a12))
-        assertEquals(Step.ACCESSIBILITY, OnboardingFlow.back(Step.SHIZUKU, a13NoNotif))
-        assertEquals(Step.NOTIFICATIONS, OnboardingFlow.next(Step.ACCESSIBILITY, a13))
+    @Test fun theSetupLeavesOutTheOptionalPages() {
+        assertEquals(listOf(Step.WELCOME, Step.LANGUAGE, Step.MIC, Step.ACCESSIBILITY, Step.AI_SERVER, Step.LAUNCHER, Step.DONE),
+            OnboardingFlow.steps)
     }
 
     @Test fun walkingForwardVisitsEveryStepOnceAndEndsAtDone() {
-        for (d in listOf(a12, a13, a13NoNotif)) {
-            val seen = mutableListOf(Step.WELCOME)
-            while (seen.last() != Step.DONE) seen += OnboardingFlow.next(seen.last(), d)
-            assertEquals(OnboardingFlow.steps(d), seen)
-            assertEquals(Step.DONE, OnboardingFlow.next(Step.DONE, d))
-        }
+        val seen = mutableListOf(Step.WELCOME)
+        while (seen.last() != Step.DONE) seen += OnboardingFlow.next(seen.last())
+        assertEquals(OnboardingFlow.steps, seen)
+        assertEquals(Step.DONE, OnboardingFlow.next(Step.DONE))
     }
 
     @Test fun backIsTheInverseOfNext() {
-        for (d in listOf(a12, a13)) {
-            assertNull(OnboardingFlow.back(Step.WELCOME, d))
-            for (s in OnboardingFlow.steps(d).drop(1)) assertEquals(s, OnboardingFlow.next(OnboardingFlow.back(s, d)!!, d))
-        }
+        assertNull(OnboardingFlow.back(Step.WELCOME))
+        for (s in OnboardingFlow.steps.drop(1)) assertEquals(s, OnboardingFlow.next(OnboardingFlow.back(s)!!))
     }
 
     @Test fun positionCountsTheMiddleSteps() {
-        assertNull(OnboardingFlow.position(Step.WELCOME, a13))
-        assertNull(OnboardingFlow.position(Step.DONE, a13))
-        assertEquals(1 to 8, OnboardingFlow.position(Step.LANGUAGE, a13))
-        assertEquals(8 to 8, OnboardingFlow.position(Step.LAUNCHER, a13))
-        assertEquals(7 to 7, OnboardingFlow.position(Step.LAUNCHER, a12))
+        for (s in OnboardingFlow.PAGES + Step.WELCOME + Step.DONE) assertNull(OnboardingFlow.position(s))
+        assertEquals(1 to 5, OnboardingFlow.position(Step.LANGUAGE))
+        assertEquals(5 to 5, OnboardingFlow.position(Step.LAUNCHER))
     }
 
-    @Test fun resumeSkipsAStepThatNoLongerApplies() {
-        assertEquals(Step.WELCOME, OnboardingFlow.resume(null, a13))
-        assertEquals(Step.AI_SERVER, OnboardingFlow.resume(Step.AI_SERVER, a13))
-        assertEquals(Step.SHIZUKU, OnboardingFlow.resume(Step.NOTIFICATIONS, a12))
-        assertEquals(Step.MIC, OnboardingFlow.resume(Step.parse("MIC"), a12))
-        assertNull(Step.parse("NOPE"))
+    @Test fun resumeSkipsAStepThatTheSetupNoLongerHas() {
+        assertEquals(Step.WELCOME, OnboardingFlow.resume(null))
+        assertEquals(Step.AI_SERVER, OnboardingFlow.resume(Step.AI_SERVER))
+        // Saved by 0.1.x, updated in the middle of the setup.
+        assertEquals(Step.AI_SERVER, OnboardingFlow.resume(Step.parse("SHIZUKU")))
+        assertEquals(Step.LAUNCHER, OnboardingFlow.resume(Step.parse("PROTECTED_APPS")))
+        assertEquals(Step.WELCOME, OnboardingFlow.resume(Step.parse("NOTIFICATIONS")))
     }
 
     @Test fun launchDecision() {
@@ -75,10 +58,13 @@ class OnboardingFlowTest {
         assertEquals(ServerCheck.Refused("server.local"), BrainSetup.checkServer("server.local"))
     }
 
-    @Test fun choiceFromSavedEndpoints() {
-        assertEquals(BrainChoice.NONE, BrainChoice.of(emptyList()))
-        assertEquals(BrainChoice.SERVER, BrainChoice.of(listOf("http://100.64.0.10:8091/v1")))
-        assertEquals(BrainChoice.SERVER, BrainChoice.of(listOf("http://127.0.0.1:8080/v1#sico-gui-4b"))) // owner-run server
+    @Test fun choiceFromTheSettings() {
+        assertEquals(BrainChoice.NONE, BrainChoice.of(emptyList(), chatGpt = false))
+        assertEquals(BrainChoice.SERVER, BrainChoice.of(listOf("http://100.64.0.10:8091/v1"), chatGpt = false))
+        assertEquals(BrainChoice.SERVER, BrainChoice.of(listOf("http://127.0.0.1:8080/v1#sico-gui-4b"), chatGpt = false)) // owner-run server
+        assertEquals(BrainChoice.CHATGPT, BrainChoice.of(emptyList(), chatGpt = true))
+        assertEquals(BrainChoice.CHATGPT, BrainChoice.of(listOf("http://100.64.0.10:8091/v1"), chatGpt = true)) // asked first
+        assertEquals(BrainMode.CHATGPT, BrainMode.of(BrainChoice.CHATGPT, onDevice = true))
     }
 
     @Test fun noServerPlusOnDeviceIsTheOnDeviceOnlyMode() {

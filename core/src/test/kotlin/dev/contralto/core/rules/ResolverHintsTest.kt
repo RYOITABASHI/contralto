@@ -169,4 +169,14 @@ class AppAliasesTest {
         val a = dev.contralto.core.Action.Swipe(-10, 10, 10, 10)
         assertEquals(a, ResolverHints.clampSwipe(a, 0, 0))
     }
+
+    @kotlin.test.Test fun aLookIgnoresSmallThingsAndSeesAMove() {
+        fun pic(x: Int, y: Int, size: Int) = Look.of(480, 960) { a, b -> if (a in x until x + size && b in y until y + size) 0 else -1 }
+        val before = pic(60, 400, 60)
+        kotlin.test.assertFalse(Look.same(before, pic(120, 400, 60)))
+        kotlin.test.assertTrue(Look.same(before, pic(60, 400, 60)))
+        kotlin.test.assertTrue(Look.same(pic(5, 5, 20), pic(300, 5, 20))) // the status bar
+        kotlin.test.assertTrue(Look.same(before, null))
+        kotlin.test.assertEquals(null, Look.of(20, 20) { _, _ -> 0 })
+    }
 }

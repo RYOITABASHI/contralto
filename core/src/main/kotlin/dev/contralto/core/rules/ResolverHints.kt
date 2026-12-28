@@ -104,8 +104,11 @@ object ResolverHints {
             val x = a.nodes[i]; val y = b.nodes[i]
             if (x.text != y.text || x.contentDescription != y.contentDescription || x.bounds != y.bounds) return false
         }
-        return true
+        return Look.same(a.look, b.look)
     }
+
+    /** Every switch, tick and chip is as it was. For two screens with the [sameContent]: they change without a change of text. */
+    fun sameChecks(a: ScreenSnapshot, b: ScreenSnapshot): Boolean = a.nodes.map { it.checked } == b.nodes.map { it.checked }
 
     /** Very few nodes, no package (no active window), or only a popup window: worth one re-snapshot. */
     fun looksTransient(screen: ScreenSnapshot): Boolean {

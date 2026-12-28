@@ -54,13 +54,16 @@ class ChatGptBrain(
         }
     }
 
+    override val worksWhole: Boolean get() = true
+
     override suspend fun decide(request: BrainRequest): BrainResult {
         val start = System.nanoTime()
         val r = plan.ask(PlanRequestBody(LoopPrompt.SYSTEM, input(request)),
             CloudPolicy.Subject.screen(request.screen, request.seenPackages, request.visiblePackages), purpose = "step")
         val loop = LoopPrompt.parse(r.text)
         val actions = if (loop.ask != null) listOf(Action.Refuse("asks the user")) else if (loop.wait) listOf(Action.Refuse("waits")) else if (r.text.isBlank()) listOf(Action.Refuse("Empty model output", invalid = true))
-            else ActionParser.parseAll(r.text, request.screen, config.normalizedCoords, config.snapTapToNode)
+            // After a long press the point is meant for the menu that floats over the screen, not for what lies under it.
+            else ActionParser.parseAll(r.text, request.screen, config.normalizedCoords, config.snapTapToNode && request.history.lastOrNull() !is Action.LongPress)
         return BrainResult(actions.first(), r.text, r.inputTokens, r.cachedTokens, (System.nanoTime() - start) / 1_000_000,
             followUps = actions.drop(1), remember = ActionParser.parseRemember(r.text), imageBytes = request.screenshotPng?.size ?: 0, loop = loop, outputTokens = r.outputTokens)
     }

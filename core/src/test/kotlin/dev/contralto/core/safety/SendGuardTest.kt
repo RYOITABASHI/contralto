@@ -57,6 +57,22 @@ class SendGuardTest {
         assertEquals(SendGuard.Look.No, look(chat("田中 太郎", null, "SMS", "x:id/thread_send_message")))
     }
 
+    /** Seen on 2026-12-28: the list came without the input field and the send button, a point was tapped, and the text was sent. */
+    @Test fun aPointWithNothingListedIsNotTappedWhenSendingWasAsked() {
+        val whole = chat("田中 太郎", "10分遅れます", "SMS", "x:id/thread_send_message")
+        val part = whole.copy(nodes = whole.nodes.filter { it.id != send && it.id != 4 })
+        refused("unlisted", look(part, a = Action.Tap(900, 1900)))
+        refused("unlisted", look(part, a = Action.LongPress(900, 1900)))
+        // A clickable page behind it says nothing about what is there.
+        refused("unlisted", look(part.copy(nodes = part.nodes.map { if (it.id == 0) it.copy(clickable = true) else it }), a = Action.Tap(900, 1900)))
+        // An empty field in sight: the floating "Paste" has no node. Once something is typed, no more.
+        assertEquals(SendGuard.Look.No, look(chat("田中 太郎", null), a = Action.Tap(300, 1700)))
+        refused("unlisted", look(chat("田中 太郎", "10分遅れます"), a = Action.Tap(300, 1700)))
+        // Something that is listed there and is no send button; and a command that asks for no sending.
+        assertEquals(SendGuard.Look.No, look(part, a = Action.Tap(100, 200)))
+        assertEquals(SendGuard.Look.No, look(part, ctx("この絵に丸を描いて"), Action.Tap(900, 1900)))
+    }
+
     @Test fun otherControlsAreNoSend() {
         assertEquals(SendGuard.Look.No, look(chat("田中 太郎", null, null, "x:id/mic"))) // nothing typed yet
         assertEquals(SendGuard.Look.No, look(chat("田中 太郎", "10分"), a = Action.ClickNode(3)))
@@ -88,6 +104,29 @@ class SendGuardTest {
         assertFalse(SendGuard.asksToSend("look up the weather and tell me"))
         assertFalse(SendGuard.asksToSend("明日の天気を調べて教えて"))
         assertTrue(SendGuard.asksToSend("tell Ken that I am late"))
+    }
+
+    private fun page(url: String?, button: String = "Submit", pkg: String = "com.android.chrome", text: String = "20250") = ScreenSnapshot(pkg, null, 1000, 2000, listOfNotNull(
+        url?.let { UiNode(1, -1, text = it, resourceId = "com.android.chrome:id/url_bar", editable = true, clickable = true, bounds = Bounds(150, 60, 700, 140)) },
+        UiNode(2, -1, text = text, hintText = "Enter the product", editable = true, bounds = Bounds(100, 300, 600, 380)),
+        UiNode(send, -1, text = button, clickable = true, bounds = Bounds(620, 300, 800, 380))))
+
+    @Test fun aWebFormTheOwnerAskedToFillIsAskedAbout() {
+        val file = "content://com.android.providers.downloads.documents/document/raw%3A%2Fstorage%2Femulated%2F0%2FDownload%2Ftask.html"
+        val fill = ctx("click the button 5 times and enter their product in the form", to = null)
+        val r = assertIs<SendGuard.Look.Form>(look(page(file), fill)); assertEquals(listOf("20250"), r.texts)
+        assertIs<SendGuard.Look.Form>(look(page("example.com/contact", "送信"), ctx("問い合わせフォームに入力して送信して", to = null)))
+        assertEquals(Action.ClickNode(send), SendGuard.same(r, page(file), page(file)))
+        assertNull(SendGuard.same(r, page(file), page(file, text = "7"))); assertNull(SendGuard.same(r, page(file), page("example.com")))
+        // Everything else stays as it was: another wish, "don't submit", an app, a mail or chat site, a recipient, another button.
+        refused("not_asked", look(page(file), ctx("ページを読んで", to = null)))
+        refused("not_asked", look(page(file), ctx("フォームに入力して、送信はしないで", to = null)))
+        refused("not_asked", look(page(file, pkg = "com.example.chat"), fill))
+        for (u in listOf("mail.google.com/mail", "www.messenger.com/t/1", "example.com/inbox")) refused("not_asked", look(page(u), fill))
+        refused("not_asked", look(page(file), ctx("enter it in the form", to = "Ken")))
+        refused("not_asked", look(page(file, "Post"), fill))
+        refused("no_address", look(page(null), fill))
+        for (w in listOf("プラットフォームの名前を入力して", "enter the information", "フォームを開いて")) assertFalse(SendGuard.asksToFillForm(w), w)
     }
 
     @Test fun replyToTheOpenChat() {

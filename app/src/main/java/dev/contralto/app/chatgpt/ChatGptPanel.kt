@@ -7,13 +7,13 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.LinearLayout
 import android.widget.Spinner
 import dev.contralto.app.ContraltoAccessibilityService
 import dev.contralto.app.R
-import dev.contralto.app.SettingsActivity
 import dev.contralto.app.ui.Palette
 import dev.contralto.app.ui.Ui
 import dev.contralto.core.chatgpt.PlanAuth
@@ -27,7 +27,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import java.io.IOException
 
-/** The "ChatGPT plan" part of the settings: what is sent, sign-in, switch, model, usage, sign-out. */
+/** The "ChatGPT plan" part of the settings and of the first-run setup: what is sent, sign-in, switch, model, usage, sign-out. */
 class ChatGptPanel(private val activity: Activity, private val ui: Ui, private val onChange: () -> Unit) {
     private val gpt = ChatGpt.of(activity)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -37,7 +37,8 @@ class ChatGptPanel(private val activity: Activity, private val ui: Ui, private v
     private var busy = false
     private var loading = false
 
-    val view: View get() = col.also { fill() }
+    /** Also when it was already shown in a screen that is being drawn again. */
+    val view: View get() = col.also { (it.parent as? ViewGroup)?.removeView(it); fill() }
 
     private fun s(id: Int) = activity.getString(id)
 
@@ -174,11 +175,11 @@ class ChatGptPanel(private val activity: Activity, private val ui: Ui, private v
         val app = activity.applicationContext
         val page = "<!DOCTYPE html><meta charset=utf-8><meta name=viewport content=\"width=device-width\"><body style=\"font:18px sans-serif;margin:15% 8%\">" +
             android.text.TextUtils.htmlEncode(s(R.string.gpt_browser_done))
+        // Back to the screen that asked (the settings or the setup).
+        val asked = Intent(app, activity.javaClass).putExtras(activity.intent)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         gpt.signIn(page, open = { browse(it) }, returned = {
-            runCatching {
-                app.startActivity(Intent(app, SettingsActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP))
-            }
+            runCatching { app.startActivity(asked) }
         })
         refresh()
     }

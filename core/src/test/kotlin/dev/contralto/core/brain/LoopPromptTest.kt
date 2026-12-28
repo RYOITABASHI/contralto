@@ -25,6 +25,51 @@ class LoopPromptTest {
         assertTrue(long.contains("[59]"))
     }
 
+    /** What was pressed is told in the grid the model works in, and a listed node can be held by its number. */
+    @Test fun pointsAreInTheGridBothWays() {
+        val s = ScreenSnapshot("com.example.files", null, 1080, 2400, listOf(UiNode(0, -1, text = "song.mp3", bounds = Bounds(600, 700, 966, 870))))
+        assertEquals(Action.LongPress(783, 785), ActionParser.parse("""{"action":"long_press","id":0}""", s, true, true))
+        val text = LoopPrompt.taskText(BrainRequest("消して", s, null, listOf(Action.LongPress(783, 785), Action.Tap(540, 1200), Action.Swipe(540, 2400, 540, 0))), null)
+        assertTrue("long_press 725,327" in text && "tap 500,500" in text && "swipe 500,1000 -> 500,0" in text, text)
+    }
+
+    /** A floating "Paste" has no node; the bar under it must not get the tap. A row still does. */
+    @Test fun aTapOverABarStaysAPoint() {
+        val s = ScreenSnapshot("com.example.notes", null, 1000, 2000, listOf(
+            UiNode(0, -1, className = "android.view.ViewGroup", clickable = true, bounds = Bounds(0, 0, 1000, 200)),
+            UiNode(1, 0, contentDescription = "Save", clickable = true, bounds = Bounds(800, 0, 1000, 200)),
+            UiNode(2, -1, clickable = true, bounds = Bounds(0, 200, 1000, 400)), UiNode(3, 2, text = "memo", bounds = Bounds(0, 200, 300, 400))))
+        fun tap(x: Int, y: Int) = ActionParser.parse("""{"action":"tap","x":$x,"y":$y}""", s, true, true)
+        assertEquals(Action.Tap(200, 100), tap(200, 50)); assertEquals(Action.ClickNode(1), tap(900, 50)); assertEquals(Action.ClickNode(2), tap(600, 150))
+    }
+
+    @Test fun aTapInTheEditorsPageStaysAPoint() {
+        val s = ScreenSnapshot("com.example.notes", null, 1000, 2000, listOf(
+            UiNode(0, -1, editable = true, clickable = true, bounds = Bounds(0, 200, 1000, 1800)), UiNode(1, -1, editable = true, clickable = true, bounds = Bounds(0, 0, 1000, 150))))
+        fun tap(x: Int, y: Int) = ActionParser.parse("""{"action":"tap","x":$x,"y":$y}""", s, true, true)
+        assertEquals(Action.Tap(200, 500), tap(200, 250)); assertEquals(Action.ClickNode(1), tap(200, 40))
+    }
+
+    /** Typing replaces a whole field, and of a long note the model saw only the beginning. */
+    @Test fun addingKeepsAllOfTheOldText() {
+        val old = "牛乳\n" + "x".repeat(3000)
+        fun field(text: String?, hint: String? = null, more: List<UiNode> = emptyList()) = ScreenSnapshot("com.example.notes", null, 1000, 2000,
+            listOf(UiNode(0, -1, text = "メモ", bounds = Bounds(0, 0, 1000, 90)), UiNode(1, -1, text = text, hintText = hint, editable = true, bounds = Bounds(0, 100, 1000, 900))) + more)
+        fun type(s: ScreenSnapshot, rest: String) = ActionParser.parse("""{"action":"type_text",$rest}""", s, true, false)
+        assertEquals(Action.TypeText(1, "卵\n$old"), type(field(old), """"id":1,"text":"卵\n","add":"start""""))
+        assertEquals(Action.TypeText(1, "$old\n卵"), type(field(old), """"id":1,"text":"\n卵","add":"end""""))
+        // The only field is meant; a hint is no text; without "add" it is as before.
+        assertEquals(Action.TypeText(null, "卵$old"), type(field(old), """"id":null,"text":"卵","add":"start""""))
+        assertEquals(Action.TypeText(1, "卵"), type(field("本文", "本文"), """"id":1,"text":"卵","add":"start""""))
+        assertEquals(Action.TypeText(1, "卵"), type(field(old), """"id":1,"text":"卵","add":null"""))
+        // Done already: not a second time.
+        assertEquals(Action.TypeText(1, "Hello, World!\n$old"), type(field("Hello, World!\n$old"), """"id":1,"text":"Hello, World!\n","add":"start""""))
+        // Never a guess that could wipe a text.
+        val two = field(old, more = listOf(UiNode(2, -1, editable = true, bounds = Bounds(0, 1000, 1000, 1100))))
+        for ((s, rest) in listOf(field(old) to """"id":0,"text":"卵","add":"start"""", two to """"text":"卵","add":"end"""", field(old) to """"id":1,"text":"卵","add":"middle""""))
+            assertTrue((type(s, rest) as Action.Refuse).invalid, rest)
+    }
+
     @Test fun thePlainPromptKnowsNothingOfThis() {
         val s = page(listOf("あ".repeat(900)))
         val plain = BrainConfig(baseUrl = "", model = "")

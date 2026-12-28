@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="a11y_label">Contralto（音声操作）</string>
-    <string name="a11y_description">Contralto は話しかけた指示に従って画面を読み取り、タップ・スクロール・アプリ起動を行います。画面の内容は端末内と、あなたが設定したAIサーバー（初期設定ではなし）、それに設定で ChatGPT を自分でオンにしたときの OpenAI 以外には送りません。</string>
+    <string name="a11y_description">Contralto は話しかけた指示に従って画面を読み取り、タップ・スクロール・アプリ起動を行います。画面の内容は端末内と、あなたが設定したAIサーバー（初期設定ではなし）、それに ChatGPT を自分でオンにしたときの OpenAI 以外には送りません。</string>
 
     <string name="open_a11y_settings">ユーザー補助の設定を開く</string>
     <string name="licenses">オープンソースライセンス</string>
@@ -17,8 +17,6 @@
     <string name="save">保存</string>
     <string name="save_refused">保存しません: 端末内・自宅 LAN・Tailscale のアドレスだけ使えます</string>
     <string name="saved">保存しました。通信先はこれらの URL だけです。HTTP は端末内・LAN・Tailscale のアドレスだけで、LAN 内では暗号化されません。</string>
-    <string name="protected_apps_label">保護するアプリ（パッケージ名、カンマ区切り）: Contralto はこれらのアプリの画面を操作も置き換えもせず、これらを含む分割画面はそのままにします</string>
-    <string name="protected_apps_saved">保存しました: 保護するアプリ %1$d 件</string>
     <string name="exec_place_label">実行する場所（既定）。声の先頭に「バックグラウンドで」「画面で」と付けるとその回だけ切り替え</string>
     <string name="exec_foreground">画面で実行（操作中の画面を使う）</string>
     <string name="exec_background">バックグラウンドで実行（仮想画面・Shizuku が必要。今の画面はそのまま）</string>
@@ -75,7 +73,6 @@
     <string name="tts_saved">保存しました。次の返事から使います。返事の文はこの URL にだけ送ります</string>
 
     <string name="status_none">（まだ実行していません）</string>
-    <string name="status_total">合計 %1$s ms</string>
     <string name="chip_running">Contralto: バックグラウンドで実行中</string>
     <string name="chip_screen">バックグラウンドの画面</string>
     <string name="stop_contralto">Contralto を止める</string>
@@ -119,7 +116,7 @@
     <string name="onb_rerun_note">この設定は、設定画面からいつでもやり直せます。</string>
     <string name="onb_welcome_title">%1$s へようこそ</string>
     <string name="onb_welcome_body">%1$s は、話しかけるとスマホを代わりに操作するアプリです。アプリを開く、タップ、スクロール、文字入力を行います。</string>
-    <string name="onb_welcome_privacy">プライバシー: 画面の内容はこの端末の中だけで使います。送るのは、あなたが自分で設定したAIサーバー（初期設定ではなし）だけです。%1$s がクラウドのサービスに送るのは、あなたがあとで設定から ChatGPT を自分でオンにしたときだけです。音声の認識と読み上げも端末内だけで行います。</string>
+    <string name="onb_welcome_privacy">プライバシー: 画面の内容はこの端末の中だけで使います。送るのは、あなたが自分で設定したAIサーバー（初期設定ではなし）だけです。%1$s がクラウドのサービスに送るのは、あなたが ChatGPT を自分でオンにしたときだけです。音声の認識と読み上げも端末内だけで行います。</string>
     <string name="onb_language_title">言語</string>
     <string name="onb_language_body">%1$s が聞き取り、答える言語です。あとで設定画面から変えられます。</string>
     <string name="onb_mic_title">マイク</string>
@@ -131,13 +128,12 @@
     <string name="onb_denied_app_info">許可されませんでした。許可するには、アプリ情報 → 権限 を開いてください。</string>
     <string name="onb_open_app_info">アプリ情報を開く</string>
     <string name="onb_a11y_title">ユーザー補助: 何に使うか</string>
-    <string name="onb_a11y_disclosure">%1$s はユーザー補助の機能を使って、\n• 画面に表示されている文字とボタンの配置を読み取ります\n• あなたの指示に従って、タップ・スクロール・文字入力・アプリの起動を代わりに行います\n• AIサーバー（このあと設定）を使い、画像を送る設定のときだけ、画面の縮小画像を撮ります\n\n読み取った内容は、この端末の中と、あなたが設定したAIサーバーだけで使います。次から速く動けるように、うまくいった指示の言葉、押したボタンなどの名前、入力した文字を、この端末の中に保存します。計測値（時間・回数）も保存します。それ以外の画面の文字は保存しません。\n銀行・決済・パスワード管理などのアプリと、保護された画面（パスワード入力など）は操作しません。</string>
+    <string name="onb_a11y_disclosure">%1$s はユーザー補助の機能を使って、\n• 画面に表示されている文字とボタンの配置を読み取ります\n• あなたの指示に従って、タップ・スクロール・文字入力・アプリの起動を代わりに行います\n• ChatGPT をオンにしたとき、またはAIサーバーで画像を送る設定にしたとき（このあと選びます）だけ、画面の縮小画像を撮ります\n\n読み取った内容は、この端末の中で使います。端末の外に送るのは、あなたが自分で選んだ AI だけです。ChatGPT をオンにすると、指示の言葉、画面の文字と画像、メールや予定について聞いたときはその本文を、OpenAI に送ります。自分のAIサーバーを設定したときは、そのサーバーに送ります。次から速く動けるように、うまくいった指示の言葉、押したボタンなどの名前、入力した文字を、この端末の中に保存します。計測値（時間・回数）も保存します。それ以外の画面の文字は保存しません。\n銀行・決済・パスワード管理などのアプリと、保護された画面（パスワード入力など）は操作しません。</string>
     <string name="onb_a11y_overlay">操作中は、画面の端に %1$s の STOP ボタンが出ます。そのための別の権限は要りません。</string>
     <string name="onb_a11y_on">ユーザー補助で %1$s が有効です ✓</string>
     <string name="onb_a11y_off">ユーザー補助で %1$s がまだ有効になっていません</string>
     <string name="onb_a11y_agree">同意して設定を開く</string>
     <string name="onb_a11y_decline">同意しない</string>
-    <string name="onb_a11y_restricted">「制限付き設定」と表示されて有効にできない場合（アプリストア以外から入れたアプリ）: アプリ情報を開き、右上の ⋮ →「制限付き設定を許可」を押してから、ユーザー補助で %1$s を有効にしてください。</string>
     <string name="onb_a11y_declined_note">ユーザー補助なしでは %1$s は何も操作できません。あとで設定画面から有効にできます。</string>
     <string name="onb_notif_title">通知</string>
     <string name="onb_notif_body">%1$s が通知を使うのは、自分の状態を知らせるとき（例: バックグラウンドで実行中の命令があなたの操作を必要とするとき）だけです。</string>
@@ -149,10 +145,9 @@
     <string name="onb_shizuku_not_installed">Shizuku は入っていません</string>
     <string name="onb_shizuku_get">Shizuku を入手する（公式サイト）</string>
     <string name="onb_shizuku_open">Shizuku を開く</string>
-    <string name="onb_shizuku_no">使わない</string>
-    <string name="onb_ai_title">AIサーバー</string>
-    <string name="onb_ai_body">多くの命令（アプリや設定項目を開く・戻る・スクロール・計算・アラームなど）は AI モデルなしで動きます。AIサーバーは、%1$s が知らない画面の操作にだけ使います。クラウドの AI サービスには対応していません。</string>
-    <string name="onb_ai_none">AIサーバーなし（内蔵のルールだけ）</string>
+    <string name="onb_ai_title">AI</string>
+    <string name="onb_ai_body">簡単な命令（アプリや設定項目を開く・戻る・スクロール・計算など）は AI なしで動きます。それ以外の操作には、画面を見て判断する AI が必要です。%1$s が使う AI を選んでください。あとで設定から変えられます。</string>
+    <string name="onb_ai_none">AI なし（簡単な命令だけ）</string>
     <string name="onb_ai_server">自分のAIサーバー（自宅のネットワーク / Tailscale）</string>
     <string name="onb_ai_none_note">あとで設定から ChatGPT を自分でオンにしないかぎり、画面の内容は端末の外に送りません。知らない命令には、%1$s がわからないと答えます。</string>
     <string name="onb_ai_nodes_only">この端末のメモリは 12GB 未満のため、端末内モデルには画像を送りません（文字と配置だけ）。</string>
@@ -181,7 +176,7 @@
     <string name="onb_protected_body">選んだアプリの画面は、%1$s が操作も置き換えもしません。そのアプリを含む分割画面もそのままにします。%1$s が操作している間も見ていたいアプリを選んでください（選ばなくてもかまいません）。</string>
     <string name="onb_loading">読み込み中…</string>
     <string name="onb_launcher_title">どのアプリからでも呼び出す</string>
-    <string name="onb_launcher_button">浮かぶボタン: %1$s の設定のアイコン画面で「浮かぶボタンを表示」をオンにします。どのアプリからでも、押すと話しかけられます。動作中にもう一度押すと止まります。</string>
+    <string name="onb_launcher_button">浮かぶボタンは、どのアプリからでも、押すと話しかけられます。動作中にもう一度押すと止まります。</string>
     <string name="onb_launcher_tile">クイック設定タイル: 通知パネルの %1$s タイルを押すと話しかけられます。動作中にもう一度押すと止まります。</string>
     <string name="onb_tile_add">タイルを追加する</string>
     <string name="onb_tile_manual">追加するには: 通知パネルを全部開き、鉛筆（編集）アイコンを押して、%1$s のタイルをドラッグして置きます。</string>
@@ -194,8 +189,17 @@
     <string name="onb_done_title">準備ができました</string>
     <string name="onb_state_yes">オン</string>
     <string name="onb_state_no">オフ</string>
-    <string name="onb_done_summary">ユーザー補助: %1$s\nマイク: %2$s\nAIサーバー: %3$s\n保護するアプリ: %4$d 件</string>
+    <string name="onb_done_summary">ユーザー補助: %1$s\nマイク: %2$s\nAI: %3$s</string>
     <string name="onb_done_try">試してみましょう: %1$s の 🎤 を押して「設定を開いて」と言ってください。</string>
+    <string name="onb_restricted_title">「制限付き設定」と出てオンにできないとき（ファイルから入れたアプリ）:</string>
+    <string name="onb_restricted_1">下の「同意して設定を開く」を押し、一覧の %1$s を、灰色でも一度押します（「インストール済みアプリ」の中にある機種もあります）。出てきたメッセージは閉じます。</string>
+    <string name="onb_restricted_2">ここに戻って「アプリ情報を開く」を押し、右上の ⋮ →「制限付き設定を許可」を押します。</string>
+    <string name="onb_restricted_3">ここに戻って、もう一度「同意して設定を開く」を押し、%1$s をオンにします。</string>
+    <string name="onb_ai_chatgpt">自分の ChatGPT のプラン（ログインするだけ。APIキー不要）</string>
+    <string name="onb_ai_choose">3つのうち1つを選ぶか、「あとで」を押してください。</string>
+    <string name="onb_ai_chatgpt_not_on">ChatGPT はまだオンになっていません。「%1$s」を押してログインし、「%2$s」をオンにしてください。今はやらない場合は「%3$s」を押してください。</string>
+    <string name="onb_mode_chatgpt">自分の ChatGPT のプラン</string>
+    <string name="onb_close">完了</string>
     <string name="onb_finish">%1$s を開く</string>
 
     <!-- Always-on wake word (dev.contralto.app.wake). %1$s in wake_title and %2$s in wake_intro_text: the app name; %1$s in wake_switch / wake_intro_text / wake_phrase_value*: the chosen wake phrase. -->
@@ -322,6 +326,10 @@
     <string name="set_collapsed">閉じています</string>
     <string name="home_prompt">話しかけてください</string>
     <string name="home_talk">話しかける</string>
+    <string name="home_examples">たとえば、こう話すか、押してみてください</string>
+    <string name="home_example_1">設定を開いて</string>
+    <string name="home_example_2">バッテリーの残りは？</string>
+    <string name="home_example_3">12かける8は？</string>
     <string name="home_hint">タップして話しかける</string>
     <string name="home_hint_wake">「%1$s」でも呼べます</string>
     <string name="home_ai_none">AIサーバー: なし（内蔵のルールだけ）</string>
@@ -400,4 +408,23 @@
     <string name="gpt_end_timeout">サインインに時間がかかりすぎました。もう一度試してください。</string>
     <string name="gpt_end_port">サインインに必要なポート（1455）を別のアプリが使っています。そのアプリを閉じて、もう一度試してください。</string>
     <string name="gpt_end_no_browser">サインインに使うブラウザーが見つかりません。</string>
+
+    <!-- Contralto as the digital assistant (AssistActivity). -->
+    <string name="assist_title">電源ボタンで起動</string>
+    <string name="assist_row">電源ボタンの長押しで話す</string>
+    <string name="assist_body">%1$sをスマホの「デジタルアシスタント」に選ぶと、どのアプリからでも、電源ボタンの長押しで聞き取りが始まります。もう一度長押しすると止まります。今のアシスタント（Gemini など）は、この方法では開かなくなります。同じ画面でいつでも戻せます。</string>
+    <string name="assist_choose">アシスタントアプリを選ぶ</string>
+    <string name="assist_on">%1$sがデジタルアシスタントになっています ✓ 電源ボタンの長押しで話せます。</string>
+    <string name="assist_galaxy">長押ししても別のものが開くとき：Galaxy では、設定 → 便利な機能 → サイドボタン → 長押し → デジタルアシスタント を選びます。項目名は機種によって違います。</string>
+    <string name="assist_state_on">オン</string>
+    <string name="assist_state_off">オフ</string>
+
+    <!-- Reading notifications (NoticeListener). -->
+    <string name="notice_other_app">別のアプリ</string>
+    <string name="notice_row">通知を読み上げる</string>
+    <string name="notice_note">「通知読んで」「さっきの通知なに？」と聞いたときだけ、新しいものから順に、このスマホの中の声で読み上げます。AI は使わず、どこにも送らず、何も残しません。通知が届いても、勝手には読みません。\n\n次の通知は件数だけを伝え、内容は読みません：ログインや認証の通知とお金のお知らせ（見分けられる範囲）、銀行・支払い・認証のアプリ、保護するアプリ。ロック中は、全体の件数だけを伝えます。\n\n周りの人にも聞こえます。また、Android の「通知へのアクセス」は、すべての通知が見える許可です。</string>
+    <string name="notice_switch">聞いたときに通知を読む</string>
+    <string name="notice_allowed">通知へのアクセスは許可されています ✓</string>
+    <string name="notice_needs_access">あと一つ：通知へのアクセスを許可してください。スイッチが灰色のときは、先に アプリ情報 → ⋮ →「制限付き設定を許可」を選びます。</string>
+    <string name="notice_access">通知へのアクセスを開く</string>
 </resources>

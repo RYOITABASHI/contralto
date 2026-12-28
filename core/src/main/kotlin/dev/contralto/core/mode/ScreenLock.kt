@@ -17,6 +17,7 @@ object ScreenLock {
      */
     fun answerOnly(command: String, lang: Lang): Boolean =
         DeviceStatus.parse(command, lang) != null ||
+            dev.contralto.core.ask.NoticeAsk.parse(command, lang) != null || // only how many there are, while locked
             Arithmetic.answer(command, lang) != null ||
             Driving.parse(command, lang)?.readOnly == true
 }

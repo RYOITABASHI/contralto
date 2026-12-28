@@ -14,18 +14,21 @@ A model on the phone itself is experimental.
 The demo (66 s; [download it with sound](https://github.com/RYOITABASHI/contralto/releases/download/v0.1.0/contralto-demo.mp4), 4 MB): it starts a stopwatch, calculates on the screen, searches Google Maps
 in the background and then shows the result. The Maps search uses Shizuku and ChatGPT. Waits are sped up where marked.
 
-> **Status: early development (version 0.1.1).** Everything was developed and measured on one phone, a Galaxy Z Fold6
+> **Status: early development (version 0.2.0).** Everything was developed and measured on one phone, a Galaxy Z Fold6
 > with Android 17. Read [Known weaknesses](#known-weaknesses) before you rely on it.
 
 ## Getting started
 
 1. Download the APK from this repository's Releases page and open it on the phone. Android asks you to allow installs from
    that source.
-2. Open Contralto and follow the setup screens. If Android blocks the accessibility switch: app info → ⋮ → Allow restricted
-   settings.
-3. For anything beyond simple commands, sign in with ChatGPT (Settings, AI) and turn the switch on.
+2. Open Contralto and follow the setup screens. If Android blocks the accessibility switch: tap the grey
+   Contralto entry once, close the message, then app info → ⋮ → Allow restricted settings.
+3. For anything beyond simple commands, choose your ChatGPT plan in the setup (or later in Settings, AI): sign in and turn
+   the switch on.
 4. Commands run on the screen in front of you. Shizuku is optional: with it, say "in the background" and Contralto works on a
    screen you do not see while you keep using the phone. "Show me" then brings the result to the front.
+5. Optional: to talk from any app by holding the power button, choose Contralto as the phone's digital assistant (Settings,
+   "Hold the power button to talk"). It then replaces the assistant that opens this way now, such as Gemini.
 
 ## What it does
 
@@ -37,6 +40,9 @@ These run on the phone with rules and need no server:
 - tap something that is named on the screen, and short step lists ("open settings and tap Wi-Fi")
 - type into a field, open a web address
 - arithmetic, and questions about the phone itself (time, date, battery, Wi-Fi)
+- read notifications aloud when you ask ("read my notifications", "what was that notification?"); off until you turn it on in the
+  settings. Nothing is sent or kept. Sign-in codes and news about your money, as far as they can be recognised, and banking, payment and protected apps
+  are only counted, and while the phone is locked you hear only how many there are
 - start navigation in Google Maps and, while it is navigating, answer questions about the route
 - arrange split-screen and pop-up windows (needs Shizuku)
 
@@ -163,6 +169,7 @@ listening. To turn it off completely, use Settings → Accessibility → Contral
 | Accessibility service | read the screen, tap, scroll and type, take a screenshot for the AI server, show the stop controls. Contralto cannot operate anything without it |
 | Microphone | hear commands and answers; the wake word if you turn it on |
 | Notifications | status of a command running in the background, and the wake-word notification |
+| Notification access (optional) | read notifications aloud when you ask. Android lets the app see all notifications then; Contralto looks at them only when asked |
 | Foreground service (microphone) | only for the wake word |
 | Internet | reach the AI server and the voice server you set |
 | Network and Wi-Fi state | answer questions about the connection; notice when the server may be reachable again |
@@ -183,8 +190,8 @@ For a signed release, copy `keystore.properties.example` to `keystore.properties
 accepts commands over adb for testing; the release build does not contain that receiver.
 See the [release checklist](docs/releasing.md) for verification and signing.
 
-When you install an APK from a file, Android may block the accessibility switch. Open the app's info page, then
-⋮ → Allow restricted settings. The app's setup screens guide you through the rest.
+When you install an APK from a file, Android may block the accessibility switch. Tap the grey entry once, then open the
+app's info page and ⋮ → Allow restricted settings. The app's setup screens guide you through the rest.
 
 ## Set up an AI server
 
@@ -234,6 +241,8 @@ See [reproducing the measurements](docs/e2e-results.md) for the test setup, comm
 - An app that is already open on your screen (Google Maps, for example) cannot also be used in the background: close it first.
 - ChatGPT is never shown the Play Store, because its purchase sheets are there. Without your own AI server or the
   on-phone model, tasks in the Play Store stop.
+- Sign-in codes and news about money in notifications are recognised by their words. Unusual wording can get past that and is
+  then read aloud.
 - Most documents under `docs/` are development notes in Japanese.
 - Contralto is not a certified assistive product.
 

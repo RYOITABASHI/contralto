@@ -17,7 +17,6 @@ import android.provider.Settings
 import android.speech.SpeechRecognizer
 import android.text.InputType
 import android.view.View
-import android.view.WindowInsets
 import android.widget.Button
 import android.widget.CheckBox
 import android.widget.EditText
@@ -32,12 +31,17 @@ import dev.contralto.app.ui.padForInsets
 import dev.contralto.app.BrainSettings
 import dev.contralto.app.EndpointGuard
 import dev.contralto.app.ContraltoAccessibilityService
+import dev.contralto.app.AssistActivity
 import dev.contralto.app.ContraltoTileService
 import dev.contralto.app.LangSettings
 import dev.contralto.app.MainActivity
 import dev.contralto.app.R
 import dev.contralto.app.bg.ExecutionSettings
 import dev.contralto.app.bg.ShizukuShell
+import dev.contralto.app.chatgpt.ChatGpt
+import dev.contralto.app.chatgpt.ChatGptPanel
+import dev.contralto.app.icon.iconSettings
+import dev.contralto.core.chatgpt.PlanAuth
 import dev.contralto.core.i18n.LangSetting
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -45,15 +49,21 @@ import java.util.concurrent.TimeUnit
 
 /**
  * First-run setup (docs/first-run.md), plain Views like MainActivity. Opened by MainActivity on a fresh install and
- * from the settings screen ("Run the setup again"). Every screen can be skipped; nothing is sent anywhere except the
- * connection test, which only asks the configured server for its model list (no screen content).
+ * from the settings screen ("Run the setup again", or one page of it with [EXTRA_PAGE]). Every screen can be skipped; nothing is
+ * sent anywhere except the connection test, which only asks the configured server for its model list (no screen content),
+ * and the ChatGPT sign-in when the owner starts it.
  * The app's name is always R.string.app_name (never written into the strings).
  */
 class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
     private lateinit var store: OnboardingStore
-    private lateinit var device: Device
+    /** Set when the settings or the home screen opened a single page. */
+    private var page: Step? = null
     private var step = Step.WELCOME
     private val app get() = getString(R.string.app_name)
+
+    private val gpt by lazy { ChatGpt.of(this) }
+    private var gptPanel: ChatGptPanel? = null
+    private var aiMessage: String? = null
 
     // AI server screen state (kept across re-renders, e.g. after returning from another app).
     private var brainChoice: BrainChoice? = null
@@ -74,6 +84,7 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
     private var protectedPicked: MutableSet<String>? = null
 
     private var tileResult: String? = null
+    private var a11yTried = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -81,8 +92,9 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
         // Settle the protected-apps migration before this run writes any setting: a fresh install must start with
         // none protected (ExecutionSettings treats other saved settings as an earlier version's data).
         ExecutionSettings(this).protectedApps
-        device = Device(Build.VERSION.SDK_INT, declaresPermission(this, "android.permission.POST_NOTIFICATIONS"))
-        step = Step.parse(savedInstanceState?.getString(STATE_STEP)) ?: OnboardingFlow.resume(store.savedStep, device)
+        a11yTried = savedInstanceState?.getBoolean(STATE_A11Y_TRIED) == true
+        page = Step.parse(intent.getStringExtra(EXTRA_PAGE))?.takeIf { it in OnboardingFlow.PAGES || it == Step.ACCESSIBILITY }
+        step = page ?: OnboardingFlow.resume(Step.parse(savedInstanceState?.getString(STATE_STEP)) ?: store.savedStep)
         if (Build.VERSION.SDK_INT >= 33) {
             onBackInvokedDispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { goBack() }
         }
@@ -91,18 +103,22 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
     override fun onResume() {
         super.onResume()
         render() // permission / accessibility / Shizuku states may have changed in another screen
+        gptPanel?.onResume()
     }
+
+    override fun onPause() { super.onPause(); gptPanel?.onPause() }
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(STATE_STEP, step.name)
+        outState.putBoolean(STATE_A11Y_TRIED, a11yTried)
     }
 
     @Deprecated("Android 12 back key; 13+ uses the OnBackInvokedCallback")
     override fun onBackPressed() { goBack() }
 
     private fun goBack() {
-        val prev = OnboardingFlow.back(step, device)
+        val prev = if (page != null) null else OnboardingFlow.back(step)
         if (prev == null) finish() else go(prev)
     }
 
@@ -112,7 +128,7 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
         render()
     }
 
-    private fun next() = go(OnboardingFlow.next(step, device))
+    private fun next() = if (page != null) finish() else go(OnboardingFlow.next(step))
 
     private fun finishSetup() {
         store.complete()
@@ -138,11 +154,10 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         // Top bar: back (when there is a previous screen), progress.
         val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; minimumHeight = ui.dp(48) }
-        val back = OnboardingFlow.back(step, device)
-        if (back != null) top.addView(ui.iconButton(dev.contralto.app.R.drawable.ic_back, getString(R.string.onb_back)) { go(back) }
+        if (step != Step.WELCOME) top.addView(ui.iconButton(dev.contralto.app.R.drawable.ic_back, getString(R.string.onb_back)) { goBack() }
             .apply { (layoutParams as LinearLayout.LayoutParams).marginStart = -ui.dp(12) })
         top.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
-        OnboardingFlow.position(step, device)?.let { (i, n) ->
+        if (page == null) OnboardingFlow.position(step)?.let { (i, n) ->
             val bars = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
                 contentDescription = getString(R.string.onb_progress, i, n)
@@ -164,7 +179,6 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
             Step.LANGUAGE -> language(col)
             Step.MIC -> mic(col)
             Step.ACCESSIBILITY -> accessibility(col)
-            Step.NOTIFICATIONS -> notifications(col)
             Step.SHIZUKU -> shizuku(col)
             Step.AI_SERVER -> aiServer(col)
             Step.PROTECTED_APPS -> protectedApps(col)
@@ -258,7 +272,7 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
 
     private var speechModels: dev.contralto.app.voice.SpeechModelPanel? = null
 
-    override fun onDestroy() { speechModels?.close(); super.onDestroy() }
+    override fun onDestroy() { speechModels?.close(); gptPanel?.onDestroy(); super.onDestroy() }
 
     private fun mic(col: LinearLayout) {
         title(col, getString(R.string.onb_mic_title))
@@ -283,31 +297,45 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
     private fun accessibility(col: LinearLayout) {
         val on = accessibilityEnabled()
         title(col, getString(R.string.onb_a11y_title))
+        // Back from the settings and still off: Android has probably refused, so how to allow it comes first.
+        val guide = !on && Build.VERSION.SDK_INT >= 33
+        if (guide && a11yTried) restrictedGuide(col)
         col.addView(text(getString(R.string.onb_a11y_disclosure, app)), ui.matchWrap(top = 4))
         noteCard(col, getString(R.string.onb_a11y_overlay, app))
         col.addView(text(getString(if (on) R.string.onb_a11y_on else R.string.onb_a11y_off, app)).apply {
             setTextColor(if (on) Palette.OK else Palette.BODY)
         }, ui.matchWrap(top = 16))
         if (!on) {
-            if (Build.VERSION.SDK_INT >= 33) {
-                col.addView(text(getString(R.string.onb_a11y_restricted, app), 13f), ui.matchWrap(top = 12))
-                col.addView(button(getString(R.string.onb_open_app_info)) { openAppInfo() })
-            }
+            if (guide && !a11yTried) restrictedGuide(col)
             if (store.a11yDeclined) col.addView(text(getString(R.string.onb_a11y_declined_note, app), 13f), ui.matchWrap(top = 12))
-            actions.addView(ui.primaryButton(getString(R.string.onb_a11y_agree)) { openAccessibilitySettings() }, ui.matchWrap())
+            actions.addView(ui.primaryButton(getString(R.string.onb_a11y_agree)) { a11yTried = true; openAccessibilitySettings() }, ui.matchWrap())
             actions.addView(ui.quietButton(getString(R.string.onb_a11y_decline)) { store.a11yDeclined = true; next() }, ui.matchWrap(top = 8))
-        } else nav(col, skip = false)
+        } else if (page != null) close() else nav(col, skip = false)
     }
 
+    /**
+     * Android 13+ blocks the accessibility switch of an app installed from a file ("Restricted setting") until it is allowed
+     * in the app info, which offers that only after the grey entry was pressed once. An app can't read that state.
+     */
+    private fun restrictedGuide(col: LinearLayout) {
+        noteCard(col, getString(R.string.onb_restricted_title), "1. " + getString(R.string.onb_restricted_1, app),
+            "2. " + getString(R.string.onb_restricted_2), "3. " + getString(R.string.onb_restricted_3, app))
+        col.addView(button(getString(R.string.onb_open_app_info)) { openAppInfo() }, ui.matchWrap(top = 12, bottom = 16))
+    }
+
+    /** Used by questions of commands in the background, so it is asked for next to Shizuku. */
     private fun notifications(col: LinearLayout) {
-        title(col, getString(R.string.onb_notif_title))
+        if (Build.VERSION.SDK_INT < 33) return
+        col.addView(ui.heading(getString(R.string.onb_notif_title), 20f), ui.matchWrap(top = 24))
         col.addView(text(getString(R.string.onb_notif_body, app)))
-        val perm = "android.permission.POST_NOTIFICATIONS"
+        val perm = Manifest.permission.POST_NOTIFICATIONS
         val granted = checkSelfPermission(perm) == PackageManager.PERMISSION_GRANTED
         col.addView(text(getString(if (granted) R.string.onb_notif_granted else R.string.onb_notif_not_granted)))
         if (!granted) col.addView(button(getString(R.string.onb_notif_allow)) { requestPermissions(arrayOf(perm), REQ_NOTIF) })
-        nav(col)
     }
+
+    /** The bottom button of a page opened from the settings. */
+    private fun close() = actions.addView(ui.primaryButton(getString(R.string.onb_close)) { finish() }, ui.matchWrap())
 
     private fun shizuku(col: LinearLayout) {
         title(col, getString(R.string.onb_shizuku_title))
@@ -333,32 +361,35 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
             st == ShizukuShell.Status.NO_PERMISSION && !ShizukuShell.permanentlyDenied() ->
                 col.addView(button(getString(R.string.shizuku_request)) { ShizukuShell.requestPermission() })
         }
-        val ready = st == ShizukuShell.Status.READY
-        nav(col, nextLabel = if (ready) R.string.onb_next else R.string.onb_shizuku_no) {
-            // "Don't use it": commands run on the visible screen from now on.
-            if (!ready) dev.contralto.app.bg.ExecutionSettings(this).defaultMode = dev.contralto.core.mode.ExecutionMode.FOREGROUND
-            true
-        }
+        notifications(col)
+        close()
     }
 
     private fun aiServer(col: LinearLayout) {
         val settings = BrainSettings(this)
         val fit = BrainSetup.onDeviceFit(totalMem())
-        val choice = brainChoice ?: BrainChoice.of(settings.endpoints).also { brainChoice = it }
+        // Nothing is preselected on a first run without settings: the owner decides who may see the screen.
+        val choice = brainChoice ?: BrainChoice.of(settings.endpoints, gpt.on).takeIf { it != BrainChoice.NONE || store.completed }
+            .also { brainChoice = it }
         title(col, getString(R.string.onb_ai_title))
         col.addView(text(getString(R.string.onb_ai_body, app)))
 
         val ids = BrainChoice.entries.associateWith { View.generateViewId() }
         val group = RadioGroup(this)
+        group.addView(RadioButton(this).apply { id = ids.getValue(BrainChoice.CHATGPT); text = getString(R.string.onb_ai_chatgpt) })
         group.addView(RadioButton(this).apply { id = ids.getValue(BrainChoice.NONE); text = getString(R.string.onb_ai_none) })
         group.addView(RadioButton(this).apply { id = ids.getValue(BrainChoice.SERVER); text = getString(R.string.onb_ai_server) })
-        group.check(ids.getValue(choice))
+        choice?.let { group.check(ids.getValue(it)) }
         group.setOnCheckedChangeListener { _, checked ->
-            brainChoice = ids.entries.first { it.value == checked }.key; testResult = null; render()
+            brainChoice = ids.entries.first { it.value == checked }.key; testResult = null; aiMessage = null; render()
         }
         col.addView(group)
 
         when (choice) {
+            null -> {}
+            BrainChoice.CHATGPT -> col.addView((gptPanel ?: ChatGptPanel(this, ui) {
+                if (gpt.on && aiMessage != null) { aiMessage = null; render() } // "not on yet" is over
+            }.also { gptPanel = it; it.onResume() }).view)
             BrainChoice.NONE -> col.addView(text(getString(R.string.onb_ai_none_note, app), 13f))
             BrainChoice.SERVER -> {
                 col.addView(text(getString(R.string.brain_url_label), 13f))
@@ -384,6 +415,21 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
             }
         }
 
+        if (choice == BrainChoice.NONE || choice == BrainChoice.SERVER) aiDetails(col, settings, choice, fit)
+        aiMessage?.let { actions.addView(ui.text(it, 14f, Palette.IVORY), ui.matchWrap(bottom = 12)) }
+        nav(col) {
+            aiMessage = when {
+                choice == null -> getString(R.string.onb_ai_choose)
+                choice == BrainChoice.CHATGPT && !(gpt.on && gpt.auth.status() == PlanAuth.Status.SIGNED_IN) ->
+                    getString(R.string.onb_ai_chatgpt_not_on, getString(R.string.gpt_continue), getString(R.string.gpt_switch), getString(R.string.onb_skip))
+                else -> null
+            }
+            if (aiMessage != null || choice == null) { render(); false } else saveBrain(choice, fit)
+        }
+    }
+
+    /** The on-phone AI and the server's reading voice: for a run without ChatGPT. */
+    private fun aiDetails(col: LinearLayout, settings: BrainSettings, choice: BrainChoice, fit: BrainSetup.OnDeviceFit) {
         // The managed on-device AI (OnDeviceBrainManager): alone when no server is chosen, else the fallback.
         col.addView(ui.heading(getString(R.string.od_section), 20f), ui.matchWrap(top = 24))
         val odOn = (onDeviceOn ?: settings.onDeviceEnabled) && fit != BrainSetup.OnDeviceFit.TOO_SMALL
@@ -436,7 +482,6 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
             }
             voiceMessage?.let { col.addView(text(it, 13f)) }
         }
-        nav(col) { saveBrain(choice, fit) }
     }
 
     private fun missingText(missing: Set<OnDeviceFile>): String = getString(R.string.onb_od_missing,
@@ -444,10 +489,11 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
 
     /** Saves the AI server, on-device and voice choices; false (and a message) when something needed is missing. */
     private fun saveBrain(choice: BrainChoice, fit: BrainSetup.OnDeviceFit): Boolean {
+        if (choice == BrainChoice.CHATGPT) return true // the panel saved it; a server stays as the fallback
         val settings = BrainSettings(this)
         // Check everything first, then save (nothing half-saved when a field is refused).
         val endpoints: List<String> = when (choice) {
-            BrainChoice.NONE -> emptyList()
+            BrainChoice.CHATGPT, BrainChoice.NONE -> emptyList()
             BrainChoice.SERVER -> when (val c = BrainSetup.checkServer(currentServerText(settings))) {
                 ServerCheck.Empty -> { testResult = getString(R.string.onb_ai_url_missing); render(); return false }
                 is ServerCheck.Refused -> { testResult = getString(R.string.onb_ai_url_refused, c.url); render(); return false }
@@ -469,6 +515,7 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
             is ServerCheck.Ok -> voiceUrl = c.endpoints.first()
         }
 
+        gpt.settings.enabled = false // the owner chose something else than ChatGPT
         settings.baseUrl = endpoints.joinToString(",")
         if (choice == BrainChoice.SERVER) {
             modelText?.takeIf { it.isNotBlank() }?.let { settings.model = it }
@@ -534,16 +581,22 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
         } else {
             for ((label, pkg) in list) col.addView(CheckBox(this).apply {
                 text = label; isChecked = pkg in picked
-                setOnCheckedChangeListener { _, on -> if (on) picked += pkg else picked -= pkg }
+                setOnCheckedChangeListener { _, on ->
+                    if (on) picked += pkg else picked -= pkg
+                    exec.protectedApps = picked.toSet()
+                }
             })
         }
-        nav(col) { exec.protectedApps = picked.toSet(); true }
+        close()
     }
 
     private fun launcher(col: LinearLayout) {
         title(col, getString(R.string.onb_launcher_title))
-        col.addView(text(getString(R.string.onb_launcher_button, app)))
-        col.addView(button(getString(R.string.open_a11y_settings)) { openAccessibilitySettings() })
+        val icon = iconSettings(this)
+        col.addView(ui.switchRow(getString(R.string.icon_floating), icon.floating) { on ->
+            icon.floating = on; ContraltoAccessibilityService.instance?.floatingSettingsChanged()
+        }.apply { setPadding(0, ui.dp(8), 0, ui.dp(8)) }, ui.matchWrap(top = 8))
+        col.addView(text(getString(R.string.onb_launcher_button)))
         col.addView(text(getString(R.string.onb_launcher_tile, app)))
         if (Build.VERSION.SDK_INT >= 33) {
             col.addView(button(getString(R.string.onb_tile_add)) { requestTile() })
@@ -551,6 +604,13 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
         } else {
             col.addView(text(getString(R.string.onb_tile_manual, app), 13f))
         }
+        col.addView(ui.heading(getString(R.string.assist_title), 20f), ui.matchWrap(top = 24))
+        if (AssistActivity.chosen(this)) col.addView(text(getString(R.string.assist_on, app)))
+        else {
+            col.addView(text(getString(R.string.assist_body, app)))
+            col.addView(button(getString(R.string.assist_choose)) { AssistActivity.openChoice(this) })
+        }
+        col.addView(text(getString(R.string.assist_galaxy), 13f))
         col.addView(ui.heading(getString(R.string.onb_stop_title), 20f), ui.matchWrap(top = 24))
         col.addView(text(getString(R.string.onb_stop_body, app)))
         nav(col, skip = false)
@@ -577,12 +637,12 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
         val yes = getString(R.string.onb_state_yes); val no = getString(R.string.onb_state_no)
         val mic = checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED
         val bs = BrainSettings(this)
-        val ai = getString(when (BrainMode.of(BrainChoice.of(bs.endpoints), bs.onDeviceEnabled)) {
+        val ai = getString(when (BrainMode.of(BrainChoice.of(bs.endpoints, gpt.on), bs.onDeviceEnabled)) {
+            BrainMode.CHATGPT -> R.string.onb_mode_chatgpt
             BrainMode.NONE -> R.string.onb_mode_none; BrainMode.ON_DEVICE_ONLY -> R.string.onb_mode_on_device
             BrainMode.SERVER -> R.string.onb_mode_server; BrainMode.SERVER_WITH_ON_DEVICE -> R.string.onb_mode_server_on_device
         })
-        noteCard(col, getString(R.string.onb_done_summary, if (accessibilityEnabled()) yes else no, if (mic) yes else no, ai,
-            ExecutionSettings(this).protectedApps.size))
+        noteCard(col, getString(R.string.onb_done_summary, if (accessibilityEnabled()) yes else no, if (mic) yes else no, ai))
         if (!accessibilityEnabled()) col.addView(text(getString(R.string.onb_a11y_declined_note, app), 13f))
         col.addView(text(getString(R.string.onb_done_try, app)))
         col.addView(text(getString(R.string.onb_rerun_note), 12f), ui.matchWrap(top = 16))
@@ -641,17 +701,14 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
 
     companion object {
         const val EXTRA_RERUN = "rerun"
+        /** The name of one of [OnboardingFlow.PAGES], or ACCESSIBILITY: only that page, closed with Back or its button. */
+        const val EXTRA_PAGE = "page"
         private const val STATE_STEP = "step"
+        private const val STATE_A11Y_TRIED = "a11yTried"
         private const val REQ_MIC = 21
         private const val REQ_NOTIF = 22
         const val SHIZUKU_PACKAGE = "moe.shizuku.privileged.api"
         const val SHIZUKU_URL = "https://shizuku.rikka.app/"
-
-        @Suppress("DEPRECATION") // the flags overload is API 33+; minSdk is 31
-        fun declaresPermission(context: Context, permission: String): Boolean = runCatching {
-            context.packageManager.getPackageInfo(context.packageName, PackageManager.GET_PERMISSIONS)
-                .requestedPermissions?.contains(permission) == true
-        }.getOrDefault(false)
     }
 }
 
@@ -670,6 +727,11 @@ class OnboardingStore(context: Context) {
     var a11yDeclined: Boolean
         get() = prefs.getBoolean("a11yDeclined", false)
         set(v) = prefs.edit().putBoolean("a11yDeclined", v).apply()
+
+    /** A command has run: the home screen's examples are no longer needed. */
+    var ranCommand: Boolean
+        get() = prefs.getBoolean("ranCommand", false)
+        set(v) = prefs.edit().putBoolean("ranCommand", v).apply()
 
     fun complete() = prefs.edit().putBoolean("completed", true).remove("step").apply()
 

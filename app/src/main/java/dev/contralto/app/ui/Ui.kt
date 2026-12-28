@@ -216,8 +216,12 @@ class Ui(val ctx: Context) {
     }
 }
 
-/** targetSdk 35+ is edge-to-edge: pad [v] by the system bar / cutout / keyboard insets, plus [extra] px. */
+/**
+ * targetSdk 35+ is edge-to-edge: pad [v] by the system bar / cutout / keyboard insets, plus the given px. Up to Android 14
+ * the window keeps the insets to itself and the listener is never called, so the plain padding is set first.
+ */
 fun padForInsets(v: View, l: Int = 0, t: Int = 0, r: Int = 0, b: Int = 0) {
+    v.setPadding(l, t, r, b)
     v.setOnApplyWindowInsetsListener { view, insets ->
         val i = insets.getInsets(WindowInsets.Type.systemBars() or WindowInsets.Type.displayCutout() or WindowInsets.Type.ime())
         view.setPadding(i.left + l, i.top + t, i.right + r, i.bottom + b)

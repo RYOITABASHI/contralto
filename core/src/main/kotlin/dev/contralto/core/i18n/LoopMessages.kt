@@ -4,6 +4,9 @@ package dev.contralto.core.i18n
 sealed class LoopMessages {
     /** States the recipient and the whole text, as read from the screen. */
     abstract fun sendQuestion(to: String, text: String, group: Boolean): String
+    /** [texts]: what stands in the fields of the form. */
+    fun formQuestion(texts: List<String>): String = formQuestion(texts.joinToString(", ").let { if (it.length > 200) it.take(200) + "…" else it })
+    protected abstract fun formQuestion(text: String): String
     abstract fun sent(to: String): String
     abstract val sendChanged: String
     abstract val sendUnsure: String
@@ -16,6 +19,7 @@ sealed class LoopMessages {
 
     data object Ja : LoopMessages() {
         override fun sendQuestion(to: String, text: String, group: Boolean) = "${if (group) "グループ" else ""}「$to」に、「$text」と送ります。送信しますか？"
+        override fun formQuestion(text: String) = "フォームを${if (text.isEmpty()) "" else "「$text」の内容で"}送信します。送信していいですか？"
         override fun sent(to: String) = "「$to」に送りました"
         override val sendChanged = "確認のあとで画面が変わったので、送っていません"
         override val sendUnsure = "送信ボタンを押しましたが、送れたか確認できませんでした。画面を見てください"
@@ -29,6 +33,7 @@ sealed class LoopMessages {
 
     data object En : LoopMessages() {
         override fun sendQuestion(to: String, text: String, group: Boolean) = "To ${if (group) "the group " else ""}\"$to\": \"$text\". Send it?"
+        override fun formQuestion(text: String) = "The form will be submitted${if (text.isEmpty()) "" else " with \"$text\""}. Submit it?"
         override fun sent(to: String) = "Sent to \"$to\""
         override val sendChanged = "Not sent: the screen changed after you confirmed"
         override val sendUnsure = "I pressed send but could not check that it went out. Please look at the screen"
@@ -42,6 +47,7 @@ sealed class LoopMessages {
 
     data object Zh : LoopMessages() {
         override fun sendQuestion(to: String, text: String, group: Boolean) = "给${if (group) "群聊" else ""}“$to”发送：“$text”。要发送吗？"
+        override fun formQuestion(text: String) = "将提交表单${if (text.isEmpty()) "" else "，内容是“$text”"}。要提交吗？"
         override fun sent(to: String) = "已发送给“$to”"
         override val sendChanged = "确认之后画面变了，没有发送"
         override val sendUnsure = "已按下发送，但无法确认是否发出，请看一下屏幕"

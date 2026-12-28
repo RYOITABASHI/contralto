@@ -310,6 +310,7 @@ class ExecutionSurfaces(
     override suspend fun capture(maxLongEdge: Int): Shot = active.capture(maxLongEdge)
     override suspend fun probeSecure(): Boolean = active.probeSecure()
     override suspend fun visiblePackages(): Set<String>? = active.visiblePackages()
+    override suspend fun awaitWindows(maxMs: Long): Boolean = active.awaitWindows(maxMs)
     override suspend fun exact(action: Action, target: dev.contralto.core.ask.Target): Boolean = active.exact(action, target)
     override suspend fun exactScroll(area: dev.contralto.core.ask.Target, down: Boolean): dev.contralto.core.ask.Scrolled = active.exactScroll(area, down)
     override val lastSettleMs: Long get() = active.lastSettleMs

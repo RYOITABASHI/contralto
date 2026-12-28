@@ -67,6 +67,8 @@ class CommandTrace(private val metrics: Metrics, val cmdId: Long, private val cm
     /** Packages of the screens read for this command: in memory only, for what may be sent to a cloud service (CloudPolicy). */
     val seen = LinkedHashSet<String>()
     var actions = 0
+    /** The delete control the owner just said yes to, on its screen: the app's own "really?" right after it is not asked again. */
+    var deleteAgreed: Pair<dev.contralto.core.ScreenSnapshot, Int>? = null
     var promptTokens = 0
     var cachedTokens = 0
     var nodes = 0

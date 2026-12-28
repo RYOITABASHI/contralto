@@ -5,6 +5,7 @@ import dev.contralto.core.LoopReply
 import dev.contralto.core.ScreenSnapshot
 import dev.contralto.core.UiNode
 import dev.contralto.core.brain.ActionTrail
+import dev.contralto.core.collect.BrowserPolicy
 import dev.contralto.core.rules.CommandText
 
 /**
@@ -21,6 +22,8 @@ object SendGuard {
         /** A send that must not happen; [note] is for the model. [ask]: only the owner can settle it. */
         data class Refused(val code: String, val note: String, val ask: Boolean = false) : Look
         data class Ready(val recipient: String, val group: Boolean, val text: String, val packageName: String, val click: Action.ClickNode) : Look
+        /** The submit button of a web form the owner asked to fill in: the owner is asked, with [texts] as they stand in it. */
+        data class Form(val texts: List<String>, val click: Action.ClickNode) : Look
     }
 
     /** What is known about the command. */
@@ -43,13 +46,15 @@ object SendGuard {
         val field = messageFields(s)
         val node = when (a) {
             is Action.ClickNode -> s.nodes.firstOrNull { it.id == a.nodeId }?.let { control(it, s) }
-            is Action.Tap -> hit(s, a.x, a.y) ?: return if (field.any { beside(a.x, a.y, it) }) POINT else Look.No
-            is Action.LongPress -> hit(s, a.x, a.y)?.takeIf { isSend(it, s, field) }?.let { return POINT } ?: return Look.No
+            is Action.Tap -> { if (asksToSend(c.ownerWords) && blind(a, s)) return if (field.any { beside(a.x, a.y, it) }) POINT else UNLISTED
+                hit(s, a.x, a.y) ?: return if (field.any { beside(a.x, a.y, it) }) POINT else Look.No }
+            is Action.LongPress -> if (asksToSend(c.ownerWords) && blind(a, s)) return UNLISTED else hit(s, a.x, a.y)?.takeIf { isSend(it, s, field) }?.let { return POINT } ?: return Look.No
             is Action.TypeText -> return if (a.submit && !isSearch(target(a, s))) Look.Refused("enter", "NOT RUN: type without submit, then press the button") else Look.No
             else -> return Look.No
         } ?: return Look.No
         if (!isSend(node, s, field)) return Look.No
 
+        form(node, s, c, field)?.let { return it }
         if (!asksToSend(c.ownerWords) || UserLimits.forbidsSubmit(c.ownerWords)) return Look.Refused("not_asked", "NOT RUN: the owner did not ask to send anything")
         val f = field.singleOrNull() ?: return Look.Refused("field", "NOT RUN: there must be exactly one filled message field")
         val text = f.text!!
@@ -57,6 +62,40 @@ object SendGuard {
         val title = title(s, f) ?: return Look.Refused("title", "NOT RUN: cannot read who this chat is with")
         recipient(title, c)?.let { return it }
         return Look.Ready(title, isGroup(title), text, s.packageName, Action.ClickNode(node.id))
+    }
+
+    private val FORM = Regex("(?<![ァ-ヶー])(?:入力|記入|送信|登録|応募|予約|申請|申込|問い合わせ)?フォーム(?![ァ-ヶー])|アンケート|\\b(?:forms?|questionnaire|survey)\\b|表单|问卷", RegexOption.IGNORE_CASE)
+    private val FILLS = Regex("入力|記入|書|答え|回答|送信|\\b(?:enter|fill|type|write|put|answer|complete|submit|send)\\b|填|输入|提交", RegexOption.IGNORE_CASE)
+    private val SUBMITS = Regex("送信|提出|提交|\\bsubmit\\b", RegexOption.IGNORE_CASE)
+    private const val MAX_FORM_BUTTON = 20
+
+    /** The owner's own words ask to fill in a form. */
+    fun asksToFillForm(ownerWords: String): Boolean = CommandText.nfkc(ownerWords).let { FORM.containsMatchIn(it) && FILLS.containsMatchIn(it) }
+
+    /**
+     * [Look.Form], or why not; null: no form, the rules for messages hold. Only in a browser, on a page whose address can be
+     * read and is no mail, chat, account or money site, and only a button that says "submit" itself.
+     */
+    private fun form(n: UiNode, s: ScreenSnapshot, c: Context, filled: List<UiNode>): Look? {
+        if (c.to != null || !BrowserPolicy.isBrowser(s.packageName) || !asksToFillForm(c.ownerWords) || UserLimits.forbidsSubmit(c.ownerWords)) return null
+        val label = labels(n, s).joinToString(" ")
+        if (label.length > MAX_FORM_BUTTON || !SUBMITS.containsMatchIn(label)) return null
+        return when (BrowserPolicy.skipReason(s)) {
+            null -> Look.Form(filled.map { it.text!!.trim() }, Action.ClickNode(n.id))
+            "no-url" -> Look.Refused("no_address", "NOT RUN: the page's address must be on the screen, scroll up a little")
+            else -> null
+        }
+    }
+
+    /** The same button of the same form on a screen read later, or null when anything has changed. */
+    fun same(r: Look.Form, before: ScreenSnapshot, now: ScreenSnapshot): Action.ClickNode? {
+        if (now.secure || now.packageName != before.packageName || BrowserPolicy.skipReason(now) != null) return null
+        if (BrowserPolicy.urlNode(now)?.text != BrowserPolicy.urlNode(before)?.text) return null
+        if (messageFields(now).map { it.text!!.trim() } != r.texts) return null
+        val old = before.nodes.firstOrNull { it.id == r.click.nodeId } ?: return null
+        val label = labels(old, before)
+        val same = now.nodes.filter { it.clickable && it.visibleToUser && it.enabled && it.resourceId == old.resourceId && it.className == old.className && labels(it, now) == label }
+        return (same.singleOrNull() ?: same.singleOrNull { it.bounds == old.bounds })?.let { Action.ClickNode(it.id) }
     }
 
     /** Is the open chat the one the owner means? Null = yes. */
@@ -107,6 +146,11 @@ object SendGuard {
     private const val MAX_BUTTON_LABEL = 20
     private val POINT = Look.Refused("point", "NOT RUN: press the send button with click_node")
 
+    /** A point where nothing is listed. With an empty input field in sight it may be the floating "Paste", which has no node. */
+    private fun blind(a: Action, s: ScreenSnapshot) = Unlisted.at(a, s) && (messageFields(s).isNotEmpty() || s.nodes.none { it.editable && it.visibleToUser })
+
+    private val UNLISTED = Look.Refused("unlisted", "NOT RUN: nothing is listed at that point, look again and use click_node")
+
     private fun isSend(n: UiNode, s: ScreenSnapshot, filled: List<UiNode>): Boolean {
         if (n.editable) return false
         val label = labels(n, s).joinToString(" ")
@@ -151,9 +195,7 @@ object SendGuard {
         return n
     }
 
-    private fun hit(s: ScreenSnapshot, x: Int, y: Int): UiNode? = s.nodes
-        .filter { it.visibleToUser && it.clickable && x >= it.bounds.left && x < it.bounds.right && y >= it.bounds.top && y < it.bounds.bottom }
-        .minByOrNull { it.bounds.width.toLong() * it.bounds.height }
+    private fun hit(s: ScreenSnapshot, x: Int, y: Int): UiNode? = dev.contralto.core.rules.Covered.hit(s, x, y) { it.clickable }
 
     /** Texts of a control and of what is inside it, in order. */
     private fun labels(n: UiNode, s: ScreenSnapshot): List<String> {

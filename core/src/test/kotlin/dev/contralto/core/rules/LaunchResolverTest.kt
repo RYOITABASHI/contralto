@@ -76,6 +76,15 @@ class LaunchResolverTest {
         assertEquals(NotOpened(2), LaunchResolver.resolve("com.foo.bar", "カレンダーで予定を見て", two))
     }
 
+    @Test fun aNameThatIsNotInstalledSaysWhatIsLikeIt() {
+        val cal = AppEntry("Calendar", "com.simplemobiletools.calendar.pro"); val gallery = AppEntry("Gallery", "com.simplemobiletools.gallery.pro")
+        val note = LaunchResolver.similarNote("Simple Calendar Pro", listOf(youtube, gallery, cal, paypay))
+        assertTrue(note.startsWith(". Similar: Calendar = ${cal.packageName}"), note)
+        assertEquals("", LaunchResolver.similarNote("com.google.foo", apps))
+        assertEquals("", LaunchResolver.similarNote("PayPay Card", apps)) // never a payment app
+        assertEquals("", LaunchResolver.similarNote("設定", listOf(youtube)))
+    }
+
     @Test fun anAppAlreadyOpenIsNotOpenedAgainForAWrongName() =
         assertEquals(null, pkg("com.memo.app", "YouTubeで見た曲をメモして", opened = setOf(youtube.packageName)))
 

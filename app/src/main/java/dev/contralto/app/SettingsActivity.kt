@@ -99,12 +99,16 @@ class SettingsActivity : ContraltoActivity() {
             expandRow(this, getString(R.string.set_exec_place), {
                 getString(if (exec.defaultMode == ExecutionMode.BACKGROUND) R.string.set_exec_bg_short else R.string.set_exec_fg_short)
             }) { execEditor(exec) }
+            linkRow(this, getString(R.string.onb_shizuku_title), { "" }) { openPage(dev.contralto.app.onboarding.Step.SHIZUKU) }
             row(this, ui.switchRow(getString(R.string.cleanup_setting), exec.cleanupTasks) { exec.cleanupTasks = it })
             row(this, ui.switchRow(getString(R.string.goals_setting), settings.goals) { settings.goals = it })
             row(this, ui.switchRow(getString(R.string.readback_setting), settings.readBack) { settings.readBack = it })
             val ask = AskSettings(this@SettingsActivity)
             row(this, ui.switchRow(getString(R.string.ask_setting), ask.enabled) { ask.enabled = it })
             expandRow(this, getString(R.string.ask_apps), { askAppsValue(ask) }) { askEditor(ask) }
+            expandRow(this, getString(R.string.notice_row), {
+                getString(if (NoticeSettings.on(this@SettingsActivity)) R.string.assist_state_on else R.string.assist_state_off)
+            }) { noticeEditor() }
             val choices = AppChoices(this@SettingsActivity)
             lateinit var forget: TextView
             forget = actionRow(this, getString(R.string.forget_choices, choices.size)) {
@@ -128,9 +132,20 @@ class SettingsActivity : ContraltoActivity() {
 
         // 安全
         section(col, getString(R.string.set_group_safety)).apply {
-            expandRow(this, getString(R.string.set_protected), {
+            linkRow(this, getString(R.string.set_protected), {
                 getString(R.string.set_count_apps, exec.protectedApps.size)
-            }) { protectedEditor(exec) }
+            }) { openPage(dev.contralto.app.onboarding.Step.PROTECTED_APPS) }
+        }
+
+        // 起動のしかた
+        section(col, getString(R.string.assist_title)).apply {
+            expandRow(this, getString(R.string.assist_row), {
+                getString(if (AssistActivity.chosen(this@SettingsActivity)) R.string.assist_state_on else R.string.assist_state_off)
+            }) { editorColumn().apply {
+                add(note(getString(R.string.assist_body, getString(R.string.app_name))), top = 0)
+                add(ui.secondaryButton(getString(R.string.assist_choose)) { AssistActivity.openChoice(this@SettingsActivity) }, top = 8)
+                add(note(getString(R.string.assist_galaxy)), top = 8)
+            } }
         }
 
         // その他
@@ -158,6 +173,7 @@ class SettingsActivity : ContraltoActivity() {
     override fun onResume() {
         super.onResume()
         chatGpt.onResume()
+        onNoticeAccess?.invoke()
         phraseEditorColumn?.let { fillPhraseEditor(it) } // a phrase may have been registered meanwhile
         refreshValues()
         if (::shizukuStatus.isInitialized) refreshShizuku()
@@ -267,6 +283,11 @@ class SettingsActivity : ContraltoActivity() {
         return t
     }
 
+    /** One of the setup's optional pages. */
+    private fun openPage(page: dev.contralto.app.onboarding.Step) =
+        startActivity(Intent(this, dev.contralto.app.onboarding.OnboardingActivity::class.java)
+            .putExtra(dev.contralto.app.onboarding.OnboardingActivity.EXTRA_PAGE, page.name))
+
     private fun refreshValues() {
         for ((v, f) in values) { v.text = f(); valueColors[v]?.let { v.setTextColor(it()) } }
     }
@@ -304,6 +325,25 @@ class SettingsActivity : ContraltoActivity() {
     }
 
     private var onCalendarPermission: () -> Unit = {}
+
+    /** Reading notifications: what is read and what is not, the switch, then Android's own access. */
+    private fun noticeEditor(): View {
+        val col = editorColumn()
+        fun fill() {
+            col.removeAllViews()
+            col.add(note(getString(R.string.notice_note)), top = 0)
+            col.add(ui.switchRow(getString(R.string.notice_switch), NoticeSettings.wanted(this)) { on ->
+                NoticeSettings.want(this, on); fill(); refreshValues()
+            })
+            if (!NoticeSettings.wanted(this)) return
+            col.add(note(getString(if (NoticeSettings.allowed(this)) R.string.notice_allowed else R.string.notice_needs_access)))
+            col.add(ui.secondaryButton(getString(R.string.notice_access)) { NoticeSettings.openAccess(this) })
+        }
+        onNoticeAccess = { fill() }
+        fill()
+        return col
+    }
+    private var onNoticeAccess: (() -> Unit)? = null
 
     /** Reading the calendar without its app: the permission, then whose calendars. */
     private fun calendarDirect(a: AskSettings): View {
@@ -531,24 +571,6 @@ class SettingsActivity : ContraltoActivity() {
         add(shizukuStatus)
         add(ui.secondaryButton(getString(R.string.shizuku_request)) { ShizukuShell.requestPermission(); refreshShizuku() }, 12)
         refreshShizuku()
-    }
-
-    /** 「保護するアプリ」: Contralto never operates in or replaces these apps' windows (empty on a fresh install). */
-    private fun protectedEditor(exec: ExecutionSettings): View = editorColumn().apply {
-        add(note(getString(R.string.protected_apps_label)), 0)
-        val field = EditText(this@SettingsActivity).apply {
-            setText(dev.contralto.core.mode.ProtectedApps.format(exec.protectedApps).replace(",", ", "))
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE
-        }
-        add(field, 4)
-        val msg = note("")
-        add(ui.primaryButton(getString(R.string.save)) {
-            exec.protectedApps = dev.contralto.core.mode.ProtectedApps.parse(field.text.toString())
-            field.setText(dev.contralto.core.mode.ProtectedApps.format(exec.protectedApps).replace(",", ", "))
-            msg.text = getString(R.string.protected_apps_saved, exec.protectedApps.size)
-            refreshValues()
-        }, 12)
-        add(msg)
     }
 
     private fun sensName(s: dev.contralto.core.wake.WakeSensitivity) = getString(when (s) {

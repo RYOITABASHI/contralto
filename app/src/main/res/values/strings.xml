@@ -10,7 +10,7 @@
     <string name="lang_en" translatable="false">English</string>
     <string name="lang_zh" translatable="false">中文（简体）</string>
     <string name="a11y_label">Contralto (voice control)</string>
-    <string name="a11y_description">Contralto reads the screen and taps, scrolls and opens apps as you tell it by voice. Screen content never leaves the phone except to the AI server you set up (none by default) and, only if you switch ChatGPT on yourself in the settings, to OpenAI.</string>
+    <string name="a11y_description">Contralto reads the screen and taps, scrolls and opens apps as you tell it by voice. Screen content never leaves the phone except to the AI server you set up (none by default) and, only if you switch ChatGPT on yourself, to OpenAI.</string>
 
     <string name="open_a11y_settings">Open accessibility settings</string>
     <string name="licenses">Open source licenses</string>
@@ -26,8 +26,6 @@
     <string name="save">Save</string>
     <string name="save_refused">Not saved: only addresses on this phone, the home LAN or Tailscale are allowed</string>
     <string name="saved">Saved. Contralto talks only to these URLs. HTTP is allowed only to this phone, your LAN and Tailscale; on a LAN it is not encrypted.</string>
-    <string name="protected_apps_label">Protected apps (package names, comma-separated): Contralto never operates in or replaces their windows, and keeps a split screen with one of them as it is</string>
-    <string name="protected_apps_saved">Saved: %1$d protected apps</string>
     <string name="exec_place_label">Where to run (default). Say \"in the background\" or \"on screen\" first to switch for one command</string>
     <string name="exec_foreground">On screen (uses the screen you are on)</string>
     <string name="exec_background">In the background (virtual display, needs Shizuku; your screen stays as it is)</string>
@@ -84,7 +82,6 @@
     <string name="tts_saved">Saved. Used from the next reply; the replies themselves are sent only to this URL</string>
 
     <string name="status_none">(nothing run yet)</string>
-    <string name="status_total">total %1$s ms</string>
     <string name="chip_running">Contralto: running in the background</string>
     <string name="chip_screen">Background screen</string>
     <string name="stop_contralto">Stop Contralto</string>
@@ -128,7 +125,7 @@
     <string name="onb_rerun_note">You can run this setup again at any time from the settings screen.</string>
     <string name="onb_welcome_title">Welcome to %1$s</string>
     <string name="onb_welcome_body">%1$s operates your phone for you when you tell it what to do: it opens apps, taps, scrolls and types.</string>
-    <string name="onb_welcome_privacy">Privacy: what is on your screen stays on this phone, or goes only to an AI server you set up yourself (none by default). %1$s sends it to a cloud service only if you later switch ChatGPT on yourself in the settings. Speech is recognized and spoken on this phone only.</string>
+    <string name="onb_welcome_privacy">Privacy: what is on your screen stays on this phone, or goes only to an AI server you set up yourself (none by default). %1$s sends it to a cloud service only if you switch ChatGPT on yourself. Speech is recognized and spoken on this phone only.</string>
     <string name="onb_language_title">Language</string>
     <string name="onb_language_body">The language %1$s listens for and answers in. You can change it later in the settings.</string>
     <string name="onb_mic_title">Microphone</string>
@@ -140,13 +137,12 @@
     <string name="onb_denied_app_info">The permission was refused. To allow it now, open App info → Permissions.</string>
     <string name="onb_open_app_info">Open App info</string>
     <string name="onb_a11y_title">Accessibility: what it is used for</string>
-    <string name="onb_a11y_disclosure">%1$s uses Android\'s accessibility service to:\n• read the text and the layout of buttons shown on the screen\n• tap, scroll, type and open apps for you, as you tell it\n• take a downscaled screenshot, only if you set up an AI server (next steps) with images on\n\nWhat it reads is used only on this phone and by the AI server you set up. To repeat a command faster, it saves on this phone the command, the names of the buttons it pressed and the text it typed. It also saves measurements (times, counts). It does not save the rest of the text on your screen.\nIt does not operate banking, payment, password manager or similar apps, nor protected screens such as password fields.</string>
+    <string name="onb_a11y_disclosure">%1$s uses Android\'s accessibility service to:\n• read the text and the layout of buttons shown on the screen\n• tap, scroll, type and open apps for you, as you tell it\n• take a downscaled screenshot, only if you switch ChatGPT on, or set up an AI server with images on (next steps)\n\nWhat it reads is used on this phone. It is sent only to an AI you choose yourself: to OpenAI if you switch ChatGPT on (your command, the text and a picture of the screen, and mail and calendar text when you ask about them), or to the AI server you set up. To repeat a command faster, it saves on this phone the command, the names of the buttons it pressed and the text it typed. It also saves measurements (times, counts). It does not save the rest of the text on your screen.\nIt does not operate banking, payment, password manager or similar apps, nor protected screens such as password fields.</string>
     <string name="onb_a11y_overlay">While it works, %1$s shows a STOP button at the edge of the screen. No other permission is needed for that.</string>
     <string name="onb_a11y_on">%1$s is on in Accessibility ✓</string>
     <string name="onb_a11y_off">%1$s is not on in Accessibility yet</string>
     <string name="onb_a11y_agree">Agree and open settings</string>
     <string name="onb_a11y_decline">Don\'t agree</string>
-    <string name="onb_a11y_restricted">If Android says the setting is restricted (apps installed outside an app store): open App info, tap ⋮ (top right) → Allow restricted settings, then turn %1$s on in Accessibility.</string>
     <string name="onb_a11y_declined_note">Without accessibility %1$s cannot operate anything. You can turn it on later from the settings screen.</string>
     <string name="onb_notif_title">Notifications</string>
     <string name="onb_notif_body">%1$s uses notifications only for its own status, for example when a command running in the background needs you.</string>
@@ -158,10 +154,9 @@
     <string name="onb_shizuku_not_installed">Shizuku is not installed</string>
     <string name="onb_shizuku_get">Get Shizuku (official site)</string>
     <string name="onb_shizuku_open">Open Shizuku</string>
-    <string name="onb_shizuku_no">Don\'t use it</string>
-    <string name="onb_ai_title">AI server</string>
-    <string name="onb_ai_body">Many commands (open an app or a settings page, go back, scroll, calculate, alarms…) work without any AI model. An AI server is used only for screens %1$s does not know. Cloud AI services are not supported.</string>
-    <string name="onb_ai_none">No AI server (built-in rules only)</string>
+    <string name="onb_ai_title">AI</string>
+    <string name="onb_ai_body">Simple commands (open an app or a settings page, go back, scroll, calculate…) work without any AI. For anything else, %1$s needs an AI that looks at the screen. Choose one; you can change it later in the settings.</string>
+    <string name="onb_ai_none">No AI (simple commands only)</string>
     <string name="onb_ai_server">My own AI server (home network / Tailscale)</string>
     <string name="onb_ai_none_note">Nothing on the screen leaves the phone unless you later switch ChatGPT on yourself in the settings. For a command it does not know, %1$s says so.</string>
     <string name="onb_ai_nodes_only">This phone has less than 12 GB of memory: screenshots are not sent to the on-device model (text and layout only).</string>
@@ -190,7 +185,7 @@
     <string name="onb_protected_body">%1$s never operates in or replaces the windows of the apps you pick, and keeps a split screen with one of them as it is. Pick apps you want to keep watching while %1$s works (none is needed).</string>
     <string name="onb_loading">Loading…</string>
     <string name="onb_launcher_title">Calling it from any app</string>
-    <string name="onb_launcher_button">Floating button: in %1$s\'s settings, open the icon screen and turn on the floating button. Tap it in any app to talk; tap again while it works to stop it.</string>
+    <string name="onb_launcher_button">Tap the floating button in any app to talk; tap it again while it works to stop it.</string>
     <string name="onb_launcher_tile">Quick Settings tile: tap the %1$s tile in the notification panel to talk; tap again while it works to stop it.</string>
     <string name="onb_tile_add">Add the tile</string>
     <string name="onb_tile_manual">To add it: open the notification panel fully, tap the pencil (edit) icon and drag the %1$s tile into place.</string>
@@ -203,8 +198,17 @@
     <string name="onb_done_title">All set</string>
     <string name="onb_state_yes">on</string>
     <string name="onb_state_no">off</string>
-    <string name="onb_done_summary">Accessibility: %1$s\nMicrophone: %2$s\nAI server: %3$s\nProtected apps: %4$d</string>
+    <string name="onb_done_summary">Accessibility: %1$s\nMicrophone: %2$s\nAI: %3$s</string>
     <string name="onb_done_try">Try it: tap 🎤 in %1$s and say \"Open settings\".</string>
+    <string name="onb_restricted_title">If Android blocks the switch (“Restricted setting”, for apps installed from a file):</string>
+    <string name="onb_restricted_1">Press “Agree and open settings” below, tap %1$s in the list even if it is grey (on some phones it is under “Installed apps”), and close the message.</string>
+    <string name="onb_restricted_2">Come back here and press “Open App info”. Tap ⋮ at the top right, then “Allow restricted settings”.</string>
+    <string name="onb_restricted_3">Come back here, press “Agree and open settings” again and turn %1$s on.</string>
+    <string name="onb_ai_chatgpt">My ChatGPT plan (sign in, no API key)</string>
+    <string name="onb_ai_choose">Choose one of the three, or press Later.</string>
+    <string name="onb_ai_chatgpt_not_on">ChatGPT is not on yet. Press “%1$s”, then turn on “%2$s”. To do it another time, press “%3$s”.</string>
+    <string name="onb_mode_chatgpt">your ChatGPT plan</string>
+    <string name="onb_close">Done</string>
     <string name="onb_finish">Open %1$s</string>
 
     <!-- Always-on wake word (dev.contralto.app.wake). %1$s in wake_title and %2$s in wake_intro_text: the app name; %1$s in wake_switch / wake_intro_text / wake_phrase_value*: the chosen wake phrase. -->
@@ -331,6 +335,10 @@
     <string name="set_collapsed">Collapsed</string>
     <string name="home_prompt">Talk to me</string>
     <string name="home_talk">Talk</string>
+    <string name="home_examples">For example, say or tap:</string>
+    <string name="home_example_1">Open settings</string>
+    <string name="home_example_2">How much battery is left?</string>
+    <string name="home_example_3">What is 12 times 8?</string>
     <string name="home_hint">Tap to talk</string>
     <string name="home_hint_wake">You can also say “%1$s”</string>
     <string name="home_ai_none">AI server: none (built-in rules only)</string>
@@ -409,4 +417,23 @@
     <string name="gpt_end_timeout">The sign-in took too long. Please try again.</string>
     <string name="gpt_end_port">Another app uses the port the sign-in needs (1455). Close it and try again.</string>
     <string name="gpt_end_no_browser">No browser was found to sign in with.</string>
+
+    <!-- Contralto as the digital assistant (AssistActivity). -->
+    <string name="assist_title">Start with the power button</string>
+    <string name="assist_row">Hold the power button to talk</string>
+    <string name="assist_body">Choose %1$s as the phone\'s digital assistant. Then holding the power button starts listening, in any app; holding it again stops. The assistant you use now (for example Gemini) no longer opens this way. You can change it back on the same page.</string>
+    <string name="assist_choose">Choose the assistant app</string>
+    <string name="assist_on">%1$s is the digital assistant ✓ Hold the power button to talk.</string>
+    <string name="assist_galaxy">If holding the button opens something else: on a Galaxy, Settings → Advanced features → Side button → Press and hold → Digital assistant. The names differ by phone.</string>
+    <string name="assist_state_on">On</string>
+    <string name="assist_state_off">Off</string>
+
+    <!-- Reading notifications (NoticeListener). -->
+    <string name="notice_other_app">Another app</string>
+    <string name="notice_row">Read my notifications aloud</string>
+    <string name="notice_note">When you ask (\"read my notifications\", \"what was that notification?\"), Contralto reads the newest ones aloud with a voice on this phone. It uses no AI, sends them nowhere and keeps nothing. It says nothing when a notification arrives.\n\nNot read, only counted: sign-in and verification messages and news about your money as far as they can be recognised, and banking, payment, authenticator and protected apps. While the phone is locked you hear only how many there are.\n\nPeople near you can hear it. Android\'s notification access lets an app see all notifications.</string>
+    <string name="notice_switch">Read notifications when I ask</string>
+    <string name="notice_allowed">Android has given the access ✓</string>
+    <string name="notice_needs_access">One more step: allow the notification access. If the switch is grey, open App info → ⋮ → Allow restricted settings first.</string>
+    <string name="notice_access">Open notification access</string>
 </resources>

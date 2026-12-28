@@ -38,5 +38,5 @@ object DoneCheck {
 
     /** Switches and selections change without a change of text. */
     private fun sameState(a: ScreenSnapshot, b: ScreenSnapshot): Boolean =
-        a.activityName == b.activityName && a.nodes.map { it.checked } == b.nodes.map { it.checked }
+        a.activityName == b.activityName && ResolverHints.sameChecks(a, b)
 }

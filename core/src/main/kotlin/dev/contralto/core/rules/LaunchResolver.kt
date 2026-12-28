@@ -1,6 +1,7 @@
 package dev.contralto.core.rules
 
 import dev.contralto.core.AppEntry
+import dev.contralto.core.collect.CollectPolicy
 import dev.contralto.core.safety.BlockedApps
 
 /**
@@ -51,6 +52,21 @@ object LaunchResolver {
         }
         return Result.NotOpened(if (byLabel.size > 1) byLabel.size else if (byCommand.size > 1) byCommand.size else 0)
     }
+
+    /**
+     * " Similar: Calendar = com.example.calendar.pro": what a name that is not installed may have meant, for the model to
+     * choose from; "" when nothing is like it. Never a money or sign-in app.
+     */
+    fun similarNote(name: String, apps: List<AppEntry>): String {
+        val words = CommandText.nfkc(name).lowercase().map { if (it.isLetterOrDigit()) it else ' ' }.joinToString("").split(' ').filter { it.length >= 3 && it !in COMMON }.distinct()
+        fun score(a: AppEntry): Int = (a.label.lowercase() to a.packageName.lowercase()).let { (l, p) -> words.sumOf { w -> (if (w in l) 2 else 0) + (if (w in p) 1 else 0) } }
+        return apps.filterNot { CollectPolicy.isMoneyOrAuth(it.packageName, it.label) }.map { it to score(it) }.filter { it.second > 0 }
+            .sortedByDescending { it.second }.take(MAX_SIMILAR).joinToString(", ") { (a, _) -> "${a.label.take(24)} = ${a.packageName}" }
+            .let { if (it.isEmpty()) "" else ". Similar: $it" }
+    }
+
+    private const val MAX_SIMILAR = 2
+    private val COMMON = setOf("com", "org", "net", "app", "apps", "android", "google", "samsung", "mobile")
 
     /** The installed apps called exactly [name]: none, one, or several that tie. */
     private fun exact(name: String, apps: List<AppEntry>): List<AppEntry> = when (val r = AppMatcher.match(name, apps)) {
