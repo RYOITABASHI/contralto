@@ -15,8 +15,12 @@ interface NavPhrases {
     val addStop: List<Regex>
     val startNavigation: Regex
     val eta: Regex
+    /** "Time left", 「あと何分」: about the arrival only while navigating; else it may be a timer or a film. */
+    val etaWhileNavigating: Regex
     val nextTurn: Regex
     val distance: Regex
+    /** "How far", 「何キロ」: about the way only while navigating; else it may be a run or a weight. */
+    val distanceWhileNavigating: Regex
     val route: Regex
     /** The command starts with "destination …": only [destination] can make it a destination change. */
     fun destinationLead(c: String): Boolean
@@ -54,11 +58,13 @@ object NavPhrasesEn : NavPhrases {
     )
     override val startNavigation = Regex("""^(?:start|begin|resume)\s+(?:the\s+)?(?:navigation|directions|guidance)$""", I)
     override val eta = Regex(
-        """\b(?:eta|arrival\s+time|when\s+(?:will|do|are)\s+(?:we|i)\s+(?:get\s+there|arrive)|what\s+time\s+(?:will|do)\s+(?:we|i)\s+(?:get\s+there|arrive)|how\s+(?:long|many\s+minutes)\s+(?:until|till|to\s+go|left|more)|time\s+(?:left|remaining))\b""",
+        """\b(?:eta|arrival\s+time|when\s+(?:will|do|are)\s+(?:we|i)\s+(?:get\s+there|arrive)|what\s+time\s+(?:will|do)\s+(?:we|i)\s+(?:get\s+there|arrive)|how\s+(?:long|many\s+minutes)\s+(?:until|till)\s+(?:we|i)\s+(?:get\s+there|arrive))\b""",
         I,
     )
+    override val etaWhileNavigating = Regex("""\b(?:how\s+(?:long|many\s+minutes)\s+(?:until|till|to\s+go|left|more)|time\s+(?:left|remaining))\b""", I)
     override val nextTurn = Regex("""\b(?:next\s+turn|where\s+do\s+i\s+turn|which\s+way\s+(?:next|do\s+i\s+go)|next\s+(?:direction|instruction))\b""", I)
-    override val distance = Regex("""\b(?:how\s+far|distance\s+(?:left|remaining|to\s+go)|how\s+many\s+(?:miles|kilometers|kilometres|km)\s+(?:left|to\s+go|more))\b""", I)
+    override val distance = Regex("""\b(?:how\s+far\s+(?:is\s+)?(?:left|to\s+go)|how\s+far\s+(?:do|have)\s+(?:we|i)\s+(?:have\s+|got\s+)?(?:left|to\s+go)|distance\s+(?:left|remaining|to\s+go)|how\s+many\s+(?:miles|kilometers|kilometres|km)\s+(?:left|to\s+go|more))\b""", I)
+    override val distanceWhileNavigating = Regex("""\bhow\s+far\b""", I)
     override val route = Regex("""\b(?:which\s+(?:road|route|way)\s+(?:are\s+we|am\s+i)\s+(?:taking|on)|what\s+route|tell\s+me\s+the\s+route|which\s+route)\b""", I)
     private val LEAD = Regex("""^(?:change|set|switch)\s+(?:the\s+)?destination\s+to\s+""", I)
     override fun destinationLead(c: String) = LEAD.containsMatchIn(c)
@@ -86,9 +92,11 @@ object NavPhrasesZh : NavPhrases {
         Regex("""^(?:顺路|顺便)(?:去|经过)(.+)$"""),
     )
     override val startNavigation = Regex("(?:开始|启动|开启)导航|导航开始")
-    override val eta = Regex("几点(?:到|能到|到达)|什么时候(?:到|能到|到达)|还要多久|还有多久|多久(?:到|能到)|到达时间|预计到达")
+    override val eta = Regex("几点(?:到|能到|到达)|什么时候(?:到|能到|到达)|多久(?:到|能到)|到达时间|预计到达")
+    override val etaWhileNavigating = Regex("还要多久|还有多久")
     override val nextTurn = Regex("下一个路口|在哪(?:里|儿)?(?:转弯|拐)|下一步(?:怎么走|往哪)|往哪(?:边|里)?拐")
     override val distance = Regex("还有多远|还剩多远|还有几公里|剩余距离|还有多少公里")
+    override val distanceWhileNavigating = Regex("多远|几公里|多少公里")
     override val route = Regex("走(?:哪条|什么)(?:路|路线)|(?:告诉我|说一下)路线|哪条路线")
     private val LEAD = Regex("^(?:把)?(?:目的地|终点)(?:改成|改为|设为|换成|更改为)")
     override fun destinationLead(c: String) = LEAD.containsMatchIn(c)

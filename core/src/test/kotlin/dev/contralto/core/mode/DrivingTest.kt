@@ -1,5 +1,6 @@
 package dev.contralto.core.mode
 
+import dev.contralto.core.i18n.Lang
 import dev.contralto.core.Action
 import dev.contralto.core.Bounds
 import dev.contralto.core.SafetyPolicy
@@ -13,6 +14,24 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class DrivingTest {
+    /** 12-28: "How far was my run?" was answered with "I couldn't read that from the navigation screen". */
+    @Test fun aDistanceOrATimeIsAboutTheWayOnlyWhileNavigating() {
+        for ((c, lang, nav) in listOf(
+            Triple("How far was my run?", Lang.EN, Nav.Distance), Triple("How much time left on the timer? Time left?", Lang.EN, Nav.Eta), Triple("How long until the oven is done?", Lang.EN, Nav.Eta),
+            Triple("今日は何キロ走った？", Lang.JA, Nav.Distance), Triple("タイマーはあと何分？", Lang.JA, Nav.Eta), Triple("充電はあとどれくらい？", Lang.JA, Nav.Distance),
+            Triple("我今天跑了几公里？", Lang.ZH, Nav.Distance), Triple("计时器还有多久？", Lang.ZH, Nav.Eta),
+        )) {
+            assertNull(Driving.parse(c, lang, navigating = { false }), c)
+            assertEquals(nav, Driving.parse(c, lang, navigating = { true }), c)
+        }
+        // Clear words for the rest of the way count anywhere.
+        for ((c, lang, nav) in listOf(
+            Triple("How far to go?", Lang.EN, Nav.Distance), Triple("How far do we have left?", Lang.EN, Nav.Distance), Triple("How long until we arrive?", Lang.EN, Nav.Eta), Triple("What's my ETA?", Lang.EN, Nav.Eta),
+            Triple("あと何キロ？", Lang.JA, Nav.Distance), Triple("残りの距離は？", Lang.JA, Nav.Distance), Triple("あと何分で着く？", Lang.JA, Nav.Eta),
+            Triple("还有多远？", Lang.ZH, Nav.Distance), Triple("还有几公里？", Lang.ZH, Nav.Distance), Triple("几点到？", Lang.ZH, Nav.Eta),
+        )) assertEquals(nav, Driving.parse(c, lang, navigating = { false }), c)
+    }
+
     @Test fun navigationCommands() {
         assertEquals(Nav.Eta, Driving.parse("あと何分で着く？"))
         assertEquals(Nav.Eta, Driving.parse("到着時刻を教えて"))

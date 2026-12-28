@@ -273,6 +273,7 @@ class ContraltoAccessibilityService : AccessibilityService() {
             chooser = Components.chooser(this, sp, ChoiceOverlay(this)) { orchestrator.stop() },
             rememberChoice = { spoken, pkg -> choices.remember(spoken, pkg) },
             readBackEnabled = { settings.readBack },
+            progressEnabled = { settings.progress },
             speakOnly = { text -> main.post { speaker?.speak(text) } },
             langOf = langs::decide,
             screenLocked = ::screenLocked,
@@ -581,6 +582,7 @@ class ContraltoAccessibilityService : AccessibilityService() {
     /** Tap on the badge / tile while busy: stop the command and any listening. */
     fun stopAll() {
         listener?.cancel(); listener = null
+        speaker?.stop()
         if (::orchestrator.isInitialized) orchestrator.stop()
         badge.hide()
         floating?.refresh()
@@ -595,6 +597,9 @@ class ContraltoAccessibilityService : AccessibilityService() {
     }
 
     fun busy(): Boolean = running || listener != null
+
+    /** The wake word would lead nowhere now: listening already, or a command (or its question) that takes no words. */
+    fun deaf(talkOver: Boolean): Boolean = listener != null || running && !(talkOver && orchestrator.hears())
 
     /** Wi-Fi / Bluetooth state from the system services (ACCESS_NETWORK_STATE / ACCESS_WIFI_STATE; no runtime grant). */
     private fun deviceStatus(q: dev.contralto.core.mode.DeviceStatus.Query): String? = runCatching {
@@ -663,10 +668,11 @@ class ContraltoAccessibilityService : AccessibilityService() {
     }
 
     /**
-     * The wake word was heard (dev.contralto.app.wake.WakeService): listen for one command unless Contralto is already busy.
-     * Unlike [toggleListening] it never stops a running command. Returns false when nothing was started.
+     * The wake word was heard (dev.contralto.app.wake.WakeService): listen for one command, or for words to the running one.
+     * Unlike [toggleListening] it never stops a running command. Returns false when nothing was started. Main thread.
      */
     fun listenFromWake(): Boolean {
+        if (running) return correctRunning()
         if (busy()) return false
         main.post { if (!busy()) startListening() }
         return true
@@ -689,8 +695,8 @@ class ContraltoAccessibilityService : AccessibilityService() {
         if (running) badge.show(state) else badge.hide()
     }
 
-    /** Contralto is reading something aloud (the wake word must not hear Contralto's own voice). */
-    fun speaking(): Boolean = speaker?.isSpeaking() == true
+    /** Contralto is reading something aloud that the wake word must not interrupt ([talkOver]: the owner lets it interrupt the rest). */
+    fun speaking(talkOver: Boolean): Boolean = speaker?.let { it.isSpeaking() && !(talkOver && it.talkOver) } == true
 
     private fun startListening() {
         if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
@@ -701,6 +707,7 @@ class ContraltoAccessibilityService : AccessibilityService() {
 
     /** One utterance: a new command, or ([correcting]) words for the running one, which is held until this ends. */
     private fun listen(correcting: Boolean, prefix: String = "") {
+        speaker?.stop() // the owner has the word; and the microphone must not hear Contralto
         val v = Components.voiceInput(this).also { listener = it; it.forCommand = true }
         badge.show(dev.contralto.core.mode.RunBadge.State.LISTENING)
         floating?.refresh()

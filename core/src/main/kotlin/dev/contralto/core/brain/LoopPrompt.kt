@@ -112,6 +112,8 @@ Messages and forms:
     fun taskText(req: BrainRequest, now: String?): String {
         val sb = StringBuilder()
         now?.let { sb.append("Now: ").append(it).append('\n') }
+        sb.append(BrainPrompt.earlier(req))
+        if (req.earlier.isNotEmpty()) sb.append("An answer that needs nothing but this talk has the source \"general\".\n")
         if (req.overall != null) {
             sb.append("Whole command (context): ").append(req.overall).append('\n')
             sb.append("Command (the part to do now): ").append(req.command).append('\n')

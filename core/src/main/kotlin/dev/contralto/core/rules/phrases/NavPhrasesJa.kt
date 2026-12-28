@@ -20,9 +20,11 @@ object NavPhrasesJa : NavPhrases {
     override val avoidVerb = Regex("避け|使わ|なし|回避")
     override val addStop = listOf(STOP, STOP2)
     override val startNavigation = Regex("ナビ(?:を)?(?:開始|始め|スタート)|案内(?:を)?(?:開始|始め)")
-    override val eta = Regex("(?:到着|着く|つく)(?:時刻|時間|のは)|到着は何時|何時に(?:着|つ)|あと何分|何分(?:で|くらい)?(?:着|つ)|到着予定")
+    override val eta = Regex("(?:到着|着く|つく)(?:時刻|時間|のは)|到着は何時|何時に(?:着|つ)|何分(?:で|くらい)?(?:着|つ)|到着予定")
+    override val etaWhileNavigating = Regex("あと何分")
     override val nextTurn = Regex("次(?:は|の)?(?:どこで|どっちに|曲がる|交差点|案内)|どこで曲が")
-    override val distance = Regex("あと何(?:キロ|km|メートル)|残り(?:の)?距離|あとどれくらい|何キロ")
+    override val distance = Regex("あと何(?:キロ|km|メートル)|残り(?:の)?距離")
+    override val distanceWhileNavigating = Regex("あとどれくらい|何キロ")
     override val route = Regex("どの(?:道|ルート)|ルート(?:を)?教えて|経路を教えて")
     override fun destinationLead(c: String) = c.startsWith("目的地を") || c.startsWith("行き先を")
     override val destination = DEST

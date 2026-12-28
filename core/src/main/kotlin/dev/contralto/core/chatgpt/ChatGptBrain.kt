@@ -75,7 +75,9 @@ class ChatGptBrain(
     private fun subject(r: BrainRequest): CloudPolicy.Subject {
         val bare = r.withoutScreen && r.screen.nodes.isEmpty() && r.screen.packageName.isEmpty() && r.screen.activityName == null && !r.screen.secure &&
             r.screenshotPng == null && r.lateScreenshot == null && r.memory.isEmpty() && r.historyResults.all { it.isBlank() } && r.seenPackages.isEmpty()
-        return if (bare) CloudPolicy.Subject.quoting(emptySet()) else CloudPolicy.Subject.screen(r.screen, r.seenPackages, r.visiblePackages)
+        // The talk before may quote the screens of its own time.
+        val before = r.earlier.flatMapTo(HashSet()) { it.seen }
+        return if (bare) CloudPolicy.Subject.quoting(before) else CloudPolicy.Subject.screen(r.screen, r.seenPackages + before, r.visiblePackages)
     }
 
     override suspend fun plan(request: PlanRequest): TaskPlan {

@@ -26,6 +26,11 @@ class WakeSettings internal constructor(private val prefs: SharedPreferences) {
         get() = prefs.getBoolean("screen_off", true)
         set(v) = prefs.edit().putBoolean("screen_off", v).apply()
 
+    /** The wake word also works while Contralto speaks or runs a command: it falls silent, holds still and listens. */
+    var talkOver: Boolean
+        get() = prefs.getBoolean("talk_over", true)
+        set(v) = prefs.edit().putBoolean("talk_over", v).apply()
+
     /**
      * 「呼び方」: a phrase id from wake_models.json; null = the phrase for Contralto's language. An id the spec no longer
      * has falls back to the language phrase ([dev.contralto.core.wake.WakeModelSpec.resolve]).

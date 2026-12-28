@@ -46,6 +46,7 @@
     <string name="ask_cal_all">All accounts</string>
     <string name="ask_cal_refused">Not allowed. You can change it in Android\'s settings for Contralto, under Permissions.</string>
     <string name="readback_setting">Read a remembered value aloud before a later app uses it</string>
+    <string name="progress_setting">Say what it is doing when a request takes long</string>
     <string name="cleanup_setting">Tidy up apps afterwards (keep one window per app Contralto opened, close duplicates; close them when memory is low)</string>
     <string name="forget_choices">Forget which app I chose for same-named apps (%1$d)</string>
     <string name="mic_start">🎤 Talk</string>
@@ -220,6 +221,7 @@
     <string name="wake_sens_normal">Normal</string>
     <string name="wake_sens_high">High (fewer misses)</string>
     <string name="wake_screen_off">Keep listening with the screen off</string>
+    <string name="wake_talk_over">Let the wake word interrupt while it speaks or works</string>
     <string name="wake_phrase">Wake phrase</string>
     <string name="wake_phrase_auto">Match the language (automatic)</string>
     <string name="wake_phrase_value">\"%1$s\"</string>
@@ -378,7 +380,7 @@
     <string name="gpt_state_ended">Sign in again</string>
     <string name="gpt_home_not_ready">ChatGPT plan: not answering now</string>
     <string name="gpt_about">Contralto can ask ChatGPT first, on your own ChatGPT plan. There is no extra charge from Contralto; requests count against your plan\'s limits. Your AI server stays as the fallback.</string>
-    <string name="gpt_what_is_sent">What goes to OpenAI: your command, the text and a picture of the screen Contralto works on, and for questions about mail and calendar the text of the mails and entries it reads. This includes messaging apps such as LINE and mail. Signing in alone does not switch it on: it is sent only while the "Use my ChatGPT plan first" switch is on, and you can switch it off at any time. Never sent: protected screens, and banking, payment, password and authenticator apps that Contralto recognizes. Those go to your AI server, if you have one.</string>
+    <string name="gpt_what_is_sent">What goes to OpenAI: your command, up to three commands and answers of the last three minutes, the text and a picture of the screen Contralto works on, and for questions about mail and calendar the text of the mails and entries it reads. This includes messaging apps such as LINE and mail. Signing in alone does not switch it on: it is sent only while the "Use my ChatGPT plan first" switch is on, and you can switch it off at any time. Never sent: protected screens, and banking, payment, password and authenticator apps that Contralto recognizes. Those go to your AI server, if you have one.</string>
     <string name="gpt_continue">Continue with ChatGPT</string>
     <string name="gpt_other_account">Use another account</string>
     <string name="gpt_waiting">Finish signing in in the browser. Contralto is waiting.</string>

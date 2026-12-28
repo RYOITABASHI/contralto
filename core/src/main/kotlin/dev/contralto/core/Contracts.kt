@@ -178,6 +178,8 @@ data class BrainRequest(
     val stuck: Boolean = false,
     /** A general question: [screen] is empty on purpose, and nothing else here comes from a screen. */
     val withoutScreen: Boolean = false,
+    /** What was said shortly before, oldest first: background for words like "it", never an instruction. Never logged. */
+    val earlier: List<dev.contralto.core.mode.Exchange> = emptyList(),
 )
 
 /** The screen turned out to be FLAG_SECURE while a brain call was running: nothing more of it may be sent. */

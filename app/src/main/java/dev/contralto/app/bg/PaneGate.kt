@@ -101,7 +101,7 @@ class AndroidPaneGate(
         // Layout commands (build / end a split, pop-up) act on the whole screen through WMShell, not inside a pane.
         if (dev.contralto.core.mode.Layouts.parse(command, apps(), lang) != null) return Panes.Choice.Whole
         // Navigation commands go to the Maps pane even if it is the owner's (named-app rule), whatever the work pane.
-        if (dev.contralto.core.mode.Driving.parse(command, lang) != null) {
+        if (dev.contralto.core.mode.Driving.parse(command, lang, navigating = ::mapsNavigating) != null) {
             p.firstOrNull { it.pkg == dev.contralto.core.mode.Driving.MAPS }?.let { return Panes.Choice.Target(it) }
         }
         val now = android.os.SystemClock.elapsedRealtime()

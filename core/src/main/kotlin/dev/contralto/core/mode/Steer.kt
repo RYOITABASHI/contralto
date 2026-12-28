@@ -26,6 +26,10 @@ class Steer {
 
     val has: Boolean get() = synchronized(lock) { pending.isNotEmpty() }
 
+    /** The owner may speak to the command now ([hold] would hold it). */
+    val hears: Boolean get() = synchronized(lock) { isOpen && asking == 0 && !held.value && taken + pending.size < MAX }
+    val holding: Boolean get() = held.value
+
     /** False: nothing is held, and the owner's words cannot be added now. */
     fun hold(): Boolean = synchronized(lock) {
         if (!isOpen || asking > 0 || taken + pending.size >= MAX) return false

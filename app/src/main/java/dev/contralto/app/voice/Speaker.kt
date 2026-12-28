@@ -92,6 +92,10 @@ class Speaker(context: Context, private val locale: Locale = Locale.JAPAN) {
             .filter { it.locale.language == locale.language && !it.isNetworkConnectionRequired && !it.features.orEmpty().contains("notInstalled") }
             .maxByOrNull { it.quality }
 
+    /** What is being read out may be interrupted by the wake word ([dev.contralto.core.wake.WakePolicy.mayTalkOver]). */
+    @Volatile var talkOver = false
+        private set
+
     /** Speaks [text], interrupting anything currently spoken. [prompt]: a question awaiting the owner's answer. */
     fun speak(text: String, prompt: Boolean = false) = speak(text, prompt, null)
 
@@ -107,6 +111,7 @@ class Speaker(context: Context, private val locale: Locale = Locale.JAPAN) {
             val muted = runCatching { a.isStreamMute(AudioManager.STREAM_MUSIC) }.getOrDefault(false)
             dev.contralto.core.mode.SilentCaption.plan(vol, muted, prompt)?.let { onSilent?.invoke(text, it) }
         }
+        talkOver = dev.contralto.core.wake.WakePolicy.mayTalkOver(text, prompt)
         cancelRemote() // a new utterance interrupts the remote one, like QUEUE_FLUSH does for the system voice
         val lang = wanted ?: voiceLang
         if (instead == null && speakRemote(text, lang)) return

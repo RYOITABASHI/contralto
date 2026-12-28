@@ -115,7 +115,7 @@ class Orchestrator(
     private val brainProvider: () -> Brain?,
     /** Null = no confirmation channel: Confirm verdicts are NOT executed. */
     confirmer: Confirmer?,
-    private val announcer: Announcer,
+    announcer: Announcer,
     private val metrics: Metrics,
     private val visionEnabled: () -> Boolean,
     /**
@@ -192,7 +192,12 @@ class Orchestrator(
     askOwner: (suspend (String) -> String?)? = null,
     /** Total time of a command worked on by a brain with [dev.contralto.core.LoopReply], waiting for the owner not counted. */
     private val guidedMs: Long = GuidedRun.MAX_MS,
+    /** Say what it is doing while a command takes long ([dev.contralto.core.mode.Progress]). */
+    private val progressEnabled: () -> Boolean = { true },
 ) {
+    /** When anything was last said or heard, or the command started: [dev.contralto.core.mode.Progress] speaks only into a silence. */
+    @Volatile private var quietSince = 0L
+    private val announcer = Announcer { text -> quietSince = clockMs(); announcer.say(text) }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val ids = AtomicLong(System.currentTimeMillis() % 1_000_000 * 1000)
     private val lock = Any()
@@ -213,9 +218,9 @@ class Orchestrator(
     private class Redirected : CancellationException("the owner added something")
 
     // Every question that listens for the owner's voice keeps [steer] off the microphone, and waits for it.
-    private val confirmer: Confirmer? = confirmer?.let { c -> Confirmer { q -> steer.asking { c.confirm(q) } } }
-    private val chooser: Chooser? = chooser?.let { c -> Chooser { q -> steer.asking { c.choose(q) } } }
-    private val askOwner: (suspend (String) -> String?)? = askOwner?.let { f -> { q -> steer.asking { f(q) } } }
+    private val confirmer: Confirmer? = confirmer?.let { c -> Confirmer { q -> steer.asking { c.confirm(q) }.also { quietSince = clockMs() } } }
+    private val chooser: Chooser? = chooser?.let { c -> Chooser { q -> steer.asking { c.choose(q) }.also { quietSince = clockMs() } } }
+    private val askOwner: (suspend (String) -> String?)? = askOwner?.let { f -> { q -> steer.asking { f(q) }.also { quietSince = clockMs() } } }
     private class Stopped : CancellationException("stopped by user")
     private class Outcome(val code: String, val message: String, val ok: Boolean = false)
 
@@ -227,7 +232,38 @@ class Orchestrator(
     /** Something was said during the running command (else a failure's message is said at its end). */
     @Volatile private var saidInCommand = false
 
-    private fun say(text: String) { saidInCommand = true; announcer.say(text) }
+    private fun say(text: String) { saidInCommand = true; lastSaid = text; announcer.say(text) }
+
+    // ---- the talk so far
+
+    private val talk = dev.contralto.core.mode.Talk(clockMs)
+    /** The last thing [say] said for the running command. */
+    @Volatile private var lastSaid: String? = null
+    /** What was said about this command must not be kept (mail, calendar, notifications). */
+    @Volatile private var unkept = false
+    /** The running command may mean something only together with the talk before: it uses no recipe and leaves none. */
+    @Volatile private var refersBack = false
+    @Volatile private var progress = dev.contralto.core.mode.Progress()
+
+    /** Keeps [command] and its answer for the next one. After anything private nothing at all is kept, so that no "it" means the wrong thing. */
+    private fun keepTalk(command: String, out: Outcome, trace: CommandTrace) {
+        val seen = trace.seen.toSet()
+        val labels = apps()
+        val secret = unkept || seen.any { p -> dev.contralto.core.chatgpt.CloudPolicy.refuseApp(p, labels.firstOrNull { it.packageName == p }?.label) != null }
+        if (secret) talk.clear()
+        else talk.add(dev.contralto.core.mode.Exchange(command, if (out.code == "stopped") m.stopped else lastSaid ?: out.message, seen))
+    }
+
+    /** A word on what is being done, when it has been silent for a while and the owner is not speaking. */
+    private fun sayProgress(a: Action) {
+        if (steer.holding || !runCatching { progressEnabled() }.getOrDefault(false)) return
+        val kind = progress.next(a, clockMs() - quietSince) ?: return
+        val app = (a as? Action.LaunchApp)?.let { l -> apps().firstOrNull { it.packageName == l.packageName }?.label }
+        announcer.say(dev.contralto.core.mode.Progress.words(kind, app, lang)) // not say(): the result is still spoken
+    }
+
+    /** The running command would take the owner's words now ([hold]). */
+    fun hears(): Boolean = synchronized(lock) { current }?.steer?.hears == true
 
     /** The running command was sent to the background and nothing was said about it yet. */
     @Volatile private var startUnsaid = false
@@ -293,6 +329,7 @@ class Orchestrator(
         // The language is known before the execution surface is entered: its notices (background, split) use it.
         return launch(cmd.length, if (locked) null else plan, cmdLang,
             answerWithoutScreen = { trace -> if (locked) null else deviceAnswer(cmd, trace) },
+            kept = cmd.takeIf { !locked && show == null && it.isNotBlank() },
         ) { trace, stop ->
             when {
                 locked -> { say(m.unlockToContinue); Outcome("locked", m.unlockToContinue) }
@@ -348,6 +385,8 @@ class Orchestrator(
     private fun launch(
         chars: Int, plan: SurfacePlan?, cmdLang: Lang? = null,
         answerWithoutScreen: ((CommandTrace) -> Outcome?)? = null,
+        /** The command's words, if the talk may go on from it. */
+        kept: String? = null,
         body: suspend (CommandTrace, AtomicBoolean) -> Outcome,
     ): Long = synchronized(lock) {
         val prev = current
@@ -365,6 +404,8 @@ class Orchestrator(
             val trace = CommandTrace(metrics, id, chars)
             if (cmdLang != null) { lang = cmdLang; CommandLang.current = cmdLang }
             saidInCommand = false
+            lastSaid = null; unkept = false; refersBack = false
+            quietSince = clockMs(); progress = dev.contralto.core.mode.Progress()
             steer = steering
             var out = Outcome("error", m.internalError)
             var work: Deferred<Outcome>? = null
@@ -409,6 +450,7 @@ class Orchestrator(
                     if (out.ok && !saidInCommand && surfaces?.inBackground == true)
                         say(out.message.takeUnless { it.isBlank() || it == m.done } ?: mm.doneInBackground)
                     guided = null
+                    if (kept != null) runCatching { keepTalk(kept, out, trace) }.onFailure { talk.clear() }
                     trace.finish(out.code)
                     runCatching { surfaces?.exit() }.onFailure { Log.w(TAG, "surface exit failed", it) }
                     onFinish(CommandResult(id, out.code, trace.tier, out.message, trace.totalMs(),
@@ -515,6 +557,7 @@ class Orchestrator(
             trace.tier = Tier.RULES.name
             val ok = notices.invoke(q, lang)
             saidInCommand = true
+            unkept = true
             return Outcome(if (ok) "answer" else "refused", if (ok) m.done else "", ok = ok)
         }
         // 0-. Spoken arithmetic (「12かける3は？」); 「電卓で…」 keeps the Calculator path.
@@ -536,6 +579,7 @@ class Orchestrator(
 
     private suspend fun runAsSaid(command: String, trace: CommandTrace, stop: AtomicBoolean): Outcome {
         DrivingContext.command = command
+        refersBack = dev.contralto.core.mode.Talk.refers(command) && talk.recent().isNotEmpty()
         val screen0 = snapshot(trace)
         checkStop(stop)
         if (screen0.packageName == dev.contralto.core.mode.Driving.MAPS) DrivingContext.navigating = dev.contralto.core.mode.Driving.isNavigating(screen0)
@@ -565,7 +609,8 @@ class Orchestrator(
             }
         }
 
-        val nav = dev.contralto.core.mode.Driving.parse(command, lang)
+        val nav = dev.contralto.core.mode.Driving.parse(command, lang,
+            navigating = { screen0.packageName == dev.contralto.core.mode.Driving.MAPS || navigationActive() })
         DrivingContext.confirmed = false
         if (nav != null && nav.readOnly) {
             trace.tier = Tier.RULES.name
@@ -641,7 +686,7 @@ class Orchestrator(
         //    new screen until there is no recipe (≤ MAX_BRAIN_STEPS steps).
         var screen = screen0
         val cached = trace.stage("cacheLookup", { r: List<Action>? -> mapOf("hit" to (if (r != null) 1 else 0)) }) {
-            cache.lookup(command, screen0)
+            if (refersBack) null else cache.lookup(command, screen0)
         }
         if (cached != null && cached.isNotEmpty()) {
             trace.tier = Tier.RECIPE_CACHE.name
@@ -751,6 +796,7 @@ class Orchestrator(
      */
     private suspend fun askMail(hook: AskHook, command: String, trace: CommandTrace, stop: AtomicBoolean, from: ScreenSnapshot? = null): Outcome? {
         trace.tier = "ASK"
+        unkept = true
         // Read-only by construction: its question is never handed to a loop that can act.
         steer.open = false
         val access = object : AskAccess {
@@ -1343,6 +1389,11 @@ class Orchestrator(
         val run = guided?.takeIf { it.cmdId == trace.cmdId }
             ?: GuidedRun(trace.cmdId, first, fresh = pre.isEmpty() && goal == null, guidedMs).also { guided = it }
         if (run.notes != null || run.asked.isNotEmpty()) screenIndependent = false
+        val earlier = if (goal == null) talk.recent() else emptyList()
+        // Its answers may quote those screens again, as if they had been read now (web addresses, the cloud, the next talk).
+        earlier.forEach { trace.seen += it.seen }
+        /** Numbers of the talk before were checked when they were said. Only for checking an answer: they are not the owner's words. */
+        val talkNumbers = earlier.flatMap { dev.contralto.core.safety.ClaimCheck.numbers(it.said) }.joinToString(" ")
         /** Answers of brains with the plain contract: their own limit, whoever else worked on the command. */
         var plain = 0
         /** [a] is not executed and the model is told why, at most [MAX_FEEDBACK] times per loop ([GuidedRun.MAX_FEEDBACK]); false: stop now. */
@@ -1453,7 +1504,7 @@ class Orchestrator(
                         seenPackages = if (screenIndependent) emptySet() else trace.seen.toSet(),
                         visiblePackages = if (screenIndependent) null else executor::visiblePackages,
                         notes = run.notes, asked = run.asked.toList(), stepsLeft = run.stepsLeft(trace),
-                        corrections = added.toList(), stuck = stuckNow, withoutScreen = screenIndependent))
+                        corrections = added.toList(), stuck = stuckNow, withoutScreen = screenIndependent, earlier = earlier))
                 }
             } catch (e: dev.contralto.core.SecureScreenException) {
                 return Outcome("secure_screen", m.secureScreen)
@@ -1600,7 +1651,7 @@ class Orchestrator(
             // A claim counts only when the screens support it.
             if (claim != null && (chosen is Action.Done || chosen is Action.Answer)) {
                 val done = chosen is Action.Done
-                val why = if (chosen is Action.Answer) dev.contralto.core.safety.ClaimCheck.answer(chosen.text, claim, run.seen, run.ownerWords(limitsOf))
+                val why = if (chosen is Action.Answer) dev.contralto.core.safety.ClaimCheck.answer(chosen.text, claim, run.seen, run.ownerWords(limitsOf) + "\n" + talkNumbers)
                     else dev.contralto.core.safety.ClaimCheck.done(claim, screen)
                 metrics.emit("claim") { put("cmd", trace.cmdId); put("step", step); put("done", if (done) 1 else 0); put("general", if (claim.general) 1 else 0); put("ok", if (why == null) 1 else 0) }
                 if (why != null) {
@@ -1621,7 +1672,7 @@ class Orchestrator(
                     say(lm.doneUnproven)
                     return Outcome("unverified", lm.doneUnproven)
                 }
-                if (chosen is Action.Answer && !pictured) dev.contralto.core.safety.ClaimCheck.unseenNumber(chosen.text, run.seen, run.ownerWords(limitsOf))?.let { n ->
+                if (chosen is Action.Answer && !pictured) dev.contralto.core.safety.ClaimCheck.unseenNumber(chosen.text, run.seen, run.ownerWords(limitsOf) + "\n" + talkNumbers)?.let { n ->
                     metrics.emit("claim") { put("cmd", trace.cmdId); put("step", step); put("done", 0); put("plain", 1); put("ok", 0) }
                     if (!run.answerRejected) { run.answerRejected = true; if (sendBack(chosen, "claim", "NOT ON SCREEN: ${n.take(14)}")) continue }
                     unseen = true
@@ -1649,7 +1700,7 @@ class Orchestrator(
                     // Only the direct path: a detour (a stretch that returns to the same screen) is cut out.
                     val endSig = ScreenSignature.of(screen)
                     val kept = RecipePath.direct(steps.map { ScreenSignature.of(it.first) }, endSig).map { steps[it] }
-                    if (kept.size > 1) multiStep.add(command, endSig)
+                    if (kept.size > 1 && !refersBack) multiStep.add(command, endSig)
                     for ((sc, act) in kept) recordRecipe(command, sc, listOf(act), trace)
                     return Outcome("ok", said, ok = true)
                 }
@@ -1780,6 +1831,7 @@ class Orchestrator(
                     if (takeAdded()) continue
                     val r = trace.stage("execute", { r: dev.contralto.core.ExecResult -> mapOf("ok" to (if (r.ok) 1 else 0), "settleMs" to executor.lastSettleMs) }) { executor.execute(press) }
                     run.did(a)
+                    if (r.ok) sayProgress(a)
                     lastFailed = !r.ok
                     trace.actions++
                     history += a
@@ -1910,6 +1962,7 @@ class Orchestrator(
     }
 
     private fun recordRecipe(command: String, screen: ScreenSnapshot, actions: List<Action>, trace: CommandTrace) {
+        if (refersBack) return
         val replayable = actions.filter { it !is Action.Done }
         if (replayable.isEmpty() || replayable.any { it is Action.Answer || it is Action.Refuse }) return
         // Off the critical path: the cache persists to disk.

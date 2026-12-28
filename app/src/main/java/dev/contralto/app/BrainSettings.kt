@@ -152,6 +152,11 @@ class BrainSettings(context: Context) {
         get() = prefs.getBoolean("readBack", true)
         set(v) = prefs.edit().putBoolean("readBack", v).apply()
 
+    /** Say what is being done while a command takes long ([dev.contralto.core.mode.Progress]). */
+    var progress: Boolean
+        get() = prefs.getBoolean("progress", true)
+        set(v) = prefs.edit().putBoolean("progress", v).apply()
+
     companion object {
         /** No brain until the owner sets one (release audit 1.1: never a built-in server address). */
         const val DEFAULT_BASE_URL = ""

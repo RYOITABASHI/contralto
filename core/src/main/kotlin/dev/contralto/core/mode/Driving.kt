@@ -30,8 +30,8 @@ object Driving {
         data object StopNavigation : Nav
     }
 
-    /** Null: not about navigation. [lang]: the command's language (its phrase table, [NavPhrases]). */
-    fun parse(command: String, lang: Lang = Lang.JA): Nav? {
+    /** Null: not about navigation. [lang]: the command's language (its phrase table, [NavPhrases]). [navigating]: guidance is on or Maps is in front; asked only for words that can mean something else. */
+    fun parse(command: String, lang: Lang = Lang.JA, navigating: () -> Boolean = { true }): Nav? {
         val t = NavPhrases.of(lang)
         val c = t.clean(command)
         return when {
@@ -39,9 +39,9 @@ object Driving {
             t.avoidWhat.containsMatchIn(c) && t.avoidVerb.containsMatchIn(c) -> Nav.AvoidTolls
             t.addStop.firstNotNullOfOrNull { it.find(c) } != null -> Nav.AddStop(t.addStop.firstNotNullOf { it.find(c) }.groupValues[1])
             t.startNavigation.containsMatchIn(c) -> Nav.StartNavigation
-            t.eta.containsMatchIn(c) -> Nav.Eta
+            t.eta.containsMatchIn(c) || (t.etaWhileNavigating.containsMatchIn(c) && navigating()) -> Nav.Eta
             t.nextTurn.containsMatchIn(c) -> Nav.NextTurn
-            t.distance.containsMatchIn(c) -> Nav.Distance
+            t.distance.containsMatchIn(c) || (t.distanceWhileNavigating.containsMatchIn(c) && navigating()) -> Nav.Distance
             t.route.containsMatchIn(c) -> Nav.Route
             t.destinationLead(c) -> t.destination.find(c)?.groupValues?.get(1)?.takeIf { it.length in 1..30 }
                 ?.let { Nav.SetDestination(t.place(it)) }

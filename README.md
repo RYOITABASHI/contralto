@@ -14,7 +14,7 @@ A model on the phone itself is experimental.
 The demo (66 s; [download it with sound](https://github.com/RYOITABASHI/contralto/releases/download/v0.1.0/contralto-demo.mp4), 4 MB): it starts a stopwatch, calculates on the screen, searches Google Maps
 in the background and then shows the result. The Maps search uses Shizuku and ChatGPT. Waits are sped up where marked.
 
-> **Status: early development (version 0.2.1).** Everything was developed and measured on one phone, a Galaxy Z Fold6
+> **Status: early development (version 0.3.0).** Everything was developed and measured on one phone, a Galaxy Z Fold6
 > with Android 17. Read [Known weaknesses](#known-weaknesses) before you rely on it.
 
 ## Getting started
@@ -70,6 +70,14 @@ With neither ChatGPT nor a server, Contralto says that it cannot do the command.
 Commands run on your visible screen. Say “in the background” to run one on an invisible virtual display instead (needs
 Shizuku); it stops if that display is unavailable. Say “show me” to bring its result to your screen.
 
+### Talking with it
+
+- It understands words like "it" or "and tomorrow?" from the last three commands and their answers, for three minutes. This needs a model.
+- When a command takes long, it says now and then what it is doing. You can turn that off.
+- Tap the floating button while it is speaking: it falls silent and listens. Hold the button while it is working to add something
+  or change the command; a tap stops it. With the wake word (see below) the wake phrase does the same without touching the phone.
+  A question that needs your yes or no cannot be interrupted this way.
+
 ### Other optional parts
 
 | Part | What it needs |
@@ -84,7 +92,7 @@ Shizuku); it stops if that display is unavailable. Say “show me” to bring it
 **Screen content.** Contralto reads the text and layout of the screen on the phone. No AI server is set by default, and
 then screen content is not sent to any AI server. With a server set, each model step sends:
 
-- your command and the steps done so far
+- your command and the steps done so far, and up to three commands of the last three minutes with what Contralto said about them
 - a list of up to 80 elements on the screen, including their text
 - a downscaled screenshot (512 px by default), unless you turn images off
 
@@ -115,6 +123,9 @@ destination goes to Google Maps.
 - which app you chose when several have the same name
 - measurements: times, counts and outcomes, without screen text, in at most two files of about 5 MB
 - if you record your own wake phrase: its text and a small detector trained from your voice, not the recordings
+
+The last commands and answers are kept in memory for three minutes, never stored. After a question about your mail, calendar or
+notifications, or a command that read a banking, payment or password app, all of them are dropped.
 
 There is no analytics, crash reporting or account in the app, other than the optional ChatGPT sign-in.
 

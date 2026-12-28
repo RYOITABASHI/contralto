@@ -156,8 +156,8 @@ class WakeService : Service() {
                 AudioManager.MODE_CALL_REDIRECT -> WakePolicy.AudioMode.CALL_REDIRECT
                 else -> WakePolicy.AudioMode.OTHER
             },
-            selfSpeaking = svc?.speaking() == true,
-            selfBusy = svc?.busy() == true,
+            selfSpeaking = svc?.speaking(settings.talkOver) == true,
+            selfBusy = svc?.deaf(settings.talkOver) == true,
             enrolling = enrolling,
             silenced = silenced,
             screenOn = power.isInteractive,

@@ -37,6 +37,7 @@
     <string name="ask_cal_all">所有账号</string>
     <string name="ask_cal_refused">未获允许。可在 Android 设置中 Contralto 的“权限”里更改。</string>
     <string name="readback_setting">跨应用的请求中，在使用记住的值之前先读出来</string>
+    <string name="progress_setting">耗时较长时说明当前进度</string>
     <string name="cleanup_setting">执行后整理应用（Contralto 打开的每个应用只保留一个窗口，关闭重复的；内存不足时关闭）</string>
     <string name="forget_choices">忘记同名应用的选择（%1$d 条）</string>
     <string name="mic_start">🎤 说话</string>
@@ -211,6 +212,7 @@
     <string name="wake_sens_normal">标准</string>
     <string name="wake_sens_high">高（漏听少）</string>
     <string name="wake_screen_off">熄屏时也保持待命</string>
+    <string name="wake_talk_over">说话或执行时也可用唤醒词打断</string>
     <string name="wake_phrase">唤醒词</string>
     <string name="wake_phrase_auto">跟随语言（自动）</string>
     <string name="wake_phrase_value">“%1$s”</string>
@@ -369,7 +371,7 @@
     <string name="gpt_state_ended">请重新登录</string>
     <string name="gpt_home_not_ready">ChatGPT 套餐：目前无法使用</string>
     <string name="gpt_about">Contralto 可以先用你自己的 ChatGPT 套餐询问 ChatGPT。Contralto 不另外收费，请求会计入你套餐的用量。你的 AI 服务器仍作为后备。</string>
-    <string name="gpt_what_is_sent">发送给 OpenAI 的内容：你说的指令、正在操作的画面的文字和图像；询问邮件和日程时，还有读取到的邮件正文和日程。也包括 LINE、邮件等消息应用的画面。仅登录不会开启：只有打开「优先使用我的 ChatGPT 套餐」开关时才会发送，随时可以关闭。不会发送：受保护的画面，以及 Contralto 能识别的银行、支付、密码和身份验证应用。这些内容会发送到你的 AI 服务器（如果已设置）。</string>
+    <string name="gpt_what_is_sent">发送给 OpenAI 的内容：你说的指令、最近三分钟内的指令和回答（最多三次）、正在操作的画面的文字和图像；询问邮件和日程时，还有读取到的邮件正文和日程。也包括 LINE、邮件等消息应用的画面。仅登录不会开启：只有打开「优先使用我的 ChatGPT 套餐」开关时才会发送，随时可以关闭。不会发送：受保护的画面，以及 Contralto 能识别的银行、支付、密码和身份验证应用。这些内容会发送到你的 AI 服务器（如果已设置）。</string>
     <string name="gpt_continue">使用 ChatGPT 继续</string>
     <string name="gpt_other_account">使用其他账号</string>
     <string name="gpt_waiting">请在浏览器中完成登录。Contralto 正在等待。</string>

@@ -720,4 +720,107 @@ class GuidedLoopTest {
             assertEquals(pressed, exec.executed.any { it is Action.Tap }, words)
         }
     }
+
+    // ---- the talk goes on
+
+    /** Several commands to one [Orchestrator]; [clock] is moved by the test. */
+    private inner class Talking(val exec: ScreenExecutor, val brain: Brain, val clock: () -> Long = { 0L }, ask: AskHook? = null, confirm: (Orchestrator) -> Boolean = { true }) {
+        val said = mutableListOf<String>(); val cache = FileRecipeCache(null)
+        @Volatile private var end = CompletableDeferred<CommandResult>()
+        lateinit var o: Orchestrator
+        val file = File(Files.createTempDirectory("contralto-talk").toFile(), "m.jsonl")
+        init {
+            o = Orchestrator(executor = exec, apps = { listOf(AppEntry("Chrome", chrome), AppEntry("トーク", chatApp), AppEntry("銀行", bank)) },
+                resolver = RuleResolver(), policy = DefaultSafetyPolicy(), cache = cache, brainProvider = { brain }, confirmer = Confirmer { confirm(o) },
+                announcer = { said += it }, metrics = Metrics(file), visionEnabled = { false },
+                multiStep = object : MultiStepCommands { override fun contains(command: String) = false; override fun add(command: String, endSignature: String?) {} },
+                onFinish = { end.complete(it) }, clockMs = clock, ask = ask)
+        }
+        fun say(c: String): CommandResult { end = CompletableDeferred(); o.submit(c); return runBlocking { withTimeout(20_000) { end.await() } } }
+    }
+
+    /** Recipes and metrics are written off the command's path. */
+    private fun <T : Any> later(f: () -> T?): T? { repeat(40) { f()?.let { return it }; Thread.sleep(25) }; return null }
+
+    @Test fun theNextCommandKnowsWhatWasSaid() {
+        var now = 0L
+        val brain = Script(answer("高さは108メートルです", general = true), answer("108 meters", general = true), answer("はい", general = true))
+        val t = Talking(Exec(home) { _, c -> c }, brain, { now })
+        t.say("みなとタワーの高さは？"); t.say("それを英語で言うと？")
+        assertTrue(brain.asked[0].earlier.isEmpty())
+        val e = brain.asked[1].earlier.single()
+        assertEquals("みなとタワーの高さは？", e.command); assertEquals("高さは108メートルです", e.said)
+        val log = later { t.file.takeIf { it.exists() }?.readText()?.takeIf { "command" in it } }
+        assertFalse(log == null || "108" in log)
+        now = 200_000
+        t.say("それは本当？")
+        assertTrue(brain.asked[2].earlier.isEmpty())
+    }
+
+    /** An answer about the talk before may repeat its numbers; one that was never said is still unproven. */
+    @Test fun numbersOfTheTalkBeforeCount() {
+        for ((n, ok) in listOf("108" to true, "634" to false)) {
+            val brain = Script(answer("高さは108メートルです", general = true), answer("${n}メートルです", "ホーム"))
+            val t = Talking(Exec(home) { _, c -> c }, brain)
+            t.say("みなとタワーの高さは？")
+            assertEquals(if (ok) "ok" else "unverified", t.say("それをもう一回言って").outcome, n)
+        }
+    }
+
+    @Test fun nothingOfABankIsKept() {
+        val brain = Script(answer("こんにちは", general = true), answer("残高です", "残高"), answer("はい", general = true))
+        val exec = Exec(home) { _, c -> c }
+        val t = Talking(exec, brain)
+        t.say("何て言えばいい？"); exec.cur = texts(bank, "残高")
+        t.say("この画面は何？"); exec.cur = home
+        t.say("それは本当？")
+        assertTrue(brain.asked.last().earlier.isEmpty())
+    }
+
+    @Test fun nothingOfTheMailIsKept() {
+        val hook = object : AskHook {
+            override fun takes(command: String, lang: dev.contralto.core.i18n.Lang) = "メール" in command
+            override suspend fun answer(command: String, lang: dev.contralto.core.i18n.Lang, access: AskAccess, sure: Boolean) = dev.contralto.core.ask.AskResult("予定です", dev.contralto.core.ask.AskEnd.values().first(), 1, 0, 0, emptyList())
+        }
+        val brain = Script(answer("こんにちは", general = true), answer("はい", general = true))
+        val t = Talking(Exec(home) { _, c -> c }, brain, ask = hook)
+        t.say("何て言えばいい？"); t.say("メールは何が来てる？"); t.say("それは本当？")
+        assertTrue(brain.asked.last().earlier.isEmpty())
+    }
+
+    /** 「それを開いて」 means something else next time: no recipe is kept for it. */
+    @Test fun aCommandThatRefersBackLeavesNoRecipe() {
+        fun kept(second: String): Boolean {
+            val exec = Exec(texts(chatApp, "A店", "B店")) { a, c -> if (a is Action.ClickNode) texts(chrome, "B店の詳細") else c }
+            val t = Talking(exec, Script(answer("B店です", "B店"), click("B店"), done("B店の詳細")))
+            t.say("おすすめはどの店？"); assertEquals("ok", t.say(second).outcome)
+            return later { t.cache.lookup(second, texts(chatApp, "A店", "B店")) } != null
+        }
+        assertFalse(kept("それの詳しいページを出して")); assertTrue(kept("B店の詳しいページを出して"))
+    }
+
+    @Test fun aLongCommandSaysWhatItDoesNow() {
+        var now = 0L
+        val pages = listOf("一", "二", "三", "四")
+        val exec = Exec(texts(chatApp, "一")) { a, c -> now += 8_000; if (a is Action.LaunchApp) texts(chrome, "x") else texts(chatApp, pages[(pages.indexOf(c.nodes[1].text) + 1) % 4]) }
+        val steps = arrayOf(act(Action.LaunchApp(chrome)), act(Action.Scroll(Direction.DOWN)), act(Action.Refuse("おわり")))
+        val t = Talking(exec, Script(*steps), { now })
+        t.say("何か面白いものを出して")
+        assertEquals(listOf("Chromeを開いています", "探しています", "おわり"), t.said)
+        val quick = Talking(Exec(texts(chatApp, "一")) { _, _ -> texts(chrome, "x") }, Script(*steps))
+        quick.say("何か面白いものを出して")
+        assertEquals(listOf("おわり"), quick.said)
+    }
+
+    /** The wake word interrupts work, never a question: its answer is heard by the question alone. */
+    @Test fun aQuestionCannotBeTalkedInto() {
+        var working: Boolean? = null; var asking: Boolean? = null; var held: Boolean? = null
+        lateinit var t: Talking
+        val exec = talk()
+        val brain = Script(click("田中 太郎"), { r -> working = t.o.hears(); type(text)(r) }, click("送信", to))
+        t = Talking(exec, brain, confirm = { o -> asking = o.hears(); held = o.hold(); false })
+        assertEquals("declined", t.say(tell).outcome)
+        assertEquals(listOf<Boolean?>(true, false, false), listOf(working, asking, held)); assertEquals(0, exec.sends())
+        assertFalse(t.o.hears())
+    }
 }

@@ -37,6 +37,7 @@
     <string name="ask_cal_all">すべてのアカウント</string>
     <string name="ask_cal_refused">許可されていません。Android の設定の Contralto の「権限」で変えられます。</string>
     <string name="readback_setting">複数のアプリにまたがる頼みごとで、覚えた値を使う前に読み上げる</string>
+    <string name="progress_setting">時間がかかるときに、途中経過を話す</string>
     <string name="cleanup_setting">実行後にアプリを片付ける（Contralto が開いたアプリは 1 つにつき 1 枚だけ残し、重複を閉じる。メモリが少ないときは閉じる）</string>
     <string name="forget_choices">同じ名前のアプリで選んだ答えを忘れる（%1$d 件）</string>
     <string name="mic_start">🎤 話しかける</string>
@@ -211,6 +212,7 @@
     <string name="wake_sens_normal">標準</string>
     <string name="wake_sens_high">敏感（聞き逃しが少ない）</string>
     <string name="wake_screen_off">画面オフでも聞く</string>
+    <string name="wake_talk_over">話している途中や作業中も、呼びかけで割り込める</string>
     <string name="wake_phrase">呼び方</string>
     <string name="wake_phrase_auto">言語に合わせる（自動）</string>
     <string name="wake_phrase_value">「%1$s」</string>
@@ -369,7 +371,7 @@
     <string name="gpt_state_ended">もう一度サインイン</string>
     <string name="gpt_home_not_ready">ChatGPTのプラン: 今は使えません</string>
     <string name="gpt_about">あなたのChatGPTプランで、まずChatGPTにたずねるようにできます。Contralto からの追加料金はありません。プランの利用枠を使います。AIサーバーは予備として残ります。</string>
-    <string name="gpt_what_is_sent">OpenAI に送るもの: 話した命令、操作している画面の文字と画像、メールや予定の質問では読み取ったメールの本文と予定。LINE やメールなど、メッセージのアプリの画面も含みます。サインインしただけではオンになりません。「ChatGPTのプランを先に使う」のスイッチを入れたときだけ送り、いつでもオフにできます。送らないもの: 保護された画面と、Contralto が見分けられる銀行・決済・パスワード・認証のアプリ。これらは、設定してあればAIサーバーに送ります。</string>
+    <string name="gpt_what_is_sent">OpenAI に送るもの: 話した命令、直前 3 分以内の命令と返事（最大 3 回）、操作している画面の文字と画像、メールや予定の質問では読み取ったメールの本文と予定。LINE やメールなど、メッセージのアプリの画面も含みます。サインインしただけではオンになりません。「ChatGPTのプランを先に使う」のスイッチを入れたときだけ送り、いつでもオフにできます。送らないもの: 保護された画面と、Contralto が見分けられる銀行・決済・パスワード・認証のアプリ。これらは、設定してあればAIサーバーに送ります。</string>
     <string name="gpt_continue">ChatGPT で続ける</string>
     <string name="gpt_other_account">別のアカウントを使う</string>
     <string name="gpt_waiting">ブラウザーでサインインを終えてください。Contralto が待っています。</string>

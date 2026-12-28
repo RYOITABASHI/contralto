@@ -82,7 +82,11 @@ class WakePolicyTest {
     @Test fun ringtoneIsNotACall() = assertEquals(State.Listening, WakePolicy.decide(Signals(audioMode = AudioMode.RINGTONE)))
 
     @Test fun ownVoiceAndBusy() {
-        assertEquals(State.Paused(Reason.SELF_SPEAKING), WakePolicy.decide(Signals(selfSpeaking = true, selfBusy = true)))
+        assertEquals(State.Paused(Reason.SELF_BUSY), WakePolicy.decide(Signals(selfSpeaking = true, selfBusy = true)))
+        assertEquals(State.Paused(Reason.SELF_SPEAKING), WakePolicy.decide(Signals(selfSpeaking = true)))
+        assertTrue(WakePolicy.mayTalkOver("明日は晴れです", prompt = false))
+        assertFalse(WakePolicy.mayTalkOver("送信しますか？", prompt = true))
+        assertFalse(WakePolicy.mayTalkOver("コントラルトの設定です", prompt = false))
         assertFalse(WakePolicy.releasesMic(Reason.SELF_SPEAKING))
         assertEquals(State.Paused(Reason.SELF_BUSY), WakePolicy.decide(Signals(selfBusy = true)))
         assertTrue(WakePolicy.releasesMic(Reason.SELF_BUSY))

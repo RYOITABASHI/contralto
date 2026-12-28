@@ -8,9 +8,9 @@ object WakePolicy {
     enum class Reason {
         /** Phone or VoIP call (AudioManager mode IN_CALL / IN_COMMUNICATION / CALL_SCREENING / CALL_REDIRECT). */
         CALL,
-        /** Contralto itself is speaking or playing its chime: never wake on its own voice. */
+        /** Contralto itself is speaking, and may not be talked over ([mayTalkOver]). */
         SELF_SPEAKING,
-        /** Contralto is listening for a command or running one (the wake recorder is released meanwhile). */
+        /** Contralto is listening, asking something, or running a command that takes no words (the wake recorder is released meanwhile). */
         SELF_BUSY,
         /** The owner is recording their own wake phrase: that screen needs the microphone, and must not wake Contralto. */
         ENROLLING,
@@ -52,12 +52,21 @@ object WakePolicy {
 
     const val LOW_BATTERY_PERCENT = 15
 
+    private val OWN_NAME = Regex("コントラルト|contralto|女低音", RegexOption.IGNORE_CASE)
+
+    /**
+     * May the wake word interrupt while [spoken] is read out? Not a question ([prompt]): it listens for its own answer. Nor
+     * words with the name in them: that would be Contralto waking itself.
+     */
+    fun mayTalkOver(spoken: String, prompt: Boolean): Boolean = !prompt && !OWN_NAME.containsMatchIn(spoken)
+
     fun decide(s: Signals): State {
         if (!s.driving && (s.powerSave || s.batteryPercent <= LOW_BATTERY_PERCENT)) return State.Stopped(Off.POWER_SAVE)
         val reason = when {
             s.audioMode in CALL_MODES -> Reason.CALL
-            s.selfSpeaking -> Reason.SELF_SPEAKING
+            // Before SPEAKING: a question is being read out, and the recognizer needs the microphone right after it.
             s.selfBusy -> Reason.SELF_BUSY
+            s.selfSpeaking -> Reason.SELF_SPEAKING
             s.enrolling -> Reason.ENROLLING
             s.silenced -> Reason.MIC_IN_USE
             s.protectedAppInFront -> Reason.PROTECTED_APP

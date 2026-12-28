@@ -111,7 +111,7 @@ class EnrollActivity : ContraltoActivity() {
         WakeService.releaseEnrollment(this)
     }
 
-    private fun busy() = ContraltoAccessibilityService.instance?.let { it.busy() || it.speaking() } == true
+    private fun busy() = ContraltoAccessibilityService.instance?.let { it.busy() || it.speaking(false) } == true
 
     private fun onUi(block: () -> Unit) = runOnUiThread { if (!isFinishing && !isDestroyed && session.phase != Phase.CLOSED) block() }
 

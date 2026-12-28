@@ -409,6 +409,19 @@ class OrchestratorTest {
         assertEquals(3, calls)
     }
 
+    /** "How far was my run?" is not about the way unless Maps is in front or guidance is on. */
+    @Test fun aDistanceQuestionGoesToTheBrainUnlessNavigating() {
+        fun ask(pkg: String): Pair<String, Int> {
+            var calls = 0
+            val brain = object : Brain { override suspend fun decide(request: BrainRequest): BrainResult { calls++; return BrainResult(Action.Answer("走りました"), "", latencyMs = 1) } }
+            val run = orchestrator(FakeExec(mutableListOf(screen("A", scrollable = false, pkg = pkg))), brain)
+            run.orch.submit("今日は何キロ走った？")
+            return await(run).outcome to calls
+        }
+        assertEquals("ok" to 1, ask("com.example.run"))
+        assertEquals("refused" to 0, ask(dev.contralto.core.mode.Driving.MAPS))
+    }
+
     @Test fun leadingAppIsLaunchedBeforeTheBrain() {
         val home = screen("A", scrollable = false, pkg = "com.example.launcher")
         val settings = screen("接続", "ディスプレイ", scrollable = false, pkg = "com.android.settings")

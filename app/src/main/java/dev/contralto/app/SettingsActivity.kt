@@ -103,6 +103,7 @@ class SettingsActivity : ContraltoActivity() {
             row(this, ui.switchRow(getString(R.string.cleanup_setting), exec.cleanupTasks) { exec.cleanupTasks = it })
             row(this, ui.switchRow(getString(R.string.goals_setting), settings.goals) { settings.goals = it })
             row(this, ui.switchRow(getString(R.string.readback_setting), settings.readBack) { settings.readBack = it })
+            row(this, ui.switchRow(getString(R.string.progress_setting), settings.progress) { settings.progress = it })
             val ask = AskSettings(this@SettingsActivity)
             row(this, ui.switchRow(getString(R.string.ask_setting), ask.enabled) { ask.enabled = it })
             expandRow(this, getString(R.string.ask_apps), { askAppsValue(ask) }) { askEditor(ask) }
@@ -124,6 +125,7 @@ class SettingsActivity : ContraltoActivity() {
             enrollRow = linkRow(this, getString(R.string.enroll_row), { enrollValue() }) { openEnroll() }
             expandRow(this, getString(R.string.wake_sensitivity), { sensName(wake.sensitivity) }) { sensitivityEditor() }
             row(this, ui.switchRow(getString(R.string.wake_screen_off), wake.listenWithScreenOff) { wake.listenWithScreenOff = it })
+            row(this, ui.switchRow(getString(R.string.wake_talk_over), wake.talkOver) { wake.talkOver = it })
             wakeStatus = ui.text("", 13f, Palette.INK2)
             row(this, FrameLayout(this@SettingsActivity).apply {
                 setPadding(ui.dp(16), ui.dp(12), ui.dp(16), ui.dp(12)); addView(wakeStatus)
