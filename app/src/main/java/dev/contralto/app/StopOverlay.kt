@@ -36,7 +36,7 @@ class StopOverlay(private val svc: AccessibilityService, private val onStop: () 
                 svc.getDrawable(R.drawable.ic_stop)?.mutate()?.apply { setTint(Color.WHITE); setBounds(0, 0, dp(18f), dp(18f)) }, null, null)
             background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(dev.contralto.app.ui.Palette.STOP) }
             elevation = dp(6f).toFloat()
-            contentDescription = svc.getString(R.string.stop_contralto)
+            contentDescription = svc.uiString(R.string.stop_contralto)
             setOnClickListener { onStop() }
         }
         val lp = WindowManager.LayoutParams(

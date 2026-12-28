@@ -31,6 +31,7 @@ import dev.contralto.app.ContraltoAccessibilityService
 import dev.contralto.app.LangSettings
 import dev.contralto.app.MainActivity
 import dev.contralto.app.R
+import dev.contralto.app.uiString
 import dev.contralto.core.wake.WakeGate
 import dev.contralto.core.wake.WakePipeline
 import dev.contralto.core.wake.WakePolicy
@@ -87,7 +88,7 @@ class WakeService : Service() {
         }
         ensureChannel(this)
         try {
-            startForeground(NOTIF_ID, notification(getString(R.string.wake_notif_starting)),
+            startForeground(NOTIF_ID, notification(uiString(R.string.wake_notif_starting)),
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
             foreground = true
         } catch (e: Exception) { // ForegroundServiceStartNotAllowedException / SecurityException (no while-in-use)
@@ -124,7 +125,7 @@ class WakeService : Service() {
                 Log.w(TAG, "detector unavailable: ${r.why} ${r.detail}")
                 lastUnavailable = r.why
                 running = false
-                notifyText(getString(R.string.wake_notif_unavailable))
+                notifyText(uiString(R.string.wake_notif_unavailable))
                 main.postDelayed(stopLater, 5_000)
                 return
             }
@@ -282,16 +283,16 @@ class WakeService : Service() {
     private fun publish(state: WakePolicy.State) {
         lastState = state
         val text = when (state) {
-            WakePolicy.State.Listening -> getString(R.string.wake_notif_listening, phraseText)
+            WakePolicy.State.Listening -> uiString(R.string.wake_notif_listening, phraseText)
             is WakePolicy.State.Paused -> when (state.reason) {
-                WakePolicy.Reason.CALL -> getString(R.string.wake_notif_paused_call)
-                WakePolicy.Reason.MIC_IN_USE -> getString(R.string.wake_notif_paused_mic)
-                WakePolicy.Reason.SCREEN_OFF -> getString(R.string.wake_notif_paused_screen)
-                WakePolicy.Reason.ENROLLING -> getString(R.string.wake_notif_paused_enroll)
+                WakePolicy.Reason.CALL -> uiString(R.string.wake_notif_paused_call)
+                WakePolicy.Reason.MIC_IN_USE -> uiString(R.string.wake_notif_paused_mic)
+                WakePolicy.Reason.SCREEN_OFF -> uiString(R.string.wake_notif_paused_screen)
+                WakePolicy.Reason.ENROLLING -> uiString(R.string.wake_notif_paused_enroll)
                 WakePolicy.Reason.SELF_BUSY, WakePolicy.Reason.SELF_SPEAKING, WakePolicy.Reason.PROTECTED_APP ->
-                    getString(R.string.wake_notif_listening, phraseText) // short pauses: keep the text calm
+                    uiString(R.string.wake_notif_listening, phraseText) // short pauses: keep the text calm
             }
-            is WakePolicy.State.Stopped -> getString(R.string.wake_battery_saver_off)
+            is WakePolicy.State.Stopped -> uiString(R.string.wake_battery_saver_off)
         }
         main.post { notifyText(text) }
     }
@@ -307,11 +308,11 @@ class WakeService : Service() {
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         return Notification.Builder(this, CHANNEL)
             .setSmallIcon(R.drawable.ic_stat_contralto).setColor(0xFFD2AE6A.toInt())
-            .setContentTitle(getString(R.string.wake_title, getString(R.string.app_name)))
+            .setContentTitle(uiString(R.string.wake_title, uiString(R.string.app_name)))
             .setContentText(text)
             .setOngoing(true)
             .setContentIntent(open)
-            .addAction(Notification.Action.Builder(null, getString(R.string.wake_notif_stop), stop).build())
+            .addAction(Notification.Action.Builder(null, uiString(R.string.wake_notif_stop), stop).build())
             .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE)
             .build()
     }
@@ -320,8 +321,8 @@ class WakeService : Service() {
         WakeSettings(this).enabled = false
         getSystemService(NotificationManager::class.java).notify(ASK_ID,
             Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_stat_contralto).setColor(0xFFD2AE6A.toInt())
-                .setContentTitle(getString(R.string.wake_title, getString(R.string.app_name)))
-                .setContentText(getString(R.string.wake_battery_saver_off)).setAutoCancel(true).build())
+                .setContentTitle(uiString(R.string.wake_title, uiString(R.string.app_name)))
+                .setContentText(uiString(R.string.wake_battery_saver_off)).setAutoCancel(true).build())
         stopSelf()
     }
 
@@ -398,7 +399,7 @@ class WakeService : Service() {
         private fun ensureChannel(context: Context) {
             val nm = context.getSystemService(NotificationManager::class.java)
             if (nm.getNotificationChannel(CHANNEL) == null) {
-                nm.createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.wake_channel),
+                nm.createNotificationChannel(NotificationChannel(CHANNEL, context.uiString(R.string.wake_channel),
                     NotificationManager.IMPORTANCE_LOW))
             }
         }
@@ -408,14 +409,14 @@ class WakeService : Service() {
             val start = PendingIntent.getForegroundService(context, 2,
                 Intent(context, WakeService::class.java).setAction(ACTION_START),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-            val app = context.getString(R.string.app_name)
+            val app = context.uiString(R.string.app_name)
             context.getSystemService(NotificationManager::class.java).notify(ASK_ID,
                 Notification.Builder(context, CHANNEL)
                     .setSmallIcon(R.drawable.ic_stat_contralto).setColor(0xFFD2AE6A.toInt())
-                    .setContentTitle(context.getString(R.string.wake_title, app))
-                    .setContentText(context.getString(R.string.wake_ask_start))
+                    .setContentTitle(context.uiString(R.string.wake_title, app))
+                    .setContentText(context.uiString(R.string.wake_ask_start))
                     .setAutoCancel(true)
-                    .addAction(Notification.Action.Builder(null, context.getString(R.string.wake_ask_start_button), start).build())
+                    .addAction(Notification.Action.Builder(null, context.uiString(R.string.wake_ask_start_button), start).build())
                     .build())
         }
     }

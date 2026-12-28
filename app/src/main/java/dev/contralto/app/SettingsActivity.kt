@@ -69,6 +69,7 @@ class SettingsActivity : ContraltoActivity() {
         // 言語・声・見た目
         section(col, getString(R.string.set_group_general)).apply {
             expandRow(this, getString(R.string.set_language), { langName(langs.setting) }) { languageEditor() }
+                .also { if (savedInstanceState?.getBoolean(STATE_LANG_OPEN) == true) it.performClick() }
             expandRow(this, getString(R.string.tts_engine_label), {
                 getString(if (tts.engine == TtsSettings.Engine.REMOTE) R.string.set_voice_remote else R.string.set_voice_system)
             }) { ttsEditor(tts) }
@@ -188,6 +189,14 @@ class SettingsActivity : ContraltoActivity() {
         chatGpt.onDestroy()
         speechModels?.close()
         super.onDestroy()
+    }
+
+    /** Set while the screen is built again in the language just chosen: the language row opens again. */
+    private var langChanged = false
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean(STATE_LANG_OPEN, langChanged)
     }
 
     override fun onPause() {
@@ -410,8 +419,8 @@ class SettingsActivity : ContraltoActivity() {
             check(buttons.getValue(langs.setting).id)
             setOnCheckedChangeListener { _, checked ->
                 langs.setting = buttons.entries.first { it.value.id == checked }.key
-                runVoiceDiagnostics()
-                refreshValues()
+                langChanged = true
+                recreate() // the texts of this screen change too
             }
         })
         add(note(getString(R.string.lang_voice_note)))
@@ -772,6 +781,7 @@ class SettingsActivity : ContraltoActivity() {
         private const val REQ_WAKE = 2
         private const val REQ_WAKE_NOTIF = 3
         private const val REQ_CALENDAR = 4
+        private const val STATE_LANG_OPEN = "langOpen"
         internal val LICENSE_FILES = listOf("NOTICE.txt", "Apache-2.0.txt", "MIT-Shizuku-API.txt", "OFL-CormorantGaramond.txt")
     }
 }

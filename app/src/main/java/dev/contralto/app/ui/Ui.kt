@@ -254,10 +254,19 @@ class StartedScreens {
 /**
  * Base of Contralto's activities: tells [AppVisibility] when one is in front, and switches the launcher icon once the owner
  * has left: Android closes a task whose launcher alias is disabled, so doing it earlier throws the owner to the home screen.
+ * The texts follow the language setting; a screen built in another language is built again when it comes back.
  */
 abstract class ContraltoActivity : Activity() {
     protected val ui by lazy { Ui(this) }
-    override fun onStart() { super.onStart(); screens.started() }
+    private var shownIn: dev.contralto.core.i18n.LangSetting? = null
+    override fun attachBaseContext(base: android.content.Context) {
+        shownIn = dev.contralto.app.LangSettings(base).setting
+        super.attachBaseContext(dev.contralto.app.LangSettings.localized(base))
+    }
+    override fun onStart() {
+        super.onStart(); screens.started()
+        if (shownIn != dev.contralto.app.LangSettings(this).setting) recreate()
+    }
     override fun onStop() {
         super.onStop()
         if (!screens.stopped(isChangingConfigurations)) return

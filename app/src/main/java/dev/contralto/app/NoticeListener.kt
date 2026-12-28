@@ -43,7 +43,7 @@ class NoticeListener : NotificationListenerService() {
                 val text = s(Notification.EXTRA_TEXT).ifEmpty { s(Notification.EXTRA_BIG_TEXT) }
                 if (title.isEmpty() && text.isEmpty()) return@mapNotNull null
                 val label = runCatching { pm.getApplicationLabel(pm.getApplicationInfo(sbn.packageName, 0)).toString() }.getOrNull()
-                Notice(sbn.packageName, label ?: x.getString("android.substName") ?: c.getString(R.string.notice_other_app), title, text, sbn.postTime,
+                Notice(sbn.packageName, label ?: x.getString("android.substName") ?: c.uiString(R.string.notice_other_app), title, text, sbn.postTime,
                     closed = CollectPolicy.isMoneyOrAuth(sbn.packageName, label) || sbn.packageName in protectedApps || n.visibility == Notification.VISIBILITY_SECRET)
             }
         }

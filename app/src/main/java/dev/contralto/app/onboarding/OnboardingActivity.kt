@@ -265,7 +265,10 @@ class OnboardingActivity : dev.contralto.app.ui.ContraltoActivity() {
         col.addView(RadioGroup(this).apply {
             buttons.values.forEach { addView(it) }
             check(buttons.getValue(langs.setting).id)
-            setOnCheckedChangeListener { _, checked -> langs.setting = buttons.entries.first { it.value.id == checked }.key }
+            setOnCheckedChangeListener { _, checked ->
+                langs.setting = buttons.entries.first { it.value.id == checked }.key
+                recreate() // the texts of the setup change too
+            }
         })
         nav(col, skip = false)
     }

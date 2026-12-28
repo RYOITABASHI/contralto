@@ -51,7 +51,7 @@
     <string name="enable_a11y_first">先にユーザー補助で Contralto を有効にしてください</string>
     <string name="last_result">前回の結果</string>
     <string name="voice_diag">音声の診断</string>
-    <string name="language_label">Contralto の言語（聞き取る言葉・答える言葉）。かなを含む声は日本語、英字だけの声は英語として扱います</string>
+    <string name="language_label">Contralto の言語（聞き取る言葉・答える言葉・画面の表示）。かなを含む声は日本語、英字だけの声は英語として扱います</string>
     <string name="lang_auto">端末の言語に合わせる（未対応の言語なら英語）</string>
     <string name="lang_voice_note">聞き取りは次の 🎤 から、読み上げの声は Contralto の再接続（ユーザー補助のオフ→オン）後に切り替わります。端末内の音声だけを使います</string>
     <string name="speech_title">聞き取り用の言語データ</string>
@@ -119,7 +119,7 @@
     <string name="onb_welcome_body">%1$s は、話しかけるとスマホを代わりに操作するアプリです。アプリを開く、タップ、スクロール、文字入力を行います。</string>
     <string name="onb_welcome_privacy">プライバシー: 画面の内容はこの端末の中だけで使います。送るのは、あなたが自分で設定したAIサーバー（初期設定ではなし）だけです。%1$s がクラウドのサービスに送るのは、あなたが ChatGPT を自分でオンにしたときだけです。音声の認識と読み上げも端末内だけで行います。</string>
     <string name="onb_language_title">言語</string>
-    <string name="onb_language_body">%1$s が聞き取り、答える言語です。あとで設定画面から変えられます。</string>
+    <string name="onb_language_body">%1$s が聞き取り、答え、画面に表示する言語です。あとで設定画面から変えられます。</string>
     <string name="onb_mic_title">マイク</string>
     <string name="onb_mic_body">%1$s がマイクを使うのは、🎤・タイル・浮かぶボタンを押すか、ウェイクワードで話しかけたときと、「送信しますか？」などと聞いたときだけです。認識は端末内で行い、音声は保存も送信もしません。</string>
     <string name="onb_mic_granted">マイク: 許可済み ✓</string>

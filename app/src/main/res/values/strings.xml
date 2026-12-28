@@ -60,7 +60,7 @@
     <string name="enable_a11y_first">Turn Contralto on in Accessibility first</string>
     <string name="last_result">Last result</string>
     <string name="voice_diag">Voice diagnostics</string>
-    <string name="language_label">Contralto\'s language (what it listens for and answers in). Speech with kana is treated as Japanese, Latin letters only as English</string>
+    <string name="language_label">Contralto\'s language (what it listens for, answers in and shows on its screens). Speech with kana is treated as Japanese, Latin letters only as English</string>
     <string name="lang_auto">Follow the device language (English if not supported)</string>
     <string name="lang_voice_note">Listening switches from the next 🎤; the reading voice after Contralto reconnects (turn it off and on in Accessibility). Only on-device speech is used</string>
     <string name="speech_title">Speech data for listening</string>
@@ -128,7 +128,7 @@
     <string name="onb_welcome_body">%1$s operates your phone for you when you tell it what to do: it opens apps, taps, scrolls and types.</string>
     <string name="onb_welcome_privacy">Privacy: what is on your screen stays on this phone, or goes only to an AI server you set up yourself (none by default). %1$s sends it to a cloud service only if you switch ChatGPT on yourself. Speech is recognized and spoken on this phone only.</string>
     <string name="onb_language_title">Language</string>
-    <string name="onb_language_body">The language %1$s listens for and answers in. You can change it later in the settings.</string>
+    <string name="onb_language_body">The language %1$s listens for, answers in and shows on its screens. You can change it later in the settings.</string>
     <string name="onb_mic_title">Microphone</string>
     <string name="onb_mic_body">%1$s uses the microphone only while you talk to it (after you tap 🎤, the tile or the floating button, or say the wake word) and when it asks you something such as \"Send it?\". Speech is recognized on this phone; the audio is never saved or sent.</string>
     <string name="onb_mic_granted">Microphone: allowed ✓</string>

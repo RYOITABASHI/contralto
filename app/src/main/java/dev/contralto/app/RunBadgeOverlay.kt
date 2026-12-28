@@ -58,7 +58,7 @@ class RunBadgeOverlay(
         val v = view ?: add() ?: return
         v.color = look.color.toInt()
         v.blinkMs = if (look.blinks) RunBadge.blinkHalfPeriodMs(animatorScale()) else null
-        v.contentDescription = svc.getString(if (s == RunBadge.State.LISTENING) R.string.badge_listening else R.string.badge_running)
+        v.contentDescription = svc.uiString(if (s == RunBadge.State.LISTENING) R.string.badge_listening else R.string.badge_running)
         v.restart()
     }
 

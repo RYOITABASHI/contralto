@@ -1,5 +1,6 @@
 package dev.contralto.app.bg
 
+import dev.contralto.app.uiString
 import android.accessibilityservice.AccessibilityService
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -42,11 +43,11 @@ class BackgroundChip(
         }
         val iv = ImageView(svc).apply {
             scaleType = ImageView.ScaleType.FIT_CENTER
-            contentDescription = svc.getString(dev.contralto.app.R.string.chip_screen)
+            contentDescription = svc.uiString(dev.contralto.app.R.string.chip_screen)
         }
         box.addView(iv, LinearLayout.LayoutParams(dp(40f), dp(46f)).apply { marginEnd = dp(8f) })
         box.addView(TextView(svc).apply {
-            text = svc.getString(dev.contralto.app.R.string.chip_running)
+            text = svc.uiString(dev.contralto.app.R.string.chip_running)
             setTextColor(dev.contralto.app.ui.Palette.IVORY)
             textSize = 13f
         })
@@ -58,7 +59,7 @@ class BackgroundChip(
             minHeight = dp(48f); gravity = Gravity.CENTER
             typeface = android.graphics.Typeface.create(android.graphics.Typeface.DEFAULT, 700, false)
             background = GradientDrawable().apply { setColor(dev.contralto.app.ui.Palette.STOP); cornerRadius = dp(24f).toFloat() }
-            contentDescription = svc.getString(dev.contralto.app.R.string.stop_contralto)
+            contentDescription = svc.uiString(dev.contralto.app.R.string.stop_contralto)
             setOnClickListener { onStop() }
         }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginStart = dp(8f) })
         val lp = WindowManager.LayoutParams(

@@ -135,7 +135,7 @@ class FloatingButton(
             g.setImageResource(R.drawable.ic_stop)
             g.imageTintList = ColorStateList.valueOf(Palette.WHITE)
             v.alpha = 1f
-            v.contentDescription = svc.getString(R.string.stop_or_add)
+            v.contentDescription = svc.uiString(R.string.stop_or_add)
         } else {
             v.background = GradientDrawable().apply {
                 shape = GradientDrawable.OVAL; setColor(IconAssets.background(choice.colorway))
@@ -145,7 +145,7 @@ class FloatingButton(
             g.setImageResource(IconAssets.glyphRes(choice.glyph))
             g.imageTintList = ColorStateList.valueOf(IconAssets.foreground(choice.colorway))
             v.alpha = s.floatAlpha.value
-            v.contentDescription = svc.getString(R.string.floating_talk)
+            v.contentDescription = svc.uiString(R.string.floating_talk)
         }
     }
 

@@ -29,7 +29,7 @@ class ChoiceOverlay(private val svc: AccessibilityService) {
             elevation = dp(8f).toFloat()
         }
         col.addView(TextView(svc).apply {
-            text = svc.getString(R.string.choice_hint)
+            text = svc.uiString(R.string.choice_hint)
             setTextColor(P.INK3); textSize = 12f; letterSpacing = 0.06f
         })
         options.forEachIndexed { i, o ->

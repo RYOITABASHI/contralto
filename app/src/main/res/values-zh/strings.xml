@@ -51,7 +51,7 @@
     <string name="enable_a11y_first">请先在无障碍中开启 Contralto</string>
     <string name="last_result">上次结果</string>
     <string name="voice_diag">语音诊断</string>
-    <string name="language_label">Contralto 的语言（识别和回答所用的语言）。含假名的语音按日语处理，只有拉丁字母的按英语处理</string>
+    <string name="language_label">Contralto 的语言（识别、回答和界面显示所用的语言）。含假名的语音按日语处理，只有拉丁字母的按英语处理</string>
     <string name="lang_auto">跟随手机语言（不支持的语言则用英语）</string>
     <string name="lang_voice_note">识别语言从下一次 🎤 开始切换；朗读的声音在 Contralto 重新连接（在无障碍中关闭再开启）后切换。只使用手机上的语音</string>
     <string name="speech_title">语音识别的语言数据</string>
@@ -119,7 +119,7 @@
     <string name="onb_welcome_body">%1$s 会按照你说的话替你操作手机：打开应用、点击、滚动和输入文字。</string>
     <string name="onb_welcome_privacy">隐私：屏幕内容只留在这部手机上，或只发送到你自己设置的AI服务器（默认没有）。只有你自己开启 ChatGPT，%1$s 才会把它发送到云服务。语音识别和朗读也只在手机上进行。</string>
     <string name="onb_language_title">语言</string>
-    <string name="onb_language_body">%1$s 听取和回答所用的语言。之后可以在设置中更改。</string>
+    <string name="onb_language_body">%1$s 听取、回答和界面显示所用的语言。之后可以在设置中更改。</string>
     <string name="onb_mic_title">麦克风</string>
     <string name="onb_mic_body">%1$s 只在你说话时（点 🎤、磁贴或悬浮按钮，或说出唤醒词之后）以及它向你提问（例如“要发送吗？”）时使用麦克风。语音在手机上识别，音频不会被保存或发送。</string>
     <string name="onb_mic_granted">麦克风：已允许 ✓</string>
