@@ -649,14 +649,16 @@ class OrchestratorTest {
         val brain = object : Brain {
             override suspend fun decide(request: BrainRequest): BrainResult {
                 seen += request
-                return BrainResult(if (seen.size == 1) Action.ClickNode(3) else Action.Answer("オンです"), "", latencyMs = 1)
+                // The first press comes before the screen was shown: it only brings the screen. The second one meets the guard.
+                return BrainResult(if (seen.size <= 2) Action.ClickNode(3) else Action.Answer("オンです"), "", latencyMs = 1)
             }
         }
         val run = orchestrator(exec, brain)
         run.orch.submit("Wi-Fiはオンになってる？")
         assertEquals("ok", await(run).outcome)
         assertTrue(exec.executed.isEmpty(), exec.executed.toString()) // the switch was never clicked
-        assertEquals("NOT DONE: would change a setting", seen[1].historyNotes.single())
+        assertTrue(seen[0].withoutScreen && !seen[1].withoutScreen && seen[1].historyNotes.isEmpty())
+        assertEquals("NOT DONE: would change a setting", seen[2].historyNotes.single())
 
         // Asked twice: refused, still nothing executed.
         val stubborn = object : Brain {

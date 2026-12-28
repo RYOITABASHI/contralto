@@ -21,7 +21,8 @@ object StatusPhrasesJa : StatusPhrases {
         "BLUETOOTH" to Regex("""Bluetooth|ブルートゥース|ブルーツース""", RegexOption.IGNORE_CASE),
         "AIRPLANE" to Regex("""機内モード|フライトモード"""),
         "MOBILE_DATA" to Regex("""モバイルデータ|データ通信"""),
-        "LOCATION" to Regex("""位置情報|GPS""", RegexOption.IGNORE_CASE),
+        // Not 「写真の位置情報は？」, but 「スマホの位置情報はオン？」.
+        "LOCATION" to Regex("""(?<!の)位置情報|(?:スマホ|端末|携帯|電話)の位置情報|GPS""", RegexOption.IGNORE_CASE),
         "DND" to Regex("""おやすみモード|通知(?:を)?(?:ミュート|オフ)|Do ?Not ?Disturb""", RegexOption.IGNORE_CASE),
         "RINGER" to Regex("""マナーモード|サイレント(?:モード)?|バイブ"""),
         "VOLUME" to Regex("""音量|ボリューム"""),

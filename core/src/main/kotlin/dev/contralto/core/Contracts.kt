@@ -176,6 +176,8 @@ data class BrainRequest(
     val corrections: List<String> = emptyList(),
     /** What the model tried led nowhere: it gets one more chance, another way. */
     val stuck: Boolean = false,
+    /** A general question: [screen] is empty on purpose, and nothing else here comes from a screen. */
+    val withoutScreen: Boolean = false,
 )
 
 /** The screen turned out to be FLAG_SECURE while a brain call was running: nothing more of it may be sent. */

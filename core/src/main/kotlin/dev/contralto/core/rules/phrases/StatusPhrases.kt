@@ -43,7 +43,9 @@ object StatusPhrasesEn : StatusPhrases {
         "BLUETOOTH" to Regex("""\bbluetooth\b""", I),
         "AIRPLANE" to Regex("""\b(?:airplane|aeroplane|flight)\s+mode\b""", I),
         "MOBILE_DATA" to Regex("""\b(?:mobile|cellular)\s+data\b""", I),
-        "LOCATION" to Regex("""\blocation\b|\bgps\b""", I),
+        // The phone's switch only: "the location of my event" is a place, to be read in its app.
+        "LOCATION" to Regex("""\bgps\b|\blocation\s+(?:services?|access|mode|status)\b(?!\s+(?:of|for)\b)|""" +
+            """\blocation\s+(?:is\s+)?(?:(?:still|currently|now|turned|switched)\s+)*(?:on|off|enabled|disabled|active)(?:\s+or\s+(?:off|not))?(?:\s+(?:right\s+)?now)?(?:\s+on\s+(?:my|this|the)\s+phone)?\??$""", I),
         "DND" to Regex("""\bdo\s+not\s+disturb\b|\bdnd\b""", I),
         "RINGER" to Regex("""\b(?:silent|vibrate|ringer)\b""", I),
         "VOLUME" to Regex("""\bvolume\b""", I),
@@ -67,7 +69,7 @@ object StatusPhrasesZh : StatusPhrases {
         "BLUETOOTH" to Regex("""蓝牙"""),
         "AIRPLANE" to Regex("""飞行模式"""),
         "MOBILE_DATA" to Regex("""移动数据|数据流量|蜂窝数据"""),
-        "LOCATION" to Regex("""定位|位置信息|GPS""", RegexOption.IGNORE_CASE),
+        "LOCATION" to Regex("""(?<!的)(?:定位|位置信息)|手机的(?:定位|位置信息)|GPS""", RegexOption.IGNORE_CASE),
         "DND" to Regex("""勿扰(?:模式)?"""),
         "RINGER" to Regex("""静音模式|振动模式|响铃模式"""),
         "VOLUME" to Regex("""音量"""),

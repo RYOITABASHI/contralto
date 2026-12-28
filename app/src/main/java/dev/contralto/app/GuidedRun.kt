@@ -17,7 +17,7 @@ import dev.contralto.core.safety.SendGuard
  *
  * [on] from the first such answer. Before that, and for a brain that never gives one, nothing here has any effect.
  */
-internal class GuidedRun(val cmdId: Long, first: ScreenSnapshot, fresh: Boolean, private val maxMs: Long) {
+internal class GuidedRun(val cmdId: Long, private val first: ScreenSnapshot, fresh: Boolean, private val maxMs: Long) {
     var on = false
         private set
     var steps = 0
@@ -43,9 +43,20 @@ internal class GuidedRun(val cmdId: Long, first: ScreenSnapshot, fresh: Boolean,
     private var to: String? = null
     private val names = HashMap<String, MutableSet<String>>()
     /** The chat that was open when the owner spoke ("reply to this"). */
-    private val startedIn: String? = if (fresh) SendGuard.openChat(first) else null
+    var startedIn: String? = if (fresh) SendGuard.openChat(first) else null
+        private set
+    /** The same app is in front and nothing but text was put in: the chat on the screen is still the one the owner spoke in. */
+    private var stayed = fresh
+
+    /** [a] was tried, whether it worked or not. */
+    fun did(a: Action) {
+        if (a !is Action.TypeText || a.submit) stayed = false
+    }
 
     fun shown(s: ScreenSnapshot) {
+        if (s.packageName != first.packageName) stayed = false
+        // The first look can miss the title of a chat that is just being drawn. One that was read is never replaced.
+        if (stayed && startedIn == null) startedIn = SendGuard.openChat(s)
         seen.add(s)
         names.getOrPut(s.packageName) { HashSet() } += SendGuard.names(s)
     }

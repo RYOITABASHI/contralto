@@ -89,9 +89,9 @@ object AskRouter {
     )
 
     /** Clear general-knowledge questions can be answered without exposing the foreground screen. Ambiguity stays false. */
-    fun screenIndependent(command: String): Boolean {
+    fun screenIndependent(command: String, otherApps: Boolean = false): Boolean {
         val c = CommandText.nfkc(command).trim()
-        return !SCREEN_DEPENDENT.containsMatchIn(c) && route(c) == AskRoute.MAYBE
+        return !SCREEN_DEPENDENT.containsMatchIn(c) && route(c, otherApps) == AskRoute.MAYBE
     }
 
     private val SENDER = Regex("(?:誰|だれ|どなた)から|\\bwho(?:'s| is| was| are| were)?\\b.*\\bfrom\\b|\\bwho (?:sent|wrote|mailed|emailed)\\b|谁(?:发|寄|来)|来自谁", I)

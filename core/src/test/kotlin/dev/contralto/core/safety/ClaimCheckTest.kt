@@ -52,6 +52,25 @@ class ClaimCheckTest {
         for (w in listOf("What is the price?", "How many minutes does it take?", "何時から？", "How many km is it?")) assertNotNull(check("35", w), w)
     }
 
+    /** OpenTracks, 12-28: "1:45:00" and "4.04 mi" were on the screen, but "105" and "6502" were refused. */
+    @Test fun aConvertedTimeOrDistanceIsWorkedOutAgain() {
+        val s = seen(page("Total 1:45:00", "KAYAKING (2)", "4.04 mi", "Ride", "12.5", "km", "Price 45 USD", "Starts 9:20", "映画 135分", "2h 15m", "速度 50 km/h"))
+        fun check(text: String, words: String, vararg q: String) = ClaimCheck.answer(text, quote(*q), s, words)
+        val minutes = "How long did I run? Express your answer in minutes as a single integer."
+        val metres = "Express your answer as a single number in meters rounded to the nearest integer."
+        assertNull(check("105", minutes, "1:45:00")); assertNull(check("It took 105 minutes.", "How long did I run?", "Total 1:45:00"))
+        assertNull(check("6502", metres, "4.04 mi")); assertNull(check("合計で6,502メートルです", "カヤックは何メートル？", "4.04 mi"))
+        assertNull(check("12500 m", "distance in metres", "12.5 km"))
+        assertNull(check("映画は2時間15分です", "映画の長さは？", "135分")); assertNull(check("105分です", "何分走った？", "1:45:00")); assertNull(check("8100秒です", "", "2h 15m"))
+        // Wrong, rounded away, without a unit, not quoted, not on a screen, another kind of number, a sum, a time of day, a speed.
+        for ((text, words, q) in listOf(
+            Triple("106", minutes, "1:45:00"), Triple("6500", metres, "4.04 mi"), Triple("1.8 hours", minutes, "1:45:00"), Triple("105", "How was it?", "1:45:00"),
+            Triple("105", minutes, "KAYAKING (2)"), Triple("90", minutes, "Total 1:45:00, 1:30:00"), Triple("105 meters", minutes, "1:45:00"), Triple("4500 yen", "", "45 USD"),
+            Triple("240 minutes", "", "1:45:00, 135分"), Triple("560 minutes", "", "Starts 9:20"), Triple("50000 m", "", "50 km/h"),
+            Triple("105 minutes, 77 kcal", minutes, "1:45:00"),
+        )) assertNotNull(check(text, words, q), "$text <- $q")
+    }
+
     @Test fun protectedScreensAreNotKept() = assertFalse(seen(page("秘密 1234", secure = true)).quotes("秘密"))
 
     @Test fun numbersAsValues() = assertEquals(listOf("1200", "5", "3.5", "0", "0.5"), ClaimCheck.numbers("１,200 05 3.50 00 0.5"))

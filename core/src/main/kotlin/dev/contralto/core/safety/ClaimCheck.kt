@@ -15,12 +15,17 @@ class SeenTexts {
     private val text = StringBuilder()
     private val numbers = HashSet<String>()
     private val raw = StringBuilder()
+    private val amounts = HashSet<Conversions.Quantity>()
     private var last: ScreenSnapshot? = null
 
     fun add(s: ScreenSnapshot) {
         if (s === last || s.secure) return
         last = s
+        var before = ""
         for (t in labels(s)) {
+            // "4.04" and "mi" may be two labels side by side.
+            if (amounts.size < MAX_AMOUNTS) amounts += Conversions.quantities(t) + Conversions.quantities("$before $t")
+            before = t
             if (text.length < MAX_CHARS) text.append(ClaimCheck.key(t))
             if (raw.length < MAX_CHARS) raw.append(CommandText.nfkc(t).lowercase()).append('\n')
             numbers += ClaimCheck.numbers(t)
@@ -29,11 +34,14 @@ class SeenTexts {
 
     fun quotes(q: String): Boolean = ClaimCheck.key(q).let { it.length >= ClaimCheck.MIN_QUOTE && text.contains(it) }
     fun has(number: String): Boolean = number in numbers
+    /** The times and distances in [quotes] that really stood on a screen. */
+    internal fun amounts(quotes: List<String>): List<Conversions.Quantity> = quotes.flatMap(Conversions::quantities).filter { it in amounts }
     /** [s] stands on a screen literally (an address). */
     fun literally(s: String): Boolean = s.isNotBlank() && raw.contains(CommandText.nfkc(s).lowercase())
 
     companion object {
         private const val MAX_CHARS = 300_000
+        private const val MAX_AMOUNTS = 5_000
         internal fun labels(s: ScreenSnapshot): Sequence<String> = s.nodes.asSequence().filter { it.visibleToUser }
             .flatMap { n -> sequenceOf(n.text, n.contentDescription?.takeIf { it != n.text }) }.filterNotNull().filter { it.isNotBlank() }
     }
@@ -90,23 +98,25 @@ object ClaimCheck {
 
     /**
      * Why an answer does not count, or null. It must quote a screen of this command, and every number in it must have been
-     * on one (or in the owner's own words). Marked as general knowledge it needs neither.
+     * on one (or in the owner's own words), or be a quoted time or distance in another unit ([Conversions]). Marked as general
+     * knowledge it needs neither.
      */
     fun answer(text: String, claim: LoopReply, seen: SeenTexts, ownerWords: String): String? {
         if (claim.general) return null
         if (claim.evidence.none(seen::quotes)) return "NOT ACCEPTED: quote as evidence a text from the node list of a screen, not from the screenshot, or find one"
         if (bareCount(text, ownerWords)) return null
-        return unseenNumber(text, seen, ownerWords)?.let { "NOT ACCEPTED: the number $it was on no screen; copy numbers as shown" }
+        val converted = Conversions.proven(text, seen.amounts(claim.evidence), ownerWords)
+        return unseenNumber(text, seen, ownerWords, converted)?.let { "NOT ACCEPTED: the number $it was on no screen; copy numbers as shown, or quote the one time or distance it was converted from" }
     }
 
     /** A number of [text] that was on no screen and that the owner did not say, or null. */
-    fun unseenNumber(text: String, seen: SeenTexts, ownerWords: String): String? {
+    fun unseenNumber(text: String, seen: SeenTexts, ownerWords: String, converted: Set<String> = emptySet()): String? {
         val own = numbers(ownerWords).toSet()
         val counted = COUNTED.findAll(CommandText.nfkc(text)).map { it.groupValues[1].trimStart('0') }.toSet()
         val late = AFTERNOON.containsMatchIn(text)
         return numbers(text).firstOrNull { n ->
             val i = n.toIntOrNull()
-            !(seen.has(n) || n in own || n in counted || (late && i != null && i in 1..11 && seen.has("${i + 12}")) ||
+            !(seen.has(n) || n in own || n in counted || n in converted || (late && i != null && i in 1..11 && seen.has("${i + 12}")) ||
                 (i != null && i in 13..23 && seen.has("${i - 12}")))
         }
     }

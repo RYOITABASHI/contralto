@@ -283,6 +283,23 @@ class ChatGptPlanTest {
         assertEquals(2, server.requestCount)
     }
 
+    /** Until 12-28 "Why is the sky blue?" was refused as a screen of an unknown app. Nothing but the words may go out that way. */
+    @Test fun aGeneralQuestionGoesOutWithoutAScreen() = runBlocking {
+        val home = Home(); val f = chain(home)
+        val bare = BrainRequest("空はなぜ青い？", ScreenSnapshot("", null, 1000, 2000, emptyList()), null, emptyList(), withoutScreen = true)
+        val s = screen("com.example.app")
+        for ((i, r) in listOf(
+            bare.copy(withoutScreen = false), bare.copy(screen = bare.screen.copy(nodes = s.nodes)), bare.copy(screen = bare.screen.copy(secure = true)),
+            bare.copy(screen = bare.screen.copy(packageName = "jp.co.smbc.direct")), bare.copy(screenshotPng = byteArrayOf(1)), bare.copy(lateScreenshot = { byteArrayOf(1) }),
+            bare.copy(memory = mapOf("a" to "123")), bare.copy(historyResults = listOf("\"残高\" opened")), bare.copy(seenPackages = setOf("jp.co.smbc.direct")),
+        ).withIndex()) assertEquals("home", f.decide(r).rawText, "case $i")
+        assertEquals(0, server.requestCount)
+        server.enqueue(says("""{"action":"answer","text":"光が散るからです","source":"general"}"""))
+        assertEquals(Action.Answer("光が散るからです"), f.decide(bare).action)
+        val body = sent().toString()
+        assertTrue("空はなぜ青い" in body && "Screen: not shown" in body)
+    }
+
     /** What comes to the front while the token is being replaced counts too. */
     @Test fun theLookIsTakenRightBeforeSending() = runBlocking {
         var front = setOf("com.example.app")

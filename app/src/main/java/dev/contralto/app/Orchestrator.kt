@@ -239,8 +239,12 @@ class Orchestrator(
     private fun sayStarted(command: String) {
         if (!startUnsaid) return
         startUnsaid = false
-        if (!saidInCommand && !dev.contralto.core.ask.AskRouter.screenIndependent(command)) announcer.say(mm.startedInBackground)
+        if (!saidInCommand && !needsNoScreen(command)) announcer.say(mm.startedInBackground)
     }
+
+    /** A general question that names no installed app: it is asked without anything of the screen. */
+    private fun needsNoScreen(command: String): Boolean =
+        dev.contralto.core.ask.AskRouter.screenIndependent(command, otherApps = CrossApp.mentions(command, apps(), lang).isNotEmpty())
 
     /** The command given while locked (as spoken, minus the app's name, with its forced mode). */
     private class Held(val command: String, val mode: ExecutionMode?)
@@ -1315,8 +1319,9 @@ class Orchestrator(
         /** What the owner added so far. */
         val added = ArrayList<String>()
         // General-knowledge questions have no dependency on the foreground app. Keep all screen material out of the
-        // request; commands that mention a screen/app or are otherwise ambiguous remain screen-dependent.
-        var screenIndependent = dev.contralto.core.ask.AskRouter.screenIndependent(goal?.overall ?: command)
+        // request; commands that mention a screen/app or are otherwise ambiguous remain screen-dependent. So does whatever
+        // already has something from a screen to carry on.
+        var screenIndependent = pre.isEmpty() && (goal?.memory ?: course.memory).isNullOrEmpty() && needsNoScreen(goal?.overall ?: command)
         val history = pre.map { it.second }.toMutableList()
         val notes = pre.map { "" }.toMutableList()
         // (screen, action) per executed step; recorded one step per screen when the run ends in Done.
@@ -1337,6 +1342,7 @@ class Orchestrator(
         // One per command, also across its goals. It does nothing until a brain answers by the richer contract.
         val run = guided?.takeIf { it.cmdId == trace.cmdId }
             ?: GuidedRun(trace.cmdId, first, fresh = pre.isEmpty() && goal == null, guidedMs).also { guided = it }
+        if (run.notes != null || run.asked.isNotEmpty()) screenIndependent = false
         /** Answers of brains with the plain contract: their own limit, whoever else worked on the command. */
         var plain = 0
         /** [a] is not executed and the model is told why, at most [MAX_FEEDBACK] times per loop ([GuidedRun.MAX_FEEDBACK]); false: stop now. */
@@ -1362,7 +1368,7 @@ class Orchestrator(
             if (new.isEmpty()) return false
             added += new
             metrics.emit("steered") { put("cmd", trace.cmdId); put("n", added.size); put("chars", new.sumOf { it.length }) }
-            screenIndependent = screenIndependent && new.all(dev.contralto.core.ask.AskRouter::screenIndependent)
+            screenIndependent = screenIndependent && new.all(::needsNoScreen)
             mayChange = mayChange || new.any(ToggleGuard::asksForChange)
             mayChoose = mayChoose || new.any(ToggleGuard::asksForWork)
             // A yes was given to the command as it was.
@@ -1443,11 +1449,11 @@ class Orchestrator(
                 trace.stage("brain") {
                     brain.decide(BrainRequest(command, requestScreen, png, history.toList(), notes.toList(),
                         overall = goal?.overall, memory = (goal?.memory ?: course.memory)?.toMap().orEmpty(), toRemember = goal?.toRemember.orEmpty(),
-                        language = langCode(), lateScreenshot = late, historyResults = trail.results(),
+                        language = langCode(), lateScreenshot = late, historyResults = if (screenIndependent) emptyList() else trail.results(),
                         seenPackages = if (screenIndependent) emptySet() else trace.seen.toSet(),
                         visiblePackages = if (screenIndependent) null else executor::visiblePackages,
                         notes = run.notes, asked = run.asked.toList(), stepsLeft = run.stepsLeft(trace),
-                        corrections = added.toList(), stuck = stuckNow))
+                        corrections = added.toList(), stuck = stuckNow, withoutScreen = screenIndependent))
                 }
             } catch (e: dev.contralto.core.SecureScreenException) {
                 return Outcome("secure_screen", m.secureScreen)
@@ -1478,6 +1484,12 @@ class Orchestrator(
             // The owner spoke meanwhile: this reply is to the command as it was, and nothing of it is used.
             checkStop(stop)
             if (takeAdded()) continue
+            // It wants to work on the phone after all: from now on this is a command like any other, with its screens and
+            // their checks. Only opening something is done without having seen the screen.
+            if (screenIndependent && br.action !is Action.Answer && br.action !is Action.Done && (br.action !is Action.Refuse || br.loop?.wait == true)) {
+                screenIndependent = false
+                if (br.action !is Action.LaunchApp && br.action !is Action.OpenUrl) continue
+            }
             stuckNow = false
             if ((br.imageBytes ?: png?.size ?: 0) > 0) pictured = true
             val claim = br.loop
@@ -1732,7 +1744,7 @@ class Orchestrator(
                         if (verdict !is Verdict.Block) when (val look = SendGuard.look(a, screen, run.sendContext(limitsOf, screen))) {
                             SendGuard.Look.No -> {}
                             is SendGuard.Look.Refused -> {
-                                metrics.emit("sendGuard") { put("cmd", trace.cmdId); put("step", step); put("why", look.code) }
+                                metrics.emit("sendGuard") { put("cmd", trace.cmdId); put("step", step); put("why", look.code); put("start", if (run.startedIn != null) 1 else 0) }
                                 if (sendBack(a, "send", look.note)) continue
                                 say(lm.notSent)
                                 return Outcome("not_sent", lm.notSent)
@@ -1740,6 +1752,7 @@ class Orchestrator(
                             is SendGuard.Look.Form -> form = look
                             is SendGuard.Look.Ready -> {
                                 val out = sendMessage(look, screen, trace, stop)
+                                run.did(a)
                                 if (out == null) { takeAdded(); continue }
                                 metrics.emit("sendGuard") { put("cmd", trace.cmdId); put("step", step); put("why", out.code) }
                                 run.sent = run.sent || out.ok
@@ -1766,6 +1779,7 @@ class Orchestrator(
                     } else gate(a, screen, trace, stop, confirmer)?.let { return it }
                     if (takeAdded()) continue
                     val r = trace.stage("execute", { r: dev.contralto.core.ExecResult -> mapOf("ok" to (if (r.ok) 1 else 0), "settleMs" to executor.lastSettleMs) }) { executor.execute(press) }
+                    run.did(a)
                     lastFailed = !r.ok
                     trace.actions++
                     history += a
@@ -1776,6 +1790,7 @@ class Orchestrator(
                     if (!r.ok) Log.i(TAG, "brain action ${a::class.simpleName} failed: ${r.message}")
                     if (r.ok && br.followUps.isNotEmpty()) {
                         val h0 = history.size
+                        br.followUps.forEach(run::did)
                         val more = runFollowUps(br.followUps.map { UserLimits.apply(it, limitsOf) }, screen, trace, stop, history, notes, steps, mayChange, mayChoose && run.on, limitsOf,
                             // Sending is always a step of its own, on a screen the model has seen.
                             expected = { f, now -> !(Unlisted.at(f, now) && Unlisted.risky(run.ownerWords(limitsOf))) && (!run.on || (run.mayOpen(f, now, trace.seen, limitsOf) && SendGuard.look(f, now, run.sendContext(limitsOf, now)) == SendGuard.Look.No)) })

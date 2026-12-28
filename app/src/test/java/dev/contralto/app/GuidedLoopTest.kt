@@ -208,6 +208,30 @@ class GuidedLoopTest {
         assertTrue(never.said.none { it.contains("634") })
     }
 
+    /** A general question starts without the screen; as soon as the model opens or presses something, it is an ordinary command. */
+    @Test fun aQuestionWithoutAScreenGetsOneWhenThePhoneIsNeeded() {
+        val q = "空はなぜ青い？"
+        val direct = Script(answer("光が散るからです", general = true))
+        assertEquals("ok", run(q, Exec(texts(bank, "残高 123")) { _, c -> c }, direct).res.outcome)
+        with(direct.asked.single()) { assertTrue(withoutScreen && screen.nodes.isEmpty() && seenPackages.isEmpty() && visiblePackages == null) }
+
+        val open = Script(act(Action.OpenUrl("https://www.google.com/search?q=sky")), answer("散乱です", "散乱"))
+        assertEquals(listOf("散乱です"), run(q, Exec(home) { _, _ -> texts(chrome, "散乱") }, open).said)
+        assertTrue(open.asked[0].withoutScreen)
+        with(open.asked[1]) { assertTrue(!withoutScreen && screen.packageName == chrome && chrome in seenPackages && visiblePackages != null) }
+
+        // A blind press is not carried out: the model is shown the screen first.
+        val exec = Exec(home) { _, c -> c }
+        val press = Script(act(Action.Tap(500, 500)), answer("散乱です", general = true))
+        run(q, exec, press)
+        assertTrue(exec.executed.isEmpty())
+        assertTrue(press.asked[0].withoutScreen && !press.asked[1].withoutScreen && press.asked[1].screen.nodes.isNotEmpty())
+
+        val named = Script(answer("3件です", "ホーム"))
+        run("トークで何が届いた？", Exec(home) { _, c -> c }, named)
+        assertFalse(named.asked[0].withoutScreen)
+    }
+
     @Test fun generalKnowledgeNeedsNoScreenButIsNamedAfterAFailedLookUp() {
         assertEquals(listOf("2100年はうるう年ではありません"), run("2100年はうるう年？", Exec(home) { _, c -> c }, Script(answer("2100年はうるう年ではありません", general = true))).said)
         val r = run(ask, web(), Script(search, answer("120メートルです", "みなとタワー"), answer("120メートルです", general = true)))
@@ -383,6 +407,29 @@ class GuidedLoopTest {
             val r = run(tell, exec, Script(click("田中 太郎"), type(text), click("送信", to)), confirm = { exec.cur = changed; true })
             assertEquals("not_sent", r.res.outcome); assertEquals(0, exec.sends())
         }
+    }
+
+    /** LINE, 12-28: the title could not be read at the first look, and "send this here" was refused although nobody had left the chat. */
+    @Test fun theOpenChatMayBeReadALittleLater() {
+        val here = "ここに10分遅れますって送って"; val open = LoopReply(to = LoopReply.OPEN_CHAT)
+        fun untitled(s: ScreenSnapshot) = s.copy(nodes = s.nodes.map { if (it.id == 1) it.copy(text = null) else it })
+        fun go(first: ScreenSnapshot, brain: Script, typedIn: String = "田中 太郎"): Pair<Run, Exec> {
+            val exec = Exec(first) { a, cur -> when {
+                a is Action.TypeText -> chat(typedIn, a.text)
+                a is Action.ClickNode && cur.nodes.first { it.id == a.nodeId }.contentDescription == "送信" && cur.nodes[3].text == text -> chat(typedIn, null, last = text)
+                a is Action.LaunchApp || a == Action.Back -> chat("山田 花子", null)
+                else -> cur
+            } }
+            return run(here, exec, brain) to exec
+        }
+        val (late, sent) = go(untitled(chat("田中 太郎", null)), Script(type(text), click("送信", open)))
+        assertEquals("ok", late.res.outcome, late.res.toString()); assertEquals(1, sent.sends())
+        assertEquals(listOf("「田中 太郎」に、「10分遅れます」と送ります。送信しますか？"), late.questions)
+        // Any other step may have led to another chat, and a title that was read stays the one that counts.
+        for ((r, exec) in listOf(
+            go(untitled(chat("田中 太郎", null)), Script(act(Action.Back), type(text), click("送信", open)), typedIn = "山田 花子"),
+            go(chat("田中 太郎", null), Script(type(text), click("送信", open)), typedIn = "山田 花子"),
+        )) { assertEquals("not_sent", r.res.outcome); assertEquals(0, exec.sends()); assertEquals(emptyList(), r.questions) }
     }
 
     @Test fun similarNamesAreAsked() {

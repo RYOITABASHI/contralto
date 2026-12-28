@@ -13,5 +13,6 @@ class AskRouterTest {
         assertFalse(AskRouter.screenIndependent("みなとタワーの高さを調べて教えて"))
         assertFalse(AskRouter.screenIndependent("メールで次の会議はいつ？"))
         assertFalse(AskRouter.screenIndependent("Wi-Fiをオンにして"))
+        assertFalse(AskRouter.screenIndependent("How long was my run in Strava?", otherApps = true))
     }
 }

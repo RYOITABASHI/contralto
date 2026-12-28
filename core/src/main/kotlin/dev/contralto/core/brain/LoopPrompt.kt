@@ -75,7 +75,7 @@ Working:
 - Never ask for what you can find out yourself. Use ask when it is unclear which person or which thing the owner means; give the choices you see.
 
 Finishing:
-- answer: for questions. One to three short spoken sentences with the result first, no links. Copy numbers, dates and names exactly as the screen shows them; every number is checked against the screens you were shown. evidence = one to three short exact quotes the answer rests on.
+- answer: for questions. One to three short spoken sentences with the result first, no links. Copy numbers, dates and names exactly as the screen shows them; every number is checked against the screens you were shown. Only when the owner asks for another unit, convert one shown time or distance and quote it as evidence. evidence = one to three short exact quotes the answer rests on.
 - source "general" only when the question needs no phone and no current information (is 2100 a leap year?). Anything that can change, or that the owner asked you to look up or check, must come from a screen.
 - Before done, what you typed or changed must be saved: press the save button or tick if there is one; if the app saves by itself, leave the editor with back and check the result.
 - done: when the command is carried out and the screen shows it. The evidence is checked. The summary is spoken and the owner may not see this screen: after a search, name the first two or three results as shown. One or two short sentences.
@@ -92,6 +92,7 @@ Messages and forms:
     fun now(): String = LocalDateTime.now().format(NOW)
 
     fun screenText(req: BrainRequest, cfg: BrainConfig): String {
+        if (req.withoutScreen) return "Screen: not shown, as the question seems to need no phone. If it does, open the app or a search; then you see the screen."
         val s = req.screen
         val sb = StringBuilder("Screen: ").append(s.packageName)
         s.activityName?.let { sb.append('/').append(it.substringAfterLast('.')) }

@@ -9,6 +9,20 @@ import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class DeviceStatusTest {
+    /** AndroidWorld, 12-28: "What is the location of my Family reunion event" was answered with "Location is on". */
+    @Test fun aPlaceIsNotTheLocationSwitch() {
+        fun en(t: String) = DeviceStatus.parse(t, dev.contralto.core.i18n.Lang.EN)
+        fun zh(t: String) = DeviceStatus.parse(t, dev.contralto.core.i18n.Lang.ZH)
+        for (t in listOf("What is the location of my Family reunion event in Simple Calendar Pro? Answer with the location only.", "What's the location of the meeting?", "what is my location",
+            "Is the location on the invitation right?", "Which location is it?", "What is the location status of my parcel?", "Tell me the location for tomorrow's dinner")) assertNull(en(t), t)
+        for (t in listOf("Is location on?", "is my location on", "Is the location turned off right now?", "is location on or off", "Are location services enabled?", "What's the location status?",
+            "tell me if location is on", "Is location on on my phone?", "is GPS on")) assertEquals(Query.LOCATION, en(t), t)
+        for (t in listOf("写真の位置情報は？", "予定の場所は？", "イベントの位置情報は何？")) assertNull(DeviceStatus.parse(t), t)
+        for (t in listOf("位置情報は？", "スマホの位置情報はオン？", "GPSはついてる？")) assertEquals(Query.LOCATION, DeviceStatus.parse(t), t)
+        for (t in listOf("照片的位置信息是什么？", "会议的定位呢")) assertNull(zh(t), t)
+        for (t in listOf("定位开着吗", "手机的定位开着吗")) assertEquals(Query.LOCATION, zh(t), t)
+    }
+
     @Test fun questionsNotRequests() {
         assertEquals(Query.WIFI, DeviceStatus.parse("Wi-Fiの状態は？"))
         assertEquals(Query.WIFI, DeviceStatus.parse("WiFiつながってる？"))
